@@ -1,6 +1,5 @@
-name = "dnd-hp-calculator"
-compatibility_date = "2026-11-19"
+name = "onerepmaxcalculator"
+compatibility_date = "2026-11-30"
 
 [assets]
-directory = "./"
-not_found_handling = "single-page-application"
+directory = "."
