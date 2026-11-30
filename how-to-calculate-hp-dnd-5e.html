@@ -7,7 +7,7 @@
 <meta name="description" content="Learn how to calculate HP in D&D 5e step by step: the monster hit-dice formula, average HP, PC level-ups, Tough and Draconic bonuses, and the mistakes DMs make.">
 <meta name="theme-color" content="#8b3a3a">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="/how-to-calculate-hp-dnd-5e.html">
+<link rel="canonical" href="https://5ehpcalculators.online/how-to-calculate-hp-dnd-5e.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
@@ -16,23 +16,23 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Calculate HP in D&D 5e (The Complete DM Guide)">
 <meta property="og:description" content="The monster hit-dice formula, average HP, PC level-ups, Tough and Draconic bonuses — every way to calculate HP in D&D 5e, with worked examples.">
-<meta property="og:url" content="/how-to-calculate-hp-dnd-5e.html">
-<meta property="og:image" content="/assets/og-image.png">
+<meta property="og:url" content="https://5ehpcalculators.online/how-to-calculate-hp-dnd-5e.html">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-how-to-calculate-hp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="5e HP Forge — D&amp;D 5e HP Calculator &amp; Monster Builder">
+<meta property="og:image:alt" content="Guide 1 of 5 — How to Calculate HP in D&D 5e">
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-25">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Calculate HP in D&D 5e (The Complete DM Guide)">
 <meta name="twitter:description" content="The monster hit-dice formula, average HP, PC level-ups, Tough and Draconic bonuses — every way to calculate HP in D&D 5e, with worked examples.">
-<meta name="twitter:image" content="/assets/og-image.png">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-how-to-calculate-hp.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/guides.html"},{"@type":"ListItem","position":3,"name":"How to Calculate HP in D&D 5e","item":"/how-to-calculate-hp-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"How to Calculate HP in D&D 5e (The Complete DM Guide)","description":"Learn how to calculate HP in D&D 5e step by step: the monster hit-dice formula, average HP, PC level-ups, Tough and Draconic bonuses, and the mistakes DMs make.","url":"/how-to-calculate-hp-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"/how-to-calculate-hp-dnd-5e.html"},"image":"/assets/og-image.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://5ehpcalculators.online/guides.html"},{"@type":"ListItem","position":3,"name":"How to Calculate HP in D&D 5e","item":"https://5ehpcalculators.online/how-to-calculate-hp-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"How to Calculate HP in D&D 5e (The Complete DM Guide)","description":"Learn how to calculate HP in D&D 5e step by step: the monster hit-dice formula, average HP, PC level-ups, Tough and Draconic bonuses, and the mistakes DMs make.","url":"https://5ehpcalculators.online/how-to-calculate-hp-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://5ehpcalculators.online/how-to-calculate-hp-dnd-5e.html"},"image":"https://5ehpcalculators.online/assets/og-how-to-calculate-hp.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202611251412">
-<link rel="stylesheet" href="extra.css?v=202611251412">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div class="container">
@@ -52,7 +52,7 @@
 <button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌓</button>
 </header>
 
-<main class="prose">
+<main class="prose" id="article-top">
 <h1>How to Calculate HP in D&amp;D 5e (The Complete DM Guide)</h1>
 <p class="lead">You're three hours into session prep, your homebrew boss is almost finished, and then you hit the line that breaks everyone at least once: <strong>hit points</strong>. The Monster Manual says <code>8d10+24</code>, your player asks why their level 5 fighter has 47 HP, and Google gives you five conflicting answers. If you want to know how to calculate HP in D&amp;D 5e — for monsters, for players, and for every corner case between them — this guide walks the entire road, with the math shown at every step.</p>
 
@@ -62,11 +62,26 @@
 
 <p>Here's the promise: by the end of this guide you'll be able to calculate any creature's hit points by hand in under a minute, understand <strong>why</strong> the numbers look the way they do, and know the five mistakes that quietly wreck homebrew statblocks. And if you'd rather not do arithmetic at your table, every calculation here runs instantly in the <a href="calculator.html">free Hit Dice Calculator</a>.</p>
 
-<h2>What Hit Points Actually Represent in D&amp;D 5e</h2>
+<nav class="guide-toc" aria-label="Table of contents">
+<p class="guide-toc-title">In this guide</p>
+<ol>
+<li><a href="#what-hit-points-actually-represent-in-d-and-d-5e">What Hit Points Actually Represent in D&amp;D 5e</a></li>
+<li><a href="#the-monster-hp-formula-how-d-and-d-5e-calculates-average-hit-points">The Monster HP Formula: How D&amp;D 5e Calculates Average Hit Points</a></li>
+<li><a href="#how-to-calculate-player-character-hp-in-5e">How to Calculate Player Character HP in 5e</a></li>
+<li><a href="#rolling-vs-taking-the-average-what-the-math-actually-says">Rolling vs. Taking the Average: What the Math Actually Says</a></li>
+<li><a href="#five-common-hp-calculation-mistakes-and-how-to-avoid-each">Five Common HP Calculation Mistakes (and How to Avoid Each)</a></li>
+<li><a href="#what-you-can-do-with-this-formula-right-now">What You Can Do With This Formula Right Now</a></li>
+<li><a href="#frequently-asked-questions-about-calculating-hp-in-5e">Frequently Asked Questions About Calculating HP in 5e</a></li>
+<li><a href="#conclusion-you-can-now-build-not-just-read-statblocks">Conclusion: You Can Now Build (Not Just Read) Statblocks</a></li>
+<li><a href="#sources-and-further-reading">Sources &amp; Further Reading</a></li>
+</ol>
+</nav>
+
+<h2 id="what-hit-points-actually-represent-in-d-and-d-5e">What Hit Points Actually Represent in D&amp;D 5e</h2>
 <p>Before the formulas, a design note worth internalizing. In fifth edition, hit points are not a simulation of a body — they're an <strong>abstraction of stamina, luck, and will to fight</strong>. That's why a level 20 fighter can fall 100 feet and walk it off with a Long Rest, and why the rules let you describe losing half your HP as "barely dodging" rather than "half-disemboweled."</p>
 <p>This matters for <em>you</em> as a DM because it means HP is a <strong>dramatic pacing tool</strong>, not a physics engine. When you know how a monster's HP number is built, you can deliberately choose numbers that make fights end exactly where you want them: at the dramatic reveal, not three rounds early.</p>
 
-<h2>The Monster HP Formula: How D&amp;D 5e Calculates Average Hit Points</h2>
+<h2 id="the-monster-hp-formula-how-d-and-d-5e-calculates-average-hit-points">The Monster HP Formula: How D&amp;D 5e Calculates Average Hit Points</h2>
 <p>Every published monster expresses hit points as a hit-dice expression: <strong>Number of dice, die size, and a flat bonus</strong> — for example <code>8d10+24</code> or <code>15d6-5</code>. The full formula behind that notation is:</p>
 <p><strong>Average HP = (number of dice × average of one die) + (Constitution modifier × number of dice)</strong></p>
 <p>Three facts fall out of that formula, and they explain almost every HP question you'll ever have:</p>
@@ -109,7 +124,7 @@
 </table>
 <p>Want a tanky Medium creature? Don't reach for a d12 — add <strong>more d8s</strong> or raise Constitution. Keeping the size-matched die keeps your statblock looking "legal" at a glance.</p>
 
-<h2>How to Calculate Player Character HP in 5e</h2>
+<h2 id="how-to-calculate-player-character-hp-in-5e">How to Calculate Player Character HP in 5e</h2>
 <p>Player characters use a related but importantly different system — and this is where most confusion between "monster math" and "PC math" is born.</p>
 
 <h3>Level 1: Maximum Hit Die + Constitution Modifier</h3>
@@ -140,11 +155,11 @@
 </ul>
 <p>These bonuses add to <em>maximum</em> HP permanently — they are not temp HP and they are not retroactive-only; they recalculate every level.</p>
 
-<h2>Rolling vs. Taking the Average: What the Math Actually Says</h2>
+<h2 id="rolling-vs-taking-the-average-what-the-math-actually-says">Rolling vs. Taking the Average: What the Math Actually Says</h2>
 <p>Should a player roll hit dice on level-up? Here's the honest answer: <strong>in the long run it makes almost no difference; in the short run it can define a character.</strong> A d10 roller is equally likely to end above or below the fixed 6, but a level 3 character who rolled 1, 2, and 1 is walking around with 6 fewer HP than their lucky friend — that's a whole extra hit surviving or not at low levels.</p>
 <p>My table rule after fifteen years of watching both: <strong>let players choose at level 1 and stick with it forever.</strong> The choice itself is fun; switching to "roll" after a bad streak is just an argument generator. And for monsters, always take the printed average — dice-driven HP is prep time you don't need.</p>
 
-<h2>Five Common HP Calculation Mistakes (and How to Avoid Each)</h2>
+<h2 id="five-common-hp-calculation-mistakes-and-how-to-avoid-each">Five Common HP Calculation Mistakes (and How to Avoid Each)</h2>
 <ul>
 <li><strong>Forgetting Con × hit dice in the flat bonus.</strong> If your 12d8 creature has Con 16 and a flat +4, you wrote a corpse: the bonus should be +36.</li>
 <li><strong>Using the PC average for monsters.</strong> Half-plus-one (d10 → 6) is player math; monster math is 5.5 per d10. Twelve dice of drift is 6 HP.</li>
@@ -153,11 +168,11 @@
 <li><strong>Buffing HP instead of fixing the real problem.</strong> If fights feel weak, the cause is usually <a href="effective-hp-dnd-5e.html">effective HP</a> (resistances, regeneration, save bonuses) or action economy — not the raw number.</li>
 </ul>
 
-<h2>What You Can Do With This Formula Right Now</h2>
+<h2 id="what-you-can-do-with-this-formula-right-now">What You Can Do With This Formula Right Now</h2>
 <p>Take any statblock on your shelf and audit it in sixty seconds. Divide the flat bonus by the number of dice: that's the implied Con modifier — does it match the listed score? Multiply dice by the per-die average: does it match the printed HP? <strong>Once you can audit, you can build</strong> — pick a size, pick a Con, pick a dice count, and you have a legal 5e HP line. The <a href="calculator.html">Hit Dice Calculator</a> does this for single expressions and whole batch lists, and the <a href="creature-builder.html">Creature Builder</a> assembles the entire statblock around it.</p>
 <p>And when you want to see the whole distribution, not just the average — how often 8d10+24 lands above 80, what a reroll does to the floor — the <a href="probability.html">Probability Dashboard</a> draws the exact curve in one click.</p>
 
-<h2>Frequently Asked Questions About Calculating HP in 5e</h2>
+<h2 id="frequently-asked-questions-about-calculating-hp-in-5e">Frequently Asked Questions About Calculating HP in 5e</h2>
 
 <h3>How do you calculate average HP for a monster in D&amp;D 5e?</h3>
 <p>Multiply the number of hit dice by the average of one die — (faces + 1) ÷ 2 — then add the Constitution modifier multiplied by the number of hit dice. For 8d10+24: 8 × 5.5 = 44, plus 24, equals 68 HP. The flat bonus already contains the Con contribution in most published statblocks.</p>
@@ -171,12 +186,12 @@
 <h3>How much HP do you get per level in 5e?</h3>
 <p>One hit die plus your Constitution modifier — either rolled or taken as the fixed value of half the maximum plus one (d6 → 4, d8 → 5, d10 → 6, d12 → 7). Level 1 uses the maximum roll instead, and feats like Tough add another +2 per level on top.</p>
 
-<h2>Conclusion: You Can Now Build (Not Just Read) Statblocks</h2>
+<h2 id="conclusion-you-can-now-build-not-just-read-statblocks">Conclusion: You Can Now Build (Not Just Read) Statblocks</h2>
 <p>Calculating HP in D&amp;D 5e comes down to two small formulas — <strong>monsters: dice average × count + Con × count; players: max at level 1, then roll-or-average + Con</strong> — plus the discipline to know which one you're holding. Every statblock you'll ever read, audit, or build is just those numbers wearing different costumes. Keep this page open in your next prep session, and let the <a href="calculator.html">Hit Dice Calculator</a> do the arithmetic while you do the storytelling.</p>
 <p>If this filled a gap in your DM toolkit, you'll like what's next: a creature's raw HP is only half the story — <strong>resistances and immunities quietly multiply it</strong>. That's where <a href="effective-hp-dnd-5e.html">Effective HP in D&amp;D 5e: How Resistances Change Everything</a> picks up, and it's the single most eye-opening piece of math in this whole series. <strong>See related:</strong> the <a href="tools.html">all 20 tool guides</a> and the <a href="guides.html">guide library</a>.</p>
 
 <div class="author-bio" style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 40px 0; display: flex; gap: 20px; align-items: center;">
-    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" width="80" height="80" loading="lazy" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
     <div>
         <h4 style="margin: 0 0 8px 0; font-size: 1.1rem; color: var(--fg);">About the Author: Daniel</h4>
         <p style="margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5;">
@@ -185,11 +200,22 @@
     </div>
 </div>
 
+<div class="related-guides">
+<h2>Keep Reading: The Rest of the Series</h2>
+<div class="related-grid">
+<a class="related-card" href="effective-hp-dnd-5e.html"><span class="related-num">Guide 2</span>Effective HP in D&D 5e<span class="related-sub">Price resistances, regeneration & legendary resistance</span></a>
+<a class="related-card" href="challenge-rating-dnd-5e.html"><span class="related-num">Guide 3</span>Challenge Rating, Explained<span class="related-sub">The DMG CR formula — and running it in reverse</span></a>
+<a class="related-card" href="encounter-building-dnd-5e.html"><span class="related-num">Guide 4</span>Encounter Building in D&D 5e<span class="related-sub">XP thresholds, the multiplier, difficulty bands</span></a>
+<a class="related-card" href="dice-probability-dnd-5e.html"><span class="related-num">Guide 5</span>Dice Probability in D&D 5e<span class="related-sub">Hit chance, advantage, bell curves, DC benchmarks</span></a>
+<a class="related-card" href="guides.html"><span class="related-num">Hub</span>All 5 guides<span class="related-sub">The full 5e HP Forge library</span></a>
+</div>
+</div>
+
 <div class="cta-box">
 <strong>Your turn:</strong> paste <code>8d10+24</code> — or your own monster's line — into the free <a href="calculator.html">Hit Dice Calculator</a> and watch the min/max/average breakdown appear instantly. No signup, no ads, works offline. Then continue the series: <a href="effective-hp-dnd-5e.html">Effective HP in D&amp;D 5e</a> → <a href="challenge-rating-dnd-5e.html">Challenge Rating 5e Explained</a> → <a href="encounter-building-dnd-5e.html">Building Balanced Encounters</a> → <a href="dice-probability-dnd-5e.html">Dice Probability for DMs</a>.
 </div>
 
-<h2>Sources &amp; Further Reading</h2>
+<h2 id="sources-and-further-reading">Sources &amp; Further Reading</h2>
 <ol class="citations">
 <li><em>Monster Manual</em> (2014), introduction — hit dice, average hit points, and the Hit Dice by Size table.</li>
 <li><em>Player's Handbook</em> (2014), ch. 1 "Hit Points" and ch. 8 "Resting" — level 1 maximum HP, level-up gains, hit-dice recovery.</li>
@@ -197,6 +223,7 @@
 <li><em>Dungeon Master's Guide</em> (2014), ch. 9 "Creating a Monster," pp. 273–274 — monster statistics and effective hit points adjustments.</li>
 <li><em>Systems Reference Document 5.1</em> (SRD 5.1), Wizards of the Coast, licensed under CC BY 4.0 — the open rules reference this site's math is built on.</li>
 </ol>
+<a class="to-top" href="#article-top" aria-label="Back to top">&#8593;</a>
 </main>
 
 <footer class="site-footer">
@@ -212,11 +239,11 @@
 <a href="terms.html">Terms of Use</a>
 </div>
 <div class="fineprint">
-© <span id="footerYear">2026</span> Daniel · Code licensed under the MIT License.<br>
+© <span id="footerYear">2025</span> Daniel · All rights reserved.<br>
 Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast. Rules content based on the D&amp;D 5e SRD 5.1 (CC BY 4.0).
 </div>
 </footer>
 </div>
-<script src="common.js?v=202611251412" defer></script>
+<script src="common.js" defer></script>
 </body>
 </html>

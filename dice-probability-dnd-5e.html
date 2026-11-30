@@ -7,7 +7,7 @@
 <meta name="description" content="D&D 5e dice probability explained: hit chance formula, advantage odds, 2d6 vs 1d12, expected rounds to kill, and the DC benchmarks every DM should know by heart.">
 <meta name="theme-color" content="#8b3a3a">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="/dice-probability-dnd-5e.html">
+<link rel="canonical" href="https://5ehpcalculators.online/dice-probability-dnd-5e.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
@@ -16,23 +16,23 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="D&D 5e Dice Probability: The Odds Every DM Should Know">
 <meta property="og:description" content="Hit chance formula, advantage odds, 2d6 vs 1d12, expected rounds to kill and DC benchmarks — D&D 5e dice probability every DM should know by heart.">
-<meta property="og:url" content="/dice-probability-dnd-5e.html">
-<meta property="og:image" content="/assets/og-image.png">
+<meta property="og:url" content="https://5ehpcalculators.online/dice-probability-dnd-5e.html">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-dice-probability.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="5e HP Forge — D&amp;D 5e HP Calculator &amp; Monster Builder">
+<meta property="og:image:alt" content="Guide 5 of 5 — Dice Probability in D&D 5e">
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-25">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="D&D 5e Dice Probability: The Odds Every DM Should Know">
 <meta name="twitter:description" content="Hit chance formula, advantage odds, 2d6 vs 1d12, expected rounds to kill and DC benchmarks — D&D 5e dice probability every DM should know by heart.">
-<meta name="twitter:image" content="/assets/og-image.png">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-dice-probability.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/guides.html"},{"@type":"ListItem","position":3,"name":"D&D 5e Dice Probability","item":"/dice-probability-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"D&D 5e Dice Probability: The Odds Every DM Should Know","description":"D&D 5e dice probability explained: hit chance formula, advantage odds, 2d6 vs 1d12, expected rounds to kill, and the DC benchmarks every DM should know by heart.","url":"/dice-probability-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"/dice-probability-dnd-5e.html"},"image":"/assets/og-image.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://5ehpcalculators.online/guides.html"},{"@type":"ListItem","position":3,"name":"D&D 5e Dice Probability","item":"https://5ehpcalculators.online/dice-probability-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"D&D 5e Dice Probability: The Odds Every DM Should Know","description":"D&D 5e dice probability explained: hit chance formula, advantage odds, 2d6 vs 1d12, expected rounds to kill, and the DC benchmarks every DM should know by heart.","url":"https://5ehpcalculators.online/dice-probability-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://5ehpcalculators.online/dice-probability-dnd-5e.html"},"image":"https://5ehpcalculators.online/assets/og-dice-probability.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202611251412">
-<link rel="stylesheet" href="extra.css?v=202611251412">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div class="container">
@@ -52,7 +52,7 @@
 <button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌓</button>
 </header>
 
-<main class="prose">
+<main class="prose" id="article-top">
 <h1>D&amp;D 5e Dice Probability: The Odds Every DM Should Know</h1>
 <p class="lead">Your rogue needs a 12 on the d20 to pick the vault lock. What are the odds she makes it? If you said "about 50-50," you're close enough for storytelling — but the real answer (45%) is the difference between a lock that opens on turn one and a door that eats three sessions of progress. <strong>D&amp;D 5e dice probability</strong> isn't math-class trivia: it's the skill that turns guessing into aiming, for DCs, boss survival, advantage, and every "should I take Great Weapon Fighter?" argument your table will ever have.</p>
 
@@ -62,7 +62,21 @@
 
 <p>This guide gives you the handful of formulas that cover 95% of table situations — hit chance, advantage, multi-dice averages, expected rounds to kill — each with a worked example you can reuse verbatim. No statistics background needed; the <a href="probability.html">Probability Dashboard</a> and <a href="monte-carlo.html">Monte Carlo Simulator</a> can verify every number here in one click.</p>
 
-<h2>Hit Chance: The One Formula That Rules Combat</h2>
+<nav class="guide-toc" aria-label="Table of contents">
+<p class="guide-toc-title">In this guide</p>
+<ol>
+<li><a href="#hit-chance-the-one-formula-that-rules-combat">Hit Chance: The One Formula That Rules Combat</a></li>
+<li><a href="#three-dice-facts-that-feel-wrong-but-are-mathematically-true">Three Dice Facts That Feel Wrong (But Are Mathematically True)</a></li>
+<li><a href="#multi-dice-averages-2d6-vs-1d12-fireball-math-and-bell-curves">Multi-Dice Averages: 2d6 vs 1d12, Fireball Math, and Bell Curves</a></li>
+<li><a href="#expected-rounds-to-kill-the-dm-s-most-useful-statistic">Expected Rounds to Kill: The DM's Most Useful Statistic</a></li>
+<li><a href="#dc-benchmarks-setting-numbers-that-feel-fair">DC Benchmarks: Setting Numbers That Feel Fair</a></li>
+<li><a href="#frequently-asked-questions-about-5e-dice-probability">Frequently Asked Questions About 5e Dice Probability</a></li>
+<li><a href="#conclusion-stop-guessing-start-aiming">Conclusion: Stop Guessing, Start Aiming</a></li>
+<li><a href="#sources-and-further-reading">Sources &amp; Further Reading</a></li>
+</ol>
+</nav>
+
+<h2 id="hit-chance-the-one-formula-that-rules-combat">Hit Chance: The One Formula That Rules Combat</h2>
 <p>Every attack roll in 5e is "d20 + bonus vs. AC, hit if total meets AC." That compresses into a single sentence worth memorizing:</p>
 <p><strong>Hit chance = (21 − (AC − attack bonus)) ÷ 20</strong></p>
 <p>A fighter with +5 to hit against AC 15 needs a total of 15: she hits on 10 through 20, which is eleven faces of twenty — <strong>55%</strong>. The same fighter against AC 18 hits on 13+ → 40%. Quick reference rows you'll use constantly:</p>
@@ -93,7 +107,7 @@
 <h3>Disadvantage: The Mirror in the Glass</h3>
 <p>Disadvantage keeps the <em>lower</em> die — P(success) = p² — and its cruelty is also asymmetric: the better your normal odds, the more disadvantage stings. A 55% attack drops to <strong>30.25%</strong> (nearly halved), while a desperate 25% only falls to <strong>6.25%</strong> (it was almost lost anyway). Strategically, this means <strong>disadvantage is a tax on reliable attackers</strong>, which is why darkness, Prone-ranged penalties and ogrish at-will effects feel so oppressive against martial parties — and why granting disadvantage to the boss's three attacks per round is often a bigger debuff than any cantrip. When you weigh a level-up or feat that imposes disadvantage, price it as roughly the mirror of advantage: up to −25 points of hit chance against good attackers, trivially small against bad ones.</p>
 
-<h2>Three Dice Facts That Feel Wrong (But Are Mathematically True)</h2>
+<h2 id="three-dice-facts-that-feel-wrong-but-are-mathematically-true">Three Dice Facts That Feel Wrong (But Are Mathematically True)</h2>
 <p>Human intuition is terrible at randomness — these are the three illusions that cause most table superstitions, and the numbers that break them:</p>
 <ul>
 <li><strong>The gambler's fallacy.</strong> After five misses in a row, that 55% attack does <em>not</em> become "due" — each d20 forgets everything. The chance of six consecutive misses at 45% hit rate is 0.55⁶ ≈ <strong>2.8%</strong> — rare enough to feel cursed, common enough to happen every few sessions somewhere at your table.</li>
@@ -102,7 +116,7 @@
 </ul>
 <p>Internalizing these three does more for your table's emotional health than any house rule: you'll stop hexing dice, your players will stop accusing them, and everyone can blame the ogre instead.</p>
 
-<h2>Multi-Dice Averages: 2d6 vs 1d12, Fireball Math, and Bell Curves</h2>
+<h2 id="multi-dice-averages-2d6-vs-1d12-fireball-math-and-bell-curves">Multi-Dice Averages: 2d6 vs 1d12, Fireball Math, and Bell Curves</h2>
 <p>Averages are where most homebrew math quietly fails, so here are the anchors. A single die averages <strong>(faces + 1) ÷ 2</strong>: d6 → 3.5, d8 → 4.5, d10 → 5.5, d12 → 6.5, d20 → 10.5. Damage expressions follow the same pattern as monster HP: <strong>N × per-die average + flat bonus</strong>.</p>
 <ul>
 <li><strong>Great Weapon Fighting's classic debate — 1d12 vs 2d6:</strong> raw averages 6.5 vs 7. The d12 has a chance at 12; the 2d6 has a <em>floor of 2</em> and clusters around 7. Over 100 swings, 2d6 wins by ~50 damage; over one swing, the d12's ceiling is real. <strong>Average favors 2d6; drama favors the d12.</strong></li>
@@ -110,14 +124,14 @@
 <li><strong>Bell curves:</strong> 3d6 (used for rolling stats and common homebrew) peaks hard at 10–11 — the middle is twice as likely as the extremes. That's why "bell-curve" dice systems feel consistent and single-d20 systems feel swingy: the d20 has no curve at all, every face equally likely.</li>
 </ul>
 
-<h2>Expected Rounds to Kill: The DM's Most Useful Statistic</h2>
+<h2 id="expected-rounds-to-kill-the-dm-s-most-useful-statistic">Expected Rounds to Kill: The DM's Most Useful Statistic</h2>
 <p>This is the calculation that makes boss HP design rational instead of vibes-based:</p>
 <p><strong>Expected rounds = monster HP ÷ (party DPR × hit chance)</strong></p>
 <p>Worked example — the classic 68 HP hill-giant-tier boss (that's 8d10+24, from our <a href="how-to-calculate-hp-dnd-5e.html">HP calculation guide</a>) against a party of four dealing 30 raw DPR at a 55% hit rate: effective damage per round is 4 × 30 × 0.55 = 66, so the boss lasts <strong>68 ÷ 66 ≈ one round</strong>. One round! If you want a four-round finale, the HP needs to be roughly 4 × 66 ≈ <strong>264</strong> — plus whatever <a href="effective-hp-dnd-5e.html">effective HP mitigation</a> you layer on.</p>
 <p>Run the same numbers the other way for survival pressure: a CR-matched enemy dealing 30 DPR at 60% against your 45-HP wizard is expected to drop them in <strong>45 ÷ 18 = 2.5 rounds of focused fire</strong>. That's why squishies hide behind tanks — and why "the monster beelines the wizard" is a difficulty dial, not a personality trait.</p>
 <p>Want all of this computed over a thousand fights instead of one estimate? That's literally what the <a href="monte-carlo.html">Monte Carlo Combat Simulator</a> does — enter both sides, get win rates, casualty counts and round distributions. And for pure dice-expression distributions, the <a href="probability.html">Probability Dashboard</a> plots the exact histogram, mean and standard deviation of anything you can write as NdM±K.</p>
 
-<h2>DC Benchmarks: Setting Numbers That Feel Fair</h2>
+<h2 id="dc-benchmarks-setting-numbers-that-feel-fair">DC Benchmarks: Setting Numbers That Feel Fair</h2>
 <p>Difficulty classes are probabilities in disguise. The d20 baseline (competent adventurer, +5 bonus): <strong>DC 10 = 80%, DC 15 = 55%, DC 20 = 30%</strong>. Three table-tested rules fall out of this:</p>
 <ul>
 <li><strong>DC 15 is the "honest" default</strong> — meaningful risk for average builds, comfortable for specialists. If you can't justify a number, 15 is defensible everywhere.</li>
@@ -125,7 +139,7 @@
 <li><strong>Let advantage do the flavor.</strong> Instead of DC 18 for the "clever approach," set DC 15 and grant advantage — same success math, better table feel, and players can see their cleverness working.</li>
 </ul>
 
-<h2>Frequently Asked Questions About 5e Dice Probability</h2>
+<h2 id="frequently-asked-questions-about-5e-dice-probability">Frequently Asked Questions About 5e Dice Probability</h2>
 
 <h3>What are the odds of rolling a natural 20 with advantage in 5e?</h3>
 <p>9.75%. Each d20 has a 5% chance, so with advantage the chance is 1 − 0.95² = 0.0975. With Elven Accuracy (three dice, keep the highest) it rises to 1 − 0.95³ ≈ 14.26%. Crits double on advantage but never compound beyond the dice count.</p>
@@ -139,12 +153,12 @@
 <h3>How do you calculate how long a monster survives in 5e?</h3>
 <p>Divide the monster's effective HP by the party's expected damage per round — DPR times hit chance, summed across attackers. A 68 HP boss facing 66 expected damage per round survives about one round; quadruple the HP for a four-round fight. Simulation tools refine this estimate over thousands of rounds.</p>
 
-<h2>Conclusion: Stop Guessing, Start Aiming</h2>
+<h2 id="conclusion-stop-guessing-start-aiming">Conclusion: Stop Guessing, Start Aiming</h2>
 <p>Dice probability in D&amp;D 5e comes down to five tools you now own: <strong>the hit-chance formula (5% per point), the advantage equation (1 − (1 − p)²), the multi-dice average (N × (faces + 1) ÷ 2 + bonus), expected rounds (HP ÷ expected damage), and DC anchors (15 honest, 20 specialist-only)</strong>. Use them and the dice stop being weather and start being terrain — visible, mappable, something you design around instead of pray against.</p>
 <p>That closes the loop on this five-part series: you can now <a href="how-to-calculate-hp-dnd-5e.html">calculate HP</a>, price <a href="effective-hp-dnd-5e.html">effective HP</a>, audit <a href="challenge-rating-dnd-5e.html">challenge rating</a>, build <a href="encounter-building-dnd-5e.html">balanced encounters</a>, and read the dice themselves. The natural next step is practicing the whole chain in one place — open the <a href="index.html">free 20-tool toolkit</a> and run your next session's numbers in minutes, not spreadsheets. <strong>Read also:</strong> the <a href="guides.html">guide library</a> and the <a href="tools.html">tool directory</a>.</p>
 
 <div class="author-bio" style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 40px 0; display: flex; gap: 20px; align-items: center;">
-    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" width="80" height="80" loading="lazy" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
     <div>
         <h4 style="margin: 0 0 8px 0; font-size: 1.1rem; color: var(--fg);">About the Author: Daniel</h4>
         <p style="margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5;">
@@ -153,17 +167,29 @@
     </div>
 </div>
 
+<div class="related-guides">
+<h2>Keep Reading: The Rest of the Series</h2>
+<div class="related-grid">
+<a class="related-card" href="how-to-calculate-hp-dnd-5e.html"><span class="related-num">Guide 1</span>How to Calculate HP in D&D 5e<span class="related-sub">Average HP, leveling up, multiclassing, common mistakes</span></a>
+<a class="related-card" href="effective-hp-dnd-5e.html"><span class="related-num">Guide 2</span>Effective HP in D&D 5e<span class="related-sub">Price resistances, regeneration & legendary resistance</span></a>
+<a class="related-card" href="challenge-rating-dnd-5e.html"><span class="related-num">Guide 3</span>Challenge Rating, Explained<span class="related-sub">The DMG CR formula — and running it in reverse</span></a>
+<a class="related-card" href="encounter-building-dnd-5e.html"><span class="related-num">Guide 4</span>Encounter Building in D&D 5e<span class="related-sub">XP thresholds, the multiplier, difficulty bands</span></a>
+<a class="related-card" href="guides.html"><span class="related-num">Hub</span>All 5 guides<span class="related-sub">The full 5e HP Forge library</span></a>
+</div>
+</div>
+
 <div class="cta-box">
 <strong>See your own odds:</strong> type any expression — <code>8d10+24</code>, <code>3d6</code>, <code>2d6+3</code> — into the free <a href="probability.html">Probability Dashboard</a> and get the exact distribution, mean and spread in one click. Then simulate the whole fight: <a href="monte-carlo.html">Monte Carlo Combat Simulator</a>.
 </div>
 
-<h2>Sources &amp; Further Reading</h2>
+<h2 id="sources-and-further-reading">Sources &amp; Further Reading</h2>
 <ol class="citations">
 <li><em>Player's Handbook</em> (2014), ch. 7 "Attack Rolls" and ch. 9 "Advantage and Disadvantage" — d20 mechanics and the higher/lower-of-two-dice rule.</li>
 <li><em>Player's Handbook</em> (2014), ch. 7 "Ability Checks" — difficulty class benchmarks (Easy 10, Moderate 15, Hard 20).</li>
 <li><em>Dungeon Master's Guide</em> (2014), ch. 9 — average damage conventions used for monster statistics.</li>
 <li><em>Systems Reference Document 5.1</em> (SRD 5.1), Wizards of the Coast, licensed under CC BY 4.0.</li>
 </ol>
+<a class="to-top" href="#article-top" aria-label="Back to top">&#8593;</a>
 </main>
 
 <footer class="site-footer">
@@ -179,11 +205,11 @@
 <a href="terms.html">Terms of Use</a>
 </div>
 <div class="fineprint">
-© <span id="footerYear">2026</span> Daniel · Code licensed under the MIT License.<br>
+© <span id="footerYear">2025</span> Daniel · All rights reserved.<br>
 Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast. Rules content based on the D&amp;D 5e SRD 5.1 (CC BY 4.0).
 </div>
 </footer>
 </div>
-<script src="common.js?v=202611251412" defer></script>
+<script src="common.js" defer></script>
 </body>
 </html>

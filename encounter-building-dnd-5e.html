@@ -7,7 +7,7 @@
 <meta name="description" content="How to build balanced encounters in D&D 5e: XP thresholds, encounter multipliers, action economy and adventuring-day budgets — with worked examples for every tier.">
 <meta name="theme-color" content="#8b3a3a">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="/encounter-building-dnd-5e.html">
+<link rel="canonical" href="https://5ehpcalculators.online/encounter-building-dnd-5e.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
@@ -16,23 +16,23 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Build Balanced Encounters in D&D 5e (DM Guide)">
 <meta property="og:description" content="XP thresholds, encounter multipliers, action economy and adventuring-day budgets — build balanced D&D 5e encounters with worked examples for every party tier.">
-<meta property="og:url" content="/encounter-building-dnd-5e.html">
-<meta property="og:image" content="/assets/og-image.png">
+<meta property="og:url" content="https://5ehpcalculators.online/encounter-building-dnd-5e.html">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-encounter-building.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="5e HP Forge — D&amp;D 5e HP Calculator &amp; Monster Builder">
+<meta property="og:image:alt" content="Guide 4 of 5 — Encounter Building in D&D 5e">
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-25">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="How to Build Balanced Encounters in D&D 5e (DM Guide)">
 <meta name="twitter:description" content="XP thresholds, encounter multipliers, action economy and adventuring-day budgets — build balanced D&D 5e encounters with worked examples for every party tier.">
-<meta name="twitter:image" content="/assets/og-image.png">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-encounter-building.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/guides.html"},{"@type":"ListItem","position":3,"name":"How to Build Balanced Encounters in D&D 5e","item":"/encounter-building-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"How to Build Balanced Encounters in D&D 5e (DM Guide)","description":"How to build balanced encounters in D&D 5e: XP thresholds, encounter multipliers, action economy and adventuring-day budgets — with worked examples for every tier.","url":"/encounter-building-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"/encounter-building-dnd-5e.html"},"image":"/assets/og-image.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://5ehpcalculators.online/guides.html"},{"@type":"ListItem","position":3,"name":"How to Build Balanced Encounters in D&D 5e","item":"https://5ehpcalculators.online/encounter-building-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"How to Build Balanced Encounters in D&D 5e (DM Guide)","description":"How to build balanced encounters in D&D 5e: XP thresholds, encounter multipliers, action economy and adventuring-day budgets — with worked examples for every tier.","url":"https://5ehpcalculators.online/encounter-building-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://5ehpcalculators.online/encounter-building-dnd-5e.html"},"image":"https://5ehpcalculators.online/assets/og-encounter-building.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202611251412">
-<link rel="stylesheet" href="extra.css?v=202611251412">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div class="container">
@@ -52,7 +52,7 @@
 <button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌓</button>
 </header>
 
-<main class="prose">
+<main class="prose" id="article-top">
 <h1>How to Build Balanced Encounters in D&amp;D 5e (Without Killing the Party)</h1>
 <p class="lead">Every DM has one: the encounter that was supposed to be a fun warm-up and instead nearly ended the campaign on turn three. The official encounter-building system in D&amp;D 5e can't promise your fight will be cinematic — but it <strong>can</strong> promise your fight lands in the difficulty band you aimed for, and that system takes four steps and about ninety seconds once you know it. This guide teaches you those steps, the multiplier that surprises everyone, and where the math deliberately lies to you.</p>
 
@@ -62,7 +62,20 @@
 
 <p>Here's the roadmap: the four-step threshold method from the <strong>Dungeon Master's Guide</strong>, the encounter multiplier and the action-economy reason it exists, a fully worked example you can copy, the adventuring-day budget that keeps dungeons honest, and the honest list of situations where you should override the math. Every calculation also runs live in the free <a href="encounter-builder.html">Encounter Builder</a> — but learn the method once and you'll never be hostage to a tool.</p>
 
-<h2>The Four-Step Encounter Building Method (DMG, Ch. 13)</h2>
+<nav class="guide-toc" aria-label="Table of contents">
+<p class="guide-toc-title">In this guide</p>
+<ol>
+<li><a href="#the-four-step-encounter-building-method-dmg-ch-13">The Four-Step Encounter Building Method (DMG, Ch. 13)</a></li>
+<li><a href="#the-adventuring-day-balancing-six-fights-not-one">The Adventuring Day: Balancing Six Fights, Not One</a></li>
+<li><a href="#what-the-difficulty-labels-actually-feel-like-at-the-table">What the Difficulty Labels Actually Feel Like at the Table</a></li>
+<li><a href="#where-the-math-lies-when-to-override-the-system">Where the Math Lies: When to Override the System</a></li>
+<li><a href="#frequently-asked-questions-about-encounter-building-in-5e">Frequently Asked Questions About Encounter Building in 5e</a></li>
+<li><a href="#conclusion-aim-the-difficulty-then-add-the-drama">Conclusion: Aim the Difficulty, Then Add the Drama</a></li>
+<li><a href="#sources-and-further-reading">Sources &amp; Further Reading</a></li>
+</ol>
+</nav>
+
+<h2 id="the-four-step-encounter-building-method-dmg-ch-13">The Four-Step Encounter Building Method (DMG, Ch. 13)</h2>
 <p>The official system measures difficulty in <strong>XP thresholds per character level</strong>. Four steps, in order:</p>
 <ol>
 <li><strong>Determine XP thresholds.</strong> Each character level has four values: Easy, Medium, Hard, Deadly.</li>
@@ -111,11 +124,11 @@
 </ol>
 <p>Now the punchline from my anecdote: six goblins against four <em>level 1s</em> is 6 × 25 = 150 XP, multiplier ×2 → <strong>300 adjusted XP</strong>. Against the level 1 party thresholds (Easy 100 / Medium 200 / Hard 300 / Deadly 400), that 300 is <strong>Hard</strong> — one lucky goblin crit away from Deadly. The numbers I ignored in session prep were on this exact table.</p>
 
-<h2>The Adventuring Day: Balancing Six Fights, Not One</h2>
+<h2 id="the-adventuring-day-balancing-six-fights-not-one">The Adventuring Day: Balancing Six Fights, Not One</h2>
 <p>Here's the deeper layer most encounter guides skip: <strong>5e balance is daily, not per-fight</strong>. The DMG's guidance assumes a party can handle roughly <strong>six to eight Medium or Hard encounters per adventuring day</strong>, with two short rests — that attrition is what keeps spell slots and hit dice meaningful. A single deadly-serious fight per day lets casters unload every slot; five fights in a row without a rest does the same to the martial characters' hit-dice pool.</p>
 <p>Practical ratios that keep tables humming: <strong>2–4 easy/medium fights as attrition, one hard fight as the set-piece, and one deadly fight per day maximum</strong> unless the party is fresh. The <a href="day-budget.html">Adventuring Day Budget tool</a> computes your party's exact daily XP allowance and visualizes how each planned encounter drains it — worth running before any dungeon, not after the TPK.</p>
 
-<h2>What the Difficulty Labels Actually Feel Like at the Table</h2>
+<h2 id="what-the-difficulty-labels-actually-feel-like-at-the-table">What the Difficulty Labels Actually Feel Like at the Table</h2>
 <p>The four bands are more than XP buckets — the DMG describes them by <strong>resource cost</strong>, and reading them that way is what makes budgeting intuitive:</p>
 <ul>
 <li><strong>Easy:</strong> the party wins without breaking a sweat. Useful for pacing, atmosphere and letting the martial characters shine — not for tension. Expect zero to one character to need <em>any</em> healing.</li>
@@ -125,7 +138,7 @@
 </ul>
 <p>The labels also drift in feel by tier: at level 1–2, "Hard" is swingy enough to kill; by level 10+, optimized parties chew through "Deadly" — which is when you stop scaling XP and start scaling <em>complexity</em>: layered objectives, timed hazards, and monsters that punish specific weaknesses.</p>
 
-<h2>Where the Math Lies: When to Override the System</h2>
+<h2 id="where-the-math-lies-when-to-override-the-system">Where the Math Lies: When to Override the System</h2>
 <p>The XP system is honest about being a <strong>first-order estimate</strong> for parties of four to six similar characters. Override it deliberately in these cases:</p>
 <ul>
 <li><strong>Massive action-economy skew.</strong> A boss with legendary actions partially buys back its missing turns; twenty goblins against five PCs is beyond what ×2.5 captures.</li>
@@ -136,7 +149,7 @@
 </ul>
 <p>The right mental model: <strong>the math sets your base camp; your judgment does the climbing</strong>. And when judgment wants data, that's what the <a href="monte-carlo.html">Monte Carlo Combat Simulator</a> is for — a thousand simulated rounds of your actual party against your actual monsters, returning a win rate no threshold table can offer.</p>
 
-<h2>Frequently Asked Questions About Encounter Building in 5e</h2>
+<h2 id="frequently-asked-questions-about-encounter-building-in-5e">Frequently Asked Questions About Encounter Building in 5e</h2>
 
 <h3>How do you calculate encounter difficulty in D&amp;D 5e?</h3>
 <p>Sum each character's XP threshold for the difficulty you're checking, total the monsters' XP, multiply by the group-size multiplier (×1 for one monster up to ×4 for 15+), and compare: at or above the Deadly threshold is Deadly, then Hard, Medium, and Easy in descending bands. The whole process takes four steps.</p>
@@ -153,12 +166,12 @@
 <h3>Is a Deadly encounter a guaranteed total party kill?</h3>
 <p>No — it means death is a realistic outcome if the party plays carelessly. Optimized parties clear Deadly encounters routinely; unprepared ones drop characters on Medium fights. The label prices raw XP, not tactics, terrain or luck — treat it as a flashing yellow light, not a verdict.</p>
 
-<h2>Conclusion: Aim the Difficulty, Then Add the Drama</h2>
+<h2 id="conclusion-aim-the-difficulty-then-add-the-drama">Conclusion: Aim the Difficulty, Then Add the Drama</h2>
 <p>Balanced encounters in D&amp;D 5e are a solved arithmetic problem with a storytelling layer on top: <strong>thresholds price the party, XP prices the monsters, the multiplier prices the action economy, and the day budget prices the attrition</strong>. Run those four numbers and you'll never again wonder whether a fight is fair — you'll know, and you can spend your prep time making it <em>memorable</em> instead. The <a href="encounter-builder.html">Encounter Builder</a> and <a href="day-budget.html">Day Budget tool</a> carry the arithmetic so you can carry the drama.</p>
 <p>But difficulty labels assume attacks <em>hit</em> — and whether they hit is a probability question that most DMs answer with superstition. The final guide in this series turns dice into data: <a href="dice-probability-dnd-5e.html">D&amp;D 5e Dice Probability — The Odds Every DM Should Know</a>. Catch up on the series anytime: <a href="how-to-calculate-hp-dnd-5e.html">HP calculation</a>, <a href="effective-hp-dnd-5e.html">effective HP</a>, and <a href="challenge-rating-dnd-5e.html">challenge rating</a>.</p>
 
 <div class="author-bio" style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 40px 0; display: flex; gap: 20px; align-items: center;">
-    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" width="80" height="80" loading="lazy" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
     <div>
         <h4 style="margin: 0 0 8px 0; font-size: 1.1rem; color: var(--fg);">About the Author: Daniel</h4>
         <p style="margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5;">
@@ -167,11 +180,22 @@
     </div>
 </div>
 
+<div class="related-guides">
+<h2>Keep Reading: The Rest of the Series</h2>
+<div class="related-grid">
+<a class="related-card" href="how-to-calculate-hp-dnd-5e.html"><span class="related-num">Guide 1</span>How to Calculate HP in D&D 5e<span class="related-sub">Average HP, leveling up, multiclassing, common mistakes</span></a>
+<a class="related-card" href="effective-hp-dnd-5e.html"><span class="related-num">Guide 2</span>Effective HP in D&D 5e<span class="related-sub">Price resistances, regeneration & legendary resistance</span></a>
+<a class="related-card" href="challenge-rating-dnd-5e.html"><span class="related-num">Guide 3</span>Challenge Rating, Explained<span class="related-sub">The DMG CR formula — and running it in reverse</span></a>
+<a class="related-card" href="dice-probability-dnd-5e.html"><span class="related-num">Guide 5</span>Dice Probability in D&D 5e<span class="related-sub">Hit chance, advantage, bell curves, DC benchmarks</span></a>
+<a class="related-card" href="guides.html"><span class="related-num">Hub</span>All 5 guides<span class="related-sub">The full 5e HP Forge library</span></a>
+</div>
+</div>
+
 <div class="cta-box">
 <strong>Build your next fight now:</strong> drop your party and monsters into the free <a href="encounter-builder.html">Encounter Builder</a> — thresholds, multipliers and the difficulty bar update live. Then read the rest of the series: <a href="dice-probability-dnd-5e.html">Dice Probability</a> → <a href="challenge-rating-dnd-5e.html">Challenge Rating</a> → <a href="effective-hp-dnd-5e.html">Effective HP</a> → <a href="how-to-calculate-hp-dnd-5e.html">HP Calculation</a>.
 </div>
 
-<h2>Sources &amp; Further Reading</h2>
+<h2 id="sources-and-further-reading">Sources &amp; Further Reading</h2>
 <ol class="citations">
 <li><em>Dungeon Master's Guide</em> (2014), ch. 13 "Creating Encounters" — XP thresholds by character level, encounter multipliers, and difficulty classification.</li>
 <li><em>Dungeon Master's Guide</em> (2014), "The Adventuring Day" — daily encounter budget and short-rest assumptions.</li>
@@ -179,6 +203,7 @@
 <li><em>Monster Manual</em> (2014), introduction — XP values by challenge rating.</li>
 <li><em>Systems Reference Document 5.1</em> (SRD 5.1), Wizards of the Coast, licensed under CC BY 4.0.</li>
 </ol>
+<a class="to-top" href="#article-top" aria-label="Back to top">&#8593;</a>
 </main>
 
 <footer class="site-footer">
@@ -194,11 +219,11 @@
 <a href="terms.html">Terms of Use</a>
 </div>
 <div class="fineprint">
-© <span id="footerYear">2026</span> Daniel · Code licensed under the MIT License.<br>
+© <span id="footerYear">2025</span> Daniel · All rights reserved.<br>
 Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast. Rules content based on the D&amp;D 5e SRD 5.1 (CC BY 4.0).
 </div>
 </footer>
 </div>
-<script src="common.js?v=202611251412" defer></script>
+<script src="common.js" defer></script>
 </body>
 </html>

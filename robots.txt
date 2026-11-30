@@ -1,8 +1,8 @@
-# robots.txt — 5e HP Forge (dnd-hp-calculator.pages.dev)
+# robots.txt — 5e HP Forge (5ehpcalculators.online)
 # All pages are public; the 404 page is excluded from indexing.
 
 User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: /sitemap.xml
+Sitemap: https://5ehpcalculators.online/sitemap.xml

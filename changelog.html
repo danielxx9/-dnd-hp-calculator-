@@ -7,7 +7,7 @@
 <meta name="description" content="Version history of the 5e HP Forge: 20 core tools, then the v4 DM extras, v5 power tools and v6 bestiary, export and settings modules.">
 <meta name="theme-color" content="#8b3a3a">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="/changelog.html">
+<link rel="canonical" href="https://5ehpcalculators.online/changelog.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Changelog — D&amp;D 5e HP Calculator &amp; Monster Builder">
 <meta property="og:description" content="Version history: 20 core tools, v4 DM extras, v5 power tools, v6 bestiary, export and settings.">
-<meta property="og:url" content="/changelog.html">
-<meta property="og:image" content="/assets/og-image.png">
+<meta property="og:url" content="https://5ehpcalculators.online/changelog.html">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="5e HP Forge — D&amp;D 5e HP Calculator &amp; Monster Builder">
@@ -26,12 +26,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Changelog — D&amp;D 5e HP Calculator &amp; Monster Builder">
 <meta name="twitter:description" content="Version history of the 5e HP Forge: 20 core tools, then the v4 DM extras, v5 power tools and v6 bestiary, export and settings modules.">
-<meta name="twitter:image" content="/assets/og-image.png">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-image.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"/changelog.html"}]},{"@type":"WebPage","name":"Changelog — D&D 5e HP Calculator & Monster Builder","url":"/changelog.html","description":"Version history of the 5e HP Forge: 20 core tools, then the v4 DM extras, v5 power tools and v6 bestiary, export and settings modules.","isPartOf":{"@type":"WebSite","name":"5e HP Forge","url":"/"}}]}
+{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://5ehpcalculators.online/changelog.html"}]},{"@type":"WebPage","name":"Changelog — D&D 5e HP Calculator & Monster Builder","url":"https://5ehpcalculators.online/changelog.html","description":"Version history of the 5e HP Forge: 20 core tools, then the v4 DM extras, v5 power tools and v6 bestiary, export and settings modules.","isPartOf":{"@type":"WebSite","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202611251412">
-<link rel="stylesheet" href="extra.css?v=202611251412">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div class="container">
@@ -54,6 +54,39 @@
 <main class="prose">
 <h1>Changelog</h1>
 <p class="updated">Newest first · Feature releases are numbered; individual dates are not tracked</p>
+<div class="changelog-version">
+<div class="version-head">
+<span class="version-tag">Licensing change</span>
+<span class="version-note">MIT replaced with all-rights-reserved</span>
+</div>
+<ul>
+<li>⚖️ <strong>License switch</strong> — the MIT license was removed site-wide: footer fineprint on every page, the <code>LICENSE</code> file, Terms of Use, About, Donate and the social card footer. The code is now all-rights-reserved; the SRD 5.1 (CC BY 4.0) credit for rules content is unchanged.</li>
+<li>✍️ <strong>Author credit</strong> — the name Daniel now appears wherever an author or username was required: the footer fineprint on all 35 pages, the <code>LICENSE</code> copyright line, this README's ownership note and the four donate links (Buy Me a Coffee, Ko-fi, GitHub Sponsors, PayPal.me) and the contact addresses on About, Privacy and Terms (<code>daniel@5ehpcalculators.online</code> and <code>github.com/Daniel</code>). Every placeholder is resolved — the kit is push-ready with zero edits.</li>
+</ul>
+</div>
+<div class="changelog-version">
+<div class="version-head">
+<span class="version-tag">Reading experience &amp; social cards</span>
+<span class="version-note">navigation, recirculation and branded share images</span>
+</div>
+<ul>
+<li>🧭 <strong>Guide navigation</strong> — every article now opens with a linked table of contents (all H2s carry anchor ids), smooth scrolling with a reduced-motion fallback, and a floating back-to-top button.</li>
+<li>🔗 <strong>Series recirculation</strong> — a &ldquo;Keep Reading&rdquo; card grid at the end of each guide links to the other four articles plus the guide hub.</li>
+<li>🖼️ <strong>Per-guide share cards</strong> — six new 1200×630 branded Open Graph images (five guides + the hub), and the main <code>og-image.png</code> was regenerated to show the production domain instead of the preview URL.</li>
+<li>↔️ <strong>Tool↔guide cross-links</strong> — the calculator, effective HP, CR calculator, reverse engineer, encounter builder and probability pages each now point to their matching deep-dive guide, closing the loop between tools and reading content.</li>
+</ul>
+</div>
+<div class="changelog-version">
+<div class="version-head">
+<span class="version-tag">Custom domain &amp; blog guides</span>
+<span class="version-note">production domain wired into every page</span>
+</div>
+<ul>
+<li>🌐 <strong>Domain switch</strong> — every canonical URL, <code>og:url</code>, <code>og:image</code>, <code>twitter:image</code>, JSON-LD reference and the <code>robots.txt</code> Sitemap line now point to <code>https://5ehpcalculators.online</code> instead of the <code>pages.dev</code> preview URL.</li>
+<li>📚 <strong>Guides hub</strong> — new <code>guides.html</code> hub page plus five long-form articles (<code>how-to-calculate-hp-dnd-5e.html</code>, <code>effective-hp-dnd-5e.html</code>, <code>challenge-rating-dnd-5e.html</code>, <code>encounter-building-dnd-5e.html</code>, <code>dice-probability-dnd-5e.html</code>), each with <code>BlogPosting</code> structured data, author experience and bio blocks, and internal links into the matching tools; <code>sitemap.xml</code> grew from 28 to 34 URLs.</li>
+</ul>
+</div>
+
 <div class="changelog-version">
 <div class="version-head">
 <span class="version-tag">Site launch — guide pages, SEO &amp; assets</span>
@@ -145,11 +178,11 @@
 <a href="terms.html">Terms of Use</a>
 </div>
 <div class="fineprint">
-© <span id="footerYear">2026</span> Daniel · Code licensed under the MIT License.<br>
+© <span id="footerYear">2025</span> Daniel · All rights reserved.<br>
 Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast. Rules content based on the D&amp;D 5e SRD 5.1 (CC BY 4.0).
 </div>
 </footer>
 </div>
-<script src="common.js?v=202611251412" defer></script>
+<script src="common.js" defer></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 
 20 DM tools in one page: hit dice math, effective HP with resistances, CR reverse-engineering, PC builder, probability curves, statblocks, encounter and initiative tracking, Monte Carlo simulation, and XP/level tracking. Fully client-side, works offline, persists state in `localStorage`.
 
-**Live URL:** <https://dnd-hp-calculator.pages.dev> <!-- TODO: replace after first deploy -->
+**Live URL:** <https://5ehpcalculators.online>
 
 ---
 
@@ -76,7 +76,7 @@ Beyond the calculator itself, the site ships a complete supporting page set, all
 | FAQ | `faq.html` | 14 grounded Q&As on dice math, storage, share links, shortcuts. |
 | Changelog | `changelog.html` | Version history: core release, v4, v5, v6 modules. |
 | Privacy Policy | `privacy.html` | No-collection policy, localStorage key-by-key disclosure. |
-| Terms of Use | `terms.html` | MIT code, SRD 5.1 (CC BY 4.0) credit, no-WotC-affiliation, as-is warranty. |
+| Terms of Use | `terms.html` | All-rights-reserved code, SRD 5.1 (CC BY 4.0) credit, no-WotC-affiliation, as-is warranty. |
 | Not Found | `404.html` | Themed 404 page — served automatically by Cloudflare Pages. |
 | Tools Hub | `tools.html` | Directory of all 20 tools with a one-line summary each. |
 | Donate | `donate.html` | Support page: Ko-fi / Buy Me a Coffee / GitHub Sponsors / PayPal cards, transparency note. |
@@ -105,17 +105,15 @@ Every page ships with the full on-page SEO stack, no plugins or external service
 - **Crawlability** — permissive `robots.txt` (only `/404.html` disallowed) with a sitemap reference, and a 28-URL sitemap covering every indexable page.
 - **Internal linking** — every page links to the hub and to sibling tool pages ("Related tools" sections), so crawlers can reach all 28 URLs from any page.
 
-## Before You Deploy — replace these placeholders
+## Before You Deploy — nothing left to replace
 
-| Placeholder | Where | Replace with |
-|---|---|---|
-| `[YOUR NAME]` | `LICENSE`, `README.md`, footer fineprint on every page | Your name or handle |
-| `YOUR_BMC_USERNAME` | `donate.html` | Your Buy Me a Coffee username |
-| `YOUR_KOFI_USERNAME` | `donate.html` | Your Ko-fi username |
-| `YOUR_GITHUB_USERNAME` | `donate.html` | Your GitHub username (Sponsors) |
-| `YOUR_PAYPAL_USERNAME` | `donate.html` | Your PayPal.me username |
+The kit ships fully personalized and ready to push:
 
-If you do not use a platform, simply delete that feature-card block from `donate.html`. After deploying on a custom domain, also replace `dnd-hp-calculator.pages.dev` in `robots.txt`, `sitemap.xml`, `site.webmanifest` (start_url) and the canonical/OG tags — a search-and-replace across `*.html` covers it.
+- **Author credit** — the footer fineprint on every page, the `LICENSE` file and this README carry the author name (Daniel).
+- **Donate links** — `donate.html` points at the author's Buy Me a Coffee, Ko-fi, GitHub Sponsors and PayPal.me pages (`Daniel` on each platform). If you do not use one of those platforms, simply delete that feature-card block.
+- **SEO URLs** — all canonical, Open Graph, Twitter, JSON-LD, `robots.txt` and `sitemap.xml` URLs are pre-configured for `https://5ehpcalculators.online`.
+
+If you ever move to a different domain, search-and-replace the old domain across `*.html`, `robots.txt` and `sitemap.xml` — that covers everything.
 
 ## Cloudflare Pages Deployment
 
@@ -166,4 +164,4 @@ Add repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then 
 
 ## License
 
-MIT © 2025 [YOUR NAME] <!-- TODO: replace [YOUR NAME] with your real name in LICENSE, README, and wrangler.toml if needed -->
+Copyright © 2025 Daniel. All rights reserved. The code is proprietary — see `LICENSE`. The SRD 5.1 rules content remains subject to CC BY 4.0.

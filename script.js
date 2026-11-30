@@ -1,14 +1,3 @@
-function __getInitialTab() {
-  try {
-    var p = new URLSearchParams(window.location.search);
-    var t = p.get('tool') || p.get('tab') || window.location.hash.replace(/^#/, '');
-    if (t && !t.startsWith('s=')) {
-      if (!t.startsWith('tab-')) t = 'tab-' + t;
-      if (document.getElementById(t)) return t;
-    }
-  } catch (e) {}
-  return 'tab-calculator';
-}
 (function() {
 // ==================== CORE UTILITIES ====================
 const MAX_DICE_COUNT = 1000;
@@ -424,7 +413,7 @@ const el = document.getElementById(key);
 if (el && val !== undefined && key !== 'name' && key !== 'timestamp') el.value = val;
 }
 modal.close();
-switchTab(__getInitialTab());
+switchTab('tab-calculator');
 $('#btnCalculate').click();
 });
 });
@@ -603,7 +592,7 @@ $('#reverseResults').innerHTML = html;
 $('#reverseResults').querySelectorAll('.use-suggestion').forEach(btn => {
 btn.addEventListener('click', () => {
 $('#hdExpression').value = btn.dataset.expr;
-switchTab(__getInitialTab());
+switchTab('tab-calculator');
 $('#btnCalculate').click();
 });
 });
@@ -889,7 +878,7 @@ $('#hdExpression').value = newExpr;
 const result = calculateHP(newParsed);
 currentHPResult = result;
 $('#templateResult').innerHTML = `<strong>${note}</strong><br>New: <code>${newExpr}</code> — Avg HP: <strong>${result.average}</strong> (${result.min}–${result.max})`;
-switchTab(__getInitialTab());
+switchTab('tab-calculator');
 $('#btnCalculate').click();
 autoSave();
 });
@@ -1295,7 +1284,7 @@ $('#randomMonsterResult').addEventListener('click', (e) => {
 const useHd = e.target.closest('[data-use-hd]');
 if (useHd) {
 $('#hdExpression').value = useHd.dataset.useHd;
-switchTab(__getInitialTab());
+switchTab('tab-calculator');
 $('#btnCalculate').click();
 return;
 }
@@ -3911,7 +3900,7 @@ function build6(){
       activate6('v6-export');
     } else {
       const calc = el('btnCalculate');
-      activate6(__getInitialTab());
+      activate6('tab-calculator');
       if (calc) calc.click();
     }
   });
@@ -4017,50 +4006,4 @@ function build6(){
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build6);
 else build6();
-})();
-
-// ==================== CSP-SAFE URL TAB ROUTER ====================
-(function () {
-  function openTabFromUrl() {
-    var params = new URLSearchParams(window.location.search);
-    var raw = params.get('tool') || params.get('tab') || window.location.hash.replace(/^#/, '');
-    if (!raw || raw.startsWith('s=')) return;
-    var tabId = raw.startsWith('tab-') ? raw : 'tab-' + raw;
-
-    var btn = document.querySelector('.tab-nav .tab-btn[data-tab="' + tabId + '"]');
-    var panel = document.getElementById(tabId);
-    if (!btn || !panel) return;
-
-    document.querySelectorAll('.tab-nav .tab-btn').forEach(function (b) {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
-      b.setAttribute('tabindex', '-1');
-    });
-    document.querySelectorAll('.tab-panel').forEach(function (p) {
-      p.classList.remove('active');
-    });
-
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    btn.setAttribute('tabindex', '0');
-    panel.classList.add('active');
-    btn.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', openTabFromUrl);
-  } else {
-    openTabFromUrl();
-  }
-  setTimeout(openTabFromUrl, 100);
-  setTimeout(openTabFromUrl, 400);
-  window.addEventListener('load', openTabFromUrl);
-  window.addEventListener('hashchange', openTabFromUrl);
-
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.tab-nav .tab-btn[data-tab]');
-    if (b && b.dataset.tab) {
-      history.replaceState(null, '', '#' + b.dataset.tab);
-    }
-  });
 })();

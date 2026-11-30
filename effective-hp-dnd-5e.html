@@ -7,7 +7,7 @@
 <meta name="description" content="Effective HP in D&D 5e: how resistances, immunities, regeneration and legendary resistance change a monster's real hit points — with worked math and a free calculator.">
 <meta name="theme-color" content="#8b3a3a">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="/effective-hp-dnd-5e.html">
+<link rel="canonical" href="https://5ehpcalculators.online/effective-hp-dnd-5e.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
@@ -16,23 +16,23 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Effective HP in D&D 5e: How Resistances Change Everything">
 <meta property="og:description" content="Resistances, immunities, regeneration and legendary resistance multiply a monster's real hit points. The effective HP math every DM should know, with examples.">
-<meta property="og:url" content="/effective-hp-dnd-5e.html">
-<meta property="og:image" content="/assets/og-image.png">
+<meta property="og:url" content="https://5ehpcalculators.online/effective-hp-dnd-5e.html">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-effective-hp.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="5e HP Forge — D&amp;D 5e HP Calculator &amp; Monster Builder">
+<meta property="og:image:alt" content="Guide 2 of 5 — Effective HP in D&D 5e">
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-25">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Effective HP in D&D 5e: How Resistances Change Everything">
 <meta name="twitter:description" content="Resistances, immunities, regeneration and legendary resistance multiply a monster's real hit points. The effective HP math every DM should know, with examples.">
-<meta name="twitter:image" content="/assets/og-image.png">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-effective-hp.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/guides.html"},{"@type":"ListItem","position":3,"name":"Effective HP in D&D 5e","item":"/effective-hp-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"Effective HP in D&D 5e: How Resistances Change Everything","description":"Effective HP in D&D 5e: how resistances, immunities, regeneration and legendary resistance change a monster's real hit points — with worked math and a free calculator.","url":"/effective-hp-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"/effective-hp-dnd-5e.html"},"image":"/assets/og-image.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://5ehpcalculators.online/guides.html"},{"@type":"ListItem","position":3,"name":"Effective HP in D&D 5e","item":"https://5ehpcalculators.online/effective-hp-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"Effective HP in D&D 5e: How Resistances Change Everything","description":"Effective HP in D&D 5e: how resistances, immunities, regeneration and legendary resistance change a monster's real hit points — with worked math and a free calculator.","url":"https://5ehpcalculators.online/effective-hp-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://5ehpcalculators.online/effective-hp-dnd-5e.html"},"image":"https://5ehpcalculators.online/assets/og-effective-hp.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202611251412">
-<link rel="stylesheet" href="extra.css?v=202611251412">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div class="container">
@@ -52,7 +52,7 @@
 <button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌓</button>
 </header>
 
-<main class="prose">
+<main class="prose" id="article-top">
 <h1>Effective HP in D&amp;D 5e: How Resistances Change Everything</h1>
 <p class="lead">Your fire-elemental boss has 150 hit points on paper. Your party's wizard has been waiting six sessions for <strong>Fireball</strong>. Congratulations — you're about to discover that the boss's <em>real</em> hit point total was never 150. Welcome to <strong>effective HP in D&amp;D 5e</strong>: the hidden number that decides how long monsters actually survive, and the single most underused piece of math in homebrew design.</p>
 
@@ -62,11 +62,27 @@
 
 <p>Here's the core idea in one sentence: <strong>paper HP is what a monster is written with; effective HP is what the party has to grind through</strong> — and the gap between the two can be 0%, 50%, or literally infinite. By the end of this guide you'll compute effective hit points for any creature against any party, use the DMG's official adjustment multipliers, and stop accidentally building glass cannons (or unkillable sponges).</p>
 
-<h2>What Is Effective HP in D&amp;D 5e? (The Simple Definition)</h2>
+<nav class="guide-toc" aria-label="Table of contents">
+<p class="guide-toc-title">In this guide</p>
+<ol>
+<li><a href="#what-is-effective-hp-in-d-and-d-5e-the-simple-definition">What Is Effective HP in D&amp;D 5e? (The Simple Definition)</a></li>
+<li><a href="#the-three-core-multipliers-resistance-immunity-vulnerability">The Three Core Multipliers: Resistance, Immunity, Vulnerability</a></li>
+<li><a href="#the-dmg-s-official-ehp-adjustment-table-p-278">The DMG's Official EHP Adjustment Table (p. 278)</a></li>
+<li><a href="#regeneration-the-quiet-ehp-multiplier">Regeneration: The Quiet EHP Multiplier</a></li>
+<li><a href="#legendary-resistances-effective-hp-against-save-or-die">Legendary Resistances: Effective HP Against Save-or-Die</a></li>
+<li><a href="#how-to-use-effective-hp-at-your-table-three-play-patterns">How to Use Effective HP at Your Table (Three Play Patterns)</a></li>
+<li><a href="#temp-hp-and-minions-the-two-edge-cases-worth-pricing">Temp HP and Minions: The Two Edge Cases Worth Pricing</a></li>
+<li><a href="#frequently-asked-questions-about-effective-hp-in-5e">Frequently Asked Questions About Effective HP in 5e</a></li>
+<li><a href="#conclusion-read-the-traits-not-the-hp-line">Conclusion: Read the Traits, Not the HP Line</a></li>
+<li><a href="#sources-and-further-reading">Sources &amp; Further Reading</a></li>
+</ol>
+</nav>
+
+<h2 id="what-is-effective-hp-in-d-and-d-5e-the-simple-definition">What Is Effective HP in D&amp;D 5e? (The Simple Definition)</h2>
 <p><strong>Effective HP (EHP) is the amount of raw damage a creature absorbs before dying, once resistances, immunities, vulnerabilities, regeneration and similar mitigation are priced in.</strong> It answers the question DMs actually ask: <em>how long will this thing last against my table?</em></p>
 <p>Featured-snippet version, for the skimmers: <strong>to calculate effective HP in 5e, take the monster's hit points and divide by 0.5 for each commonly-faced resistance, double it for common immunities, halve it for vulnerabilities, and add the value of regeneration and other mitigation traits.</strong> Now let's unpack each multiplier properly, because the details are where the real power lies.</p>
 
-<h2>The Three Core Multipliers: Resistance, Immunity, Vulnerability</h2>
+<h2 id="the-three-core-multipliers-resistance-immunity-vulnerability">The Three Core Multipliers: Resistance, Immunity, Vulnerability</h2>
 <p>Fifth edition gives damage mitigation exactly three gears, and each one changes incoming damage at the moment of application:</p>
 <ul>
 <li><strong>Resistance</strong> — the creature takes <strong>half</strong> damage from that type → EHP doubles against that damage source (×2 effective toughness).</li>
@@ -79,7 +95,7 @@
 <p>Resistance applies <strong>per damage instance</strong>, and this is where effective HP calculations go sideways. A fighter hitting twice with a longsword deals two separate slashing instances — each is halved. A Fireball is one fire instance — halved once. But a <em>flaming sword</em> deals piercing <em>plus fire</em> in one instance: against a creature resistant to fire but not to piercing, <strong>only the fire portion is halved</strong>. Multi-damage instances are mixed, not treated wholesale.</p>
 <p>The practical consequence: <strong>resistance to a single common type (like fire) cuts the damage of type-locked casters dramatically, but only shaves mixed martial parties by a fraction.</strong> If you want a tanky bruiser without nerfing fighters into boredom, resistance to <em>one</em> element is the surgical tool.</p>
 
-<h2>The DMG's Official EHP Adjustment Table (p. 278)</h2>
+<h2 id="the-dmg-s-official-ehp-adjustment-table-p-278">The DMG's Official EHP Adjustment Table (p. 278)</h2>
 <p>You don't have to trust my arithmetic — the <strong>Dungeon Master's Guide's "Creating a Monster" chapter (2014, p. 278)</strong> tells designers to adjust a creature's effective hit points when assigning challenge rating. The official multipliers:</p>
 <table>
 <thead><tr><th>Trait</th><th>Common damage types</th><th>Uncommon types</th></tr></thead>
@@ -100,17 +116,17 @@
 </ul>
 <p>Three little trait lines turned a CR 5 into nearly a CR 8 defensively. This is exactly the math the <a href="effective-hp.html">Effective HP Calculator</a> automates: it walks through resistances, immunities, vulnerabilities, legendary resistances, regeneration and temp HP, then shows the recalculated total and what it implies for challenge rating.</p>
 
-<h2>Regeneration: The Quiet EHP Multiplier</h2>
+<h2 id="regeneration-the-quiet-ehp-multiplier">Regeneration: The Quiet EHP Multiplier</h2>
 <p>Regeneration doesn't halve or double anything — it <strong>refunds HP every round</strong>, which makes its value depend on how hard you're hitting. The formula worth memorizing:</p>
 <p><strong>Net damage per round = party DPR − regeneration</strong> (until the regen-stopping condition is met)</p>
 <p>A troll regenerating 10 HP per round facing a party dealing 40 damage per round isn't a 138 HP creature — it's a (138 + 10×rounds) creature that only dies if the party can push through <em>net</em> 30 damage per round or land the acid/fire shutdown. If they can't? <strong>Effective HP: infinite.</strong> The trick that stops the regen is the real boss mechanic; the HP number is just a countdown around it.</p>
 <p>The same logic applies to <strong>shield-style reactions, temp HP gained each round, and "heals when hit by X" traits</strong>. Whenever a monster regains resources during the fight, you're computing EHP, not reading HP.</p>
 
-<h2>Legendary Resistances: Effective HP Against Save-or-Die</h2>
+<h2 id="legendary-resistances-effective-hp-against-save-or-die">Legendary Resistances: Effective HP Against Save-or-Die</h2>
 <p>Here's a subtle one most DMs miss: legendary resistance protects against <strong>failed saving throws</strong>, not damage. So against a martial party it adds almost nothing. Against a control caster with Hold Monster and Dominate? Three automatic successes per day are worth more than any HP pool, because <strong>a monster that never loses its turns can't be killed by damage-per-round math at all</strong>.</p>
 <p>The lesson for builders: if your boss is meant to face control-heavy parties, legendary resistance raises effective survivability in a way no HP bump can replicate — and the reverse matters too: <strong>giving a creature +100 HP does nothing against the wizard who never lets it act.</strong> Price both dimensions, not just the one you can count.</p>
 
-<h2>How to Use Effective HP at Your Table (Three Play Patterns)</h2>
+<h2 id="how-to-use-effective-hp-at-your-table-three-play-patterns">How to Use Effective HP at Your Table (Three Play Patterns)</h2>
 <ul>
 <li><strong>Designing bosses:</strong> pick the EHP you want the fight to last, then subtract mitigation — if your party deals 45 DPR and you want a 4-round boss, a fire-locked party fighting a fire-resistant boss needs only ~90 paper HP, not 180.</li>
 <li><strong>Diagnosing boring fights:</strong> if the brute dies too fast, add a resistance instead of HP — it fixes pacing without inflating the statblock.</li>
@@ -118,11 +134,11 @@
 </ul>
 <p>The <a href="effective-hp.html">Effective HP Calculator</a> handles all three patterns with dedicated inputs for each trait type, including the mixed AND/OR damage instances that make manual math error-prone. For the full challenge-rating workflow around it, pair it with the <a href="cr-calculator.html">CR Calculator</a>.</p>
 
-<h2>Temp HP and Minions: The Two Edge Cases Worth Pricing</h2>
+<h2 id="temp-hp-and-minions-the-two-edge-cases-worth-pricing">Temp HP and Minions: The Two Edge Cases Worth Pricing</h2>
 <p>Two mechanics sit just outside the multipliers but swing real fights. First, <strong>temporary HP granted at initiative or each round</strong> (a "shield wall" trait, for example) acts as regen in disguise: 10 temp HP per round is worth exactly as much as 10 regeneration to the creature's staying power, so price it the same way — against party DPR, per round, until it stops.</p>
 <p>Second, <strong>minion crowds change whose HP matters</strong>. Five 5 HP guards behind a wall aren't 25 effective HP — they're four <em>actions</em> of point-blank interference, because area damage wipes them at once and single-target attacks waste most of their overkill. That's why the encounter multiplier in our <a href="encounter-building-dnd-5e.html">encounter-building guide</a> exists, and why "just add more bodies" raises difficulty faster than any HP buff. The <a href="effective-hp.html">Effective HP Calculator</a> handles the first case directly; for the second, trust the Encounter Builder's multipliers over gut feel.</p>
 
-<h2>Frequently Asked Questions About Effective HP in 5e</h2>
+<h2 id="frequently-asked-questions-about-effective-hp-in-5e">Frequently Asked Questions About Effective HP in 5e</h2>
 
 <h3>How do you calculate effective hit points in D&amp;D 5e?</h3>
 <p>Start with the creature's hit points, then multiply by the DMG's adjustment values: ×1.5 for each resistance to common damage types, ×2 for common immunities, ×0.5 for vulnerabilities, and add the expected value of regeneration and similar recovery. The result is the damage the party must actually deal to end the fight.</p>
@@ -136,12 +152,12 @@
 <h3>How much do legendary resistances add to effective HP?</h3>
 <p>They add nothing against raw damage, but roughly three "free turns" against save-based control effects. Against a control-heavy party, that protection is worth more than hundreds of HP, because a creature that keeps its turns keeps dealing its damage — the fight's math simply resets each round.</p>
 
-<h2>Conclusion: Read the Traits, Not the HP Line</h2>
+<h2 id="conclusion-read-the-traits-not-the-hp-line">Conclusion: Read the Traits, Not the HP Line</h2>
 <p>Effective HP is the reframe that changes how you read every statblock forever: <strong>the HP line is the beginning of the calculation, not the answer</strong>. Resistances and immunities are HP in disguise, regeneration is an HP faucet, and legendary resistance is HP against the spells that actually end bosses. Compute it once and you'll never eyeball a monster the same way again — and the <a href="effective-hp.html">Effective HP Calculator</a> will do it in the time it takes your wizard to describe Fireball.</p>
 <p>Now that you can price <em>toughness</em>, the natural next question is what all that math <em>means</em> for the number printed next to "Challenge" — the rating every table argues about. That's <a href="challenge-rating-dnd-5e.html">Challenge Rating 5e Explained: How CR Actually Works</a>, and it's where this series turns from reading statblocks to building them. <strong>Read also:</strong> <a href="how-to-calculate-hp-dnd-5e.html">how to calculate HP in D&amp;D 5e</a> and the <a href="guides.html">full guide library</a>.</p>
 
 <div class="author-bio" style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 40px 0; display: flex; gap: 20px; align-items: center;">
-    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" width="80" height="80" loading="lazy" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
     <div>
         <h4 style="margin: 0 0 8px 0; font-size: 1.1rem; color: var(--fg);">About the Author: Daniel</h4>
         <p style="margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5;">
@@ -150,17 +166,29 @@
     </div>
 </div>
 
+<div class="related-guides">
+<h2>Keep Reading: The Rest of the Series</h2>
+<div class="related-grid">
+<a class="related-card" href="how-to-calculate-hp-dnd-5e.html"><span class="related-num">Guide 1</span>How to Calculate HP in D&D 5e<span class="related-sub">Average HP, leveling up, multiclassing, common mistakes</span></a>
+<a class="related-card" href="challenge-rating-dnd-5e.html"><span class="related-num">Guide 3</span>Challenge Rating, Explained<span class="related-sub">The DMG CR formula — and running it in reverse</span></a>
+<a class="related-card" href="encounter-building-dnd-5e.html"><span class="related-num">Guide 4</span>Encounter Building in D&D 5e<span class="related-sub">XP thresholds, the multiplier, difficulty bands</span></a>
+<a class="related-card" href="dice-probability-dnd-5e.html"><span class="related-num">Guide 5</span>Dice Probability in D&D 5e<span class="related-sub">Hit chance, advantage, bell curves, DC benchmarks</span></a>
+<a class="related-card" href="guides.html"><span class="related-num">Hub</span>All 5 guides<span class="related-sub">The full 5e HP Forge library</span></a>
+</div>
+</div>
+
 <div class="cta-box">
 <strong>Try it now:</strong> open the free <a href="effective-hp.html">Effective HP Calculator</a>, enter your creature's HP, tick "resistance to fire" and watch the recalculated total jump. Then take the series in order: <a href="challenge-rating-dnd-5e.html">Challenge Rating 5e</a> → <a href="encounter-building-dnd-5e.html">Balanced Encounters</a> → <a href="dice-probability-dnd-5e.html">Dice Probability</a> → <a href="how-to-calculate-hp-dnd-5e.html">HP Calculation</a>.
 </div>
 
-<h2>Sources &amp; Further Reading</h2>
+<h2 id="sources-and-further-reading">Sources &amp; Further Reading</h2>
 <ol class="citations">
 <li><em>Dungeon Master's Guide</em> (2014), ch. 9 "Creating a Monster," pp. 273–278 — effective hit points adjustments for resistances, immunities and vulnerabilities.</li>
 <li><em>Monster Manual</em> (2014), introduction and the troll statblock — regeneration mechanics and their table conventions.</li>
 <li><em>Player's Handbook</em> (2014), ch. 9 "Combat" — applying resistance, immunity and vulnerability to damage instances.</li>
 <li><em>Systems Reference Document 5.1</em> (SRD 5.1), Wizards of the Coast, licensed under CC BY 4.0.</li>
 </ol>
+<a class="to-top" href="#article-top" aria-label="Back to top">&#8593;</a>
 </main>
 
 <footer class="site-footer">
@@ -176,11 +204,11 @@
 <a href="terms.html">Terms of Use</a>
 </div>
 <div class="fineprint">
-© <span id="footerYear">2026</span> Daniel · Code licensed under the MIT License.<br>
+© <span id="footerYear">2025</span> Daniel · All rights reserved.<br>
 Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast. Rules content based on the D&amp;D 5e SRD 5.1 (CC BY 4.0).
 </div>
 </footer>
 </div>
-<script src="common.js?v=202611251412" defer></script>
+<script src="common.js" defer></script>
 </body>
 </html>

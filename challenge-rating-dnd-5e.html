@@ -7,7 +7,7 @@
 <meta name="description" content="Challenge rating in D&D 5e explained: the DMG p.274 CR math, defensive and offensive CR, XP by CR, and how to reverse-engineer any homebrew monster's challenge rating.">
 <meta name="theme-color" content="#8b3a3a">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="/challenge-rating-dnd-5e.html">
+<link rel="canonical" href="https://5ehpcalculators.online/challenge-rating-dnd-5e.html">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
@@ -16,23 +16,23 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Challenge Rating 5e Explained: How CR Actually Works">
 <meta property="og:description" content="The DMG p.274 CR math, defensive and offensive challenge rating, XP by CR, and how to reverse-engineer any homebrew monster — with worked examples.">
-<meta property="og:url" content="/challenge-rating-dnd-5e.html">
-<meta property="og:image" content="/assets/og-image.png">
+<meta property="og:url" content="https://5ehpcalculators.online/challenge-rating-dnd-5e.html">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-challenge-rating.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="5e HP Forge — D&amp;D 5e HP Calculator &amp; Monster Builder">
+<meta property="og:image:alt" content="Guide 3 of 5 — Challenge Rating, Explained">
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
 <meta property="article:published_time" content="2026-11-25">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Challenge Rating 5e Explained: How CR Actually Works">
 <meta name="twitter:description" content="The DMG p.274 CR math, defensive and offensive challenge rating, XP by CR, and how to reverse-engineer any homebrew monster — with worked examples.">
-<meta name="twitter:image" content="/assets/og-image.png">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-challenge-rating.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"/"},{"@type":"ListItem","position":2,"name":"Guides","item":"/guides.html"},{"@type":"ListItem","position":3,"name":"Challenge Rating 5e Explained","item":"/challenge-rating-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"Challenge Rating 5e Explained: How CR Actually Works","description":"Challenge rating in D&D 5e explained: the DMG p.274 CR math, defensive and offensive CR, XP by CR, and how to reverse-engineer any homebrew monster's challenge rating.","url":"/challenge-rating-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"/challenge-rating-dnd-5e.html"},"image":"/assets/og-image.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://5ehpcalculators.online/guides.html"},{"@type":"ListItem","position":3,"name":"Challenge Rating 5e Explained","item":"https://5ehpcalculators.online/challenge-rating-dnd-5e.html"}]},{"@type":"BlogPosting","headline":"Challenge Rating 5e Explained: How CR Actually Works","description":"Challenge rating in D&D 5e explained: the DMG p.274 CR math, defensive and offensive CR, XP by CR, and how to reverse-engineer any homebrew monster's challenge rating.","url":"https://5ehpcalculators.online/challenge-rating-dnd-5e.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://5ehpcalculators.online/challenge-rating-dnd-5e.html"},"image":"https://5ehpcalculators.online/assets/og-challenge-rating.png","datePublished":"2026-11-25","dateModified":"2026-11-25","inLanguage":"en","author":{"@type":"Person","name":"Daniel","description":"Software engineer and Dungeon Master, creator of 5e HP Forge"},"publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202611251412">
-<link rel="stylesheet" href="extra.css?v=202611251412">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div class="container">
@@ -52,7 +52,7 @@
 <button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌓</button>
 </header>
 
-<main class="prose">
+<main class="prose" id="article-top">
 <h1>Challenge Rating 5e Explained: How CR Actually Works</h1>
 <p class="lead">Ask five DMs what challenge rating means and you'll get six answers — "it's the monster's level," "it's XP," "it's vibes." The truth is more useful than all of those: <strong>challenge rating in D&amp;D 5e is a compact summary of two numbers — how hard a creature is to kill, and how fast it kills you</strong> — and the official math behind it fits on one page of the Dungeon Master's Guide. This guide walks you through that page, then shows you how to run it in reverse to build statblocks that land exactly where you aim.</p>
 
@@ -62,7 +62,21 @@
 
 <p>By the end you'll know exactly what CR promises, how defensive and offensive CR are each derived from the monster's statistics, how the final number is averaged and adjusted, and the honest answer to "is CR accurate?" — plus the two free tools that do all the arithmetic for you.</p>
 
-<h2>What Challenge Rating Actually Promises (and What It Doesn't)</h2>
+<nav class="guide-toc" aria-label="Table of contents">
+<p class="guide-toc-title">In this guide</p>
+<ol>
+<li><a href="#what-challenge-rating-actually-promises-and-what-it-doesn-t">What Challenge Rating Actually Promises (and What It Doesn't)</a></li>
+<li><a href="#the-dmg-p-274-method-defensive-cr-offensive-cr-averaged">The DMG p. 274 Method: Defensive CR + Offensive CR, Averaged</a></li>
+<li><a href="#worked-example-building-a-cr-4-monster-from-a-blank-page">Worked Example: Building a CR 4 Monster From a Blank Page</a></li>
+<li><a href="#why-published-monsters-break-the-rules-and-when-you-can-too">Why Published Monsters "Break" the Rules (and When You Can Too)</a></li>
+<li><a href="#is-challenge-rating-accurate-the-honest-answer">Is Challenge Rating Accurate? (The Honest Answer)</a></li>
+<li><a href="#frequently-asked-questions-about-challenge-rating-in-5e">Frequently Asked Questions About Challenge Rating in 5e</a></li>
+<li><a href="#conclusion-cr-is-a-formula-not-a-feeling">Conclusion: CR Is a Formula, Not a Feeling</a></li>
+<li><a href="#sources-and-further-reading">Sources &amp; Further Reading</a></li>
+</ol>
+</nav>
+
+<h2 id="what-challenge-rating-actually-promises-and-what-it-doesn-t">What Challenge Rating Actually Promises (and What It Doesn't)</h2>
 <p>Challenge rating is a <strong>defensive-plus-offensive benchmark calibrated for a party of four standard characters whose levels equal the CR</strong>. A CR 3 creature is a fair — roughly medium-difficulty — single opponent for four level 3 PCs, <em>with caveats we'll get to</em>. Three consequences follow immediately:</p>
 <ul>
 <li><strong>CR is not a character level.</strong> It's a benchmark built from statistics, not an adventurer mirror — PCs have spells, items and players; monsters have math.</li>
@@ -82,7 +96,7 @@
 <h3>Proficiency Bonus by CR: The Hidden Clock</h3>
 <p>CR also sets the creature's <strong>proficiency bonus</strong>: +2 for CR 0–1, +3 for CR 2–4, +4 for CR 5–8, +5 for CR 9–12, +6 for CR 13–16, and so on in steps of one per four CR. Attack bonuses and save DCs inherit it, which is why a "CR 8" creature should be hitting noticeably more often than a "CR 2" one. If your homebrew's attack bonus is below its CR-implied baseline, the creature is offensive CR fraud — it will feel one to two CR softer than its label.</p>
 
-<h2>The DMG p. 274 Method: Defensive CR + Offensive CR, Averaged</h2>
+<h2 id="the-dmg-p-274-method-defensive-cr-offensive-cr-averaged">The DMG p. 274 Method: Defensive CR + Offensive CR, Averaged</h2>
 <p>The official construction process in the <strong>Dungeon Master's Guide (2014, pp. 273–274)</strong> builds CR from two halves. You compute each half from the creature's statistics, then <strong>average them (rounding up, 0.5 and above)</strong> to get the final rating.</p>
 
 <h3>Step 1: Defensive CR From Hit Points and Armor Class</h3>
@@ -116,7 +130,7 @@
 <h3>Step 3: Average and Finish</h3>
 <p>Final CR = (defensive CR + offensive CR) ÷ 2, rounding 0.5 upward. A creature with defensive CR 3 and offensive CR 5 is CR 4. That averaging step is the reason lopsided monsters exist in every published book — and the reason your homebrew should be checked <em>per half</em>, not just at the end.</p>
 
-<h2>Worked Example: Building a CR 4 Monster From a Blank Page</h2>
+<h2 id="worked-example-building-a-cr-4-monster-from-a-blank-page">Worked Example: Building a CR 4 Monster From a Blank Page</h2>
 <p>Let's use the method as a <strong>design tool</strong>, not just an audit — this is the exact workflow the <a href="reverse-engineer.html">Reverse Engineer tool</a> automates:</p>
 <ol>
 <li><strong>Target CR 4.</strong> HP band 116–130, AC 14; damage band 27–32, attack +5 (DC 14).</li>
@@ -126,15 +140,15 @@
 <li><strong>Final:</strong> defensive 4 (119 HP, AC 14), offensive 4 → <strong>CR 4, 1,100 XP</strong>. The <a href="cr-calculator.html">CR Calculator</a> runs this entire audit — defensive, offensive, special-trait adjustments — in one screen.</li>
 </ol>
 
-<h2>Why Published Monsters "Break" the Rules (and When You Can Too)</h2>
+<h2 id="why-published-monsters-break-the-rules-and-when-you-can-too">Why Published Monsters "Break" the Rules (and When You Can Too)</h2>
 <p>Spend ten minutes with the Monster Manual and you'll find CR 13 creatures with AC 16 where the table says 19, and damage output that wanders whole CRs off its band. That's not sloppiness — it's the DMG's own escape hatch: <strong>special traits and role-specific design can pay for deviations</strong>. Fly speeds, at-will invisibility, legendary actions and pack tactics all purchase real combat power that the raw five numbers don't capture.</p>
 <p>The practical guidance for homebrew: <strong>deviate deliberately, one axis at a time, and know which half you're inflating</strong>. If your creature is defensively fat, its offense should sit at or under band, and vice versa. Problems come from stacking both halves above the label — that's how "CR 6" bosses delete parties.</p>
 
-<h2>Is Challenge Rating Accurate? (The Honest Answer)</h2>
+<h2 id="is-challenge-rating-accurate-the-honest-answer">Is Challenge Rating Accurate? (The Honest Answer)</h2>
 <p>CR is <strong>accurate at its job</strong> — a first-order difficulty estimate for a party of four no-frills characters — and unreliable beyond it. It doesn't know your party has a Twilight cleric, that the fight is in a favor-the-monster crater, or that your players optimize. Treat CR as the <em>starting</em> estimate, refine with <a href="encounter-building-dnd-5e.html">XP thresholds and multipliers</a>, and for the truly important fights, simulate: the <a href="monte-carlo.html">Monte Carlo Combat Simulator</a> runs a thousand rounds of the actual fight and tells you the win rate that no label can.</p>
 <p>For low-level play specifically, remember the classic edge: <strong>below level 5, one big swing can down a character</strong>, so a single "fair" CR-equal monster plays harder than the math suggests. Round down on CR, up on caution.</p>
 
-<h2>Frequently Asked Questions About Challenge Rating in 5e</h2>
+<h2 id="frequently-asked-questions-about-challenge-rating-in-5e">Frequently Asked Questions About Challenge Rating in 5e</h2>
 
 <h3>How is challenge rating calculated in D&amp;D 5e?</h3>
 <p>Per the DMG (2014, pp. 273–274): derive defensive CR from effective HP and AC, derive offensive CR from expected three-round damage and attack bonus, then average the two and round 0.5 up. Adjust each half by ±1 CR for every 2 points its AC, attack bonus or save DC deviates from the expected values.</p>
@@ -148,12 +162,12 @@
 <h3>Can a monster's CR change during a fight?</h3>
 <p>Its printed CR doesn't, but its <em>effective</em> danger does: resisted damage sources, broken regeneration, lost legendary resistances and ruined terrain all shift how the creature performs relative to its label. Smart players push monsters below their label; smart DMs build traits that resist exactly that.</p>
 
-<h2>Conclusion: CR Is a Formula, Not a Feeling</h2>
+<h2 id="conclusion-cr-is-a-formula-not-a-feeling">Conclusion: CR Is a Formula, Not a Feeling</h2>
 <p>Challenge rating stops being mysterious the moment you see its two halves: <strong>how much damage the creature can absorb (effective HP and AC) and how much it can deal (three-round damage and attack bonus), averaged into one label</strong>. Use it as your first estimate, audit both halves separately, and let tools carry the arithmetic — the <a href="cr-calculator.html">CR Calculator</a> for auditing finished statblocks, the <a href="reverse-engineer.html">Reverse Engineer</a> for building from a target CR down. Your homebrew will land where you aim, every time.</p>
 <p>One CR is a per-creature label, though — and your fights are never one creature. The next guide turns CR into <strong>whole-encounter difficulty</strong>: XP thresholds, multipliers, and the action-economy truth the labels hide. Continue to <a href="encounter-building-dnd-5e.html">How to Build Balanced Encounters in D&amp;D 5e</a>, or catch up on <a href="how-to-calculate-hp-dnd-5e.html">HP calculation</a> and <a href="effective-hp-dnd-5e.html">effective HP</a> first.</p>
 
 <div class="author-bio" style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 40px 0; display: flex; gap: 20px; align-items: center;">
-    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+    <img src="/images/author-daniel.jpg" alt="Daniel - Creator of 5e HP Forge" width="80" height="80" loading="lazy" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
     <div>
         <h4 style="margin: 0 0 8px 0; font-size: 1.1rem; color: var(--fg);">About the Author: Daniel</h4>
         <p style="margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5;">
@@ -162,17 +176,29 @@
     </div>
 </div>
 
+<div class="related-guides">
+<h2>Keep Reading: The Rest of the Series</h2>
+<div class="related-grid">
+<a class="related-card" href="how-to-calculate-hp-dnd-5e.html"><span class="related-num">Guide 1</span>How to Calculate HP in D&D 5e<span class="related-sub">Average HP, leveling up, multiclassing, common mistakes</span></a>
+<a class="related-card" href="effective-hp-dnd-5e.html"><span class="related-num">Guide 2</span>Effective HP in D&D 5e<span class="related-sub">Price resistances, regeneration & legendary resistance</span></a>
+<a class="related-card" href="encounter-building-dnd-5e.html"><span class="related-num">Guide 4</span>Encounter Building in D&D 5e<span class="related-sub">XP thresholds, the multiplier, difficulty bands</span></a>
+<a class="related-card" href="dice-probability-dnd-5e.html"><span class="related-num">Guide 5</span>Dice Probability in D&D 5e<span class="related-sub">Hit chance, advantage, bell curves, DC benchmarks</span></a>
+<a class="related-card" href="guides.html"><span class="related-num">Hub</span>All 5 guides<span class="related-sub">The full 5e HP Forge library</span></a>
+</div>
+</div>
+
 <div class="cta-box">
 <strong>Audit your statblock now:</strong> open the free <a href="cr-calculator.html">CR Calculator</a>, enter your creature's HP, AC, damage and attack bonus — it shows defensive CR, offensive CR and the final label side by side. Then continue: <a href="encounter-building-dnd-5e.html">Balanced Encounters</a> → <a href="dice-probability-dnd-5e.html">Dice Probability</a> → <a href="effective-hp-dnd-5e.html">Effective HP</a> → <a href="how-to-calculate-hp-dnd-5e.html">HP Calculation</a>.
 </div>
 
-<h2>Sources &amp; Further Reading</h2>
+<h2 id="sources-and-further-reading">Sources &amp; Further Reading</h2>
 <ol class="citations">
 <li><em>Dungeon Master's Guide</em> (2014), ch. 9 "Creating Monsters," pp. 273–274 — Challenge Rating by character level, monster statistics by CR, and the defensive/offensive CR tables.</li>
 <li><em>Dungeon Master's Guide</em> (2014), ch. 13 "Creating Encounters" — XP by challenge rating and encounter difficulty budgets.</li>
 <li><em>Monster Manual</em> (2014), introduction — hit dice by size, average HP, and CR conventions for published creatures.</li>
 <li><em>Systems Reference Document 5.1</em> (SRD 5.1), Wizards of the Coast, licensed under CC BY 4.0.</li>
 </ol>
+<a class="to-top" href="#article-top" aria-label="Back to top">&#8593;</a>
 </main>
 
 <footer class="site-footer">
@@ -188,11 +214,11 @@
 <a href="terms.html">Terms of Use</a>
 </div>
 <div class="fineprint">
-© <span id="footerYear">2026</span> Daniel · Code licensed under the MIT License.<br>
+© <span id="footerYear">2025</span> Daniel · All rights reserved.<br>
 Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast. Rules content based on the D&amp;D 5e SRD 5.1 (CC BY 4.0).
 </div>
 </footer>
 </div>
-<script src="common.js?v=202611251412" defer></script>
+<script src="common.js" defer></script>
 </body>
 </html>
