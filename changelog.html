@@ -30,8 +30,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"5e HP Forge","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Changelog","item":"https://5ehpcalculators.online/changelog.html"}]},{"@type":"WebPage","name":"Changelog — D&D 5e HP Calculator & Monster Builder","url":"https://5ehpcalculators.online/changelog.html","description":"Version history of the 5e HP Forge: 20 core tools, then the v4 DM extras, v5 power tools and v6 bestiary, export and settings modules.","isPartOf":{"@type":"WebSite","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202612061520">
-<link rel="stylesheet" href="extra.css?v=202612061520">
+<link rel="stylesheet" href="styles.css?v=202612061718">
+<link rel="stylesheet" href="extra.css?v=202612061718">
 </head>
 <body>
 <div class="container">
@@ -54,6 +54,19 @@
 <main class="prose">
 <h1>Changelog</h1>
 <p class="updated">Newest first · Feature releases are numbered; individual dates are not tracked</p>
+<div class="changelog-version">
+<div class="version-head">
+<span class="version-tag">Workers deployment fix</span>
+<span class="version-note">production config corrected for Cloudflare Workers Static Assets</span>
+</div>
+<ul>
+<li>⚙️ <strong>Wrangler config rewritten for Workers</strong> — added a <code>[assets]</code> block to <code>wrangler.toml</code> with <code>html_handling = "none"</code> (serves <code>/about.html</code> directly at HTTP 200 instead of 307-redirecting to <code>/about</code>, matching every canonical, sitemap and internal link) and <code>not_found_handling = "404-page"</code> (serves <code>404.html</code> with a real 404 status for unknown paths, instead of an empty body). A parallel <code>wrangler.pages.toml</code> is included for Cloudflare Pages — both deployment targets are equally supported.</li>
+<li>🧾 <strong>Header deduplication</strong> — the <code>/assets/*</code> immutable-cache rule moved from <code>_headers</code> into <code>[[assets.headers]]</code> in <code>wrangler.toml</code>. This stops Workers from concatenating its own default <code>Cache-Control</code> with the one in <code>_headers</code>, which was producing a malformed duplicate header on PNG responses.</li>
+<li>🏷️ <strong>Donate &amp; contact links use <code>fat90daniel</code></strong> — the Buy Me a Coffee, Ko-fi, GitHub Sponsors, PayPal.me and GitHub Issues links previously pointed at the placeholder slug <code>/Daniel</code>; the GitHub Issues URL in particular 404'd because no such repo exists. All five now point at <code>fat90daniel</code>, matching the Cloudflare account subdomain on the live deployment.</li>
+<li>📋 <strong>Deployment checklist</strong> — a new <code>DEPLOYMENT_CHECKLIST.md</code> walks through the three remaining dashboard-side steps that code cannot perform: moving <code>5ehpcalculators.online</code> DNS to Cloudflare, adding the domain as a Worker Custom Domain, and enabling Cloudflare Email Routing for <code>daniel@5ehpcalculators.online</code>.</li>
+<li>🔀 <strong>Dual deploy target</strong> — the project now ships with both <code>wrangler.toml</code> (Workers Static Assets) and <code>wrangler.pages.toml</code> (Cloudflare Pages). Both are equally valid for this static site. <code>deploy.sh</code> takes a <code>workers</code> or <code>pages</code> argument (default <code>workers</code>, matching the current deployment), and the GitHub Actions workflow exposes the same choice as a manual trigger input. Pages honours <code>_headers</code> and <code>_redirects</code> natively; Workers uses the <code>[assets]</code> block in <code>wrangler.toml</code> for the same effect — pick whichever you already have set up in your Cloudflare account.</li>
+</ul>
+</div>
 <div class="changelog-version">
 <div class="version-head">
 <span class="version-tag">Licensing change</span>
@@ -183,6 +196,6 @@ Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast.
 </div>
 </footer>
 </div>
-<script src="common.js?v=202612061520" defer></script>
+<script src="common.js?v=202612061718" defer></script>
 </body>
 </html>

@@ -1,9 +1,18 @@
-name: Deploy to Cloudflare Pages
+name: Deploy to Cloudflare
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      target:
+        description: "Deployment target (workers or pages)"
+        required: false
+        default: "workers"
+        type: choice
+        options:
+          - workers
+          - pages
 
 permissions:
   contents: read
@@ -17,9 +26,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy to Cloudflare Pages
+      - name: Deploy to Cloudflare Workers
+        if: github.event.inputs.target != 'pages'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy . --project-name=dnd-hp-calculator
+          command: deploy
+
+      - name: Deploy to Cloudflare Pages
+        if: github.event.inputs.target == 'pages'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=dnd-hp-calculator --branch=main

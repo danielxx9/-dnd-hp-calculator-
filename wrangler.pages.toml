@@ -1,0 +1,35 @@
+# Cloudflare Pages configuration — alternative to wrangler.toml (Workers).
+#
+# Use this file if you prefer to deploy via Cloudflare Pages instead of Workers.
+# Both deployment models are equally valid for this site — pick whichever you
+# already have configured in your Cloudflare dashboard.
+#
+# Deploy with:
+#   npx wrangler pages deploy . --project-name=dnd-hp-calculator --config wrangler.pages.toml
+#
+# Pages vs Workers — what each gives you for THIS site:
+#
+#   Pages:
+#     - Honours _redirects and _headers out of the box (no [assets] config needed)
+#     - 404.html served automatically for unknown paths
+#     - .html URLs served at 200 (no 307 redirects)
+#     - Git integration: connect GitHub repo, push to main, auto-deploys
+#     - Preview deployments on every PR (free)
+#
+#   Workers (see wrangler.toml):
+#     - Same static-site behaviour, configured via [assets] block
+#     - Edge-side logic possible (add a Worker script later if needed)
+#     - Workers free tier: 100k requests/day (Pages: unlimited)
+#     - Custom domains, email routing, analytics identical
+#
+# To switch from Workers to Pages:
+#   1. Delete wrangler.toml (or rename it to wrangler.workers.toml)
+#   2. Rename this file to wrangler.toml
+#   3. Run: npx wrangler pages deploy . --project-name=dnd-hp-calculator
+#   4. In Cloudflare dashboard: create a Pages project named "dnd-hp-calculator"
+#      (or connect your GitHub repo for auto-deploys)
+#   5. Add 5ehpcalculators.online as a Custom Domain on the Pages project
+
+name = "dnd-hp-calculator"
+pages_build_output_dir = "."
+compatibility_date = "2025-01-01"
