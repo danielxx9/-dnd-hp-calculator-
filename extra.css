@@ -469,3 +469,182 @@ html { scroll-behavior: smooth; }
   letter-spacing: 0.05em;
 }
 .related-sub { font-weight: 400; font-size: 0.85rem; color: var(--text2); }
+
+/* =========================================
+   Mobile Responsive Styles (5e HP Forge)
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+img, svg, canvas, video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablet & smaller laptops */
+@media (max-width: 900px) {
+  .tools-grid,
+  .card-grid,
+  .grid,
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 1rem;
+  }
+
+  main,
+  .container,
+  .content {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  html, body {
+    overflow-x: hidden;
+    font-size: 15px;
+  }
+
+  /* Header / Navbar: wrap cleanly and allow horizontal scroll on nav links */
+  header,
+  .site-header,
+  .navbar,
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.65rem 0.9rem;
+  }
+
+  .brand {
+    font-size: 1.1rem;
+    white-space: nowrap;
+  }
+
+  nav ul,
+  .nav-links {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.85rem;
+    width: 100%;
+    padding: 0.35rem 0 0.25rem;
+    margin: 0;
+    scrollbar-width: none;
+  }
+
+  nav ul::-webkit-scrollbar,
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav a,
+  .nav-links a {
+    white-space: nowrap;
+    font-size: 0.92rem;
+    padding: 0.3rem 0.1rem;
+  }
+
+  /* Headings */
+  h1 {
+    font-size: 1.35rem !important;
+    line-height: 1.25;
+  }
+
+  h2 {
+    font-size: 1.15rem;
+  }
+
+  /* Single-column cards & tool grids */
+  .tools-grid,
+  .card-grid,
+  .grid,
+  .grid-2,
+  .grid-3,
+  .row,
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 0.85rem;
+  }
+
+  .card,
+  .tool-card,
+  .panel,
+  .box {
+    padding: 1rem;
+    margin-bottom: 0.85rem;
+  }
+
+  /* Thumb-friendly inputs, selects, buttons (16px prevents iOS auto-zoom) */
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea {
+    width: 100% !important;
+    font-size: 16px !important;
+    min-height: 44px;
+    padding: 0.6rem 0.75rem;
+  }
+
+  button,
+  .btn,
+  .icon-btn {
+    min-height: 44px;
+    touch-action: manipulation;
+  }
+
+  .btn,
+  button:not(.icon-btn) {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btn-group,
+  .button-row,
+  .actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  /* Statblocks & data tables scroll cleanly inside container */
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+
+  /* Related monsters cross-link bar */
+  .related-monsters a {
+    display: inline-block;
+    padding: 0.35rem 0;
+    margin-right: 0.9rem;
+  }
+
+  /* Footer stacks cleanly */
+  footer,
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr !important;
+    gap: 1.25rem;
+    padding: 1.5rem 1rem;
+  }
+}
+
