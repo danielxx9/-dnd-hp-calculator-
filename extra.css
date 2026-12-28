@@ -648,3 +648,153 @@ img, svg, canvas, video {
   }
 }
 
+/* === 5E HP FORGE PERFECT MOBILE LAYER === */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+img, svg, canvas, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  html, body {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* Normal flow header — never overlaps content */
+  header,
+  .site-header,
+  .navbar,
+  .topbar {
+    position: relative !important;
+    top: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    width: 100% !important;
+    height: auto !important;
+    padding: 0.6rem 0.75rem !important;
+    overflow: visible !important;
+  }
+
+  /* Force ALL nav link containers into a clean horizontal swipe row */
+  header nav,
+  nav,
+  nav ul,
+  .nav-links,
+  .site-nav,
+  .header-links {
+    position: static !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 0.85rem !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 0.35rem 0.25rem !important;
+    margin: 0 !important;
+    list-style: none !important;
+    scrollbar-width: none !important;
+  }
+
+  header nav::-webkit-scrollbar,
+  nav::-webkit-scrollbar,
+  nav ul::-webkit-scrollbar,
+  .nav-links::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  header nav a,
+  nav a,
+  .nav-links a,
+  nav li,
+  nav li a {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    font-size: 0.9rem !important;
+    padding: 0.25rem 0.15rem !important;
+    display: inline-block !important;
+  }
+
+  .container,
+  main,
+  .content {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+  }
+
+  /* Compact 2-column grid for calculator tool tabs so calculator sits higher */
+  .tabs,
+  .tab-bar,
+  .tool-tabs,
+  [role="tablist"] {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.45rem !important;
+    width: 100% !important;
+  }
+
+  .tabs button,
+  .tab-bar button,
+  .tool-tabs button,
+  [role="tab"] {
+    width: 100% !important;
+    min-height: 40px !important;
+    padding: 0.45rem 0.5rem !important;
+    font-size: 0.86rem !important;
+    white-space: nowrap !important;
+  }
+
+  /* Prevent iOS auto-zoom on inputs */
+  input[type="text"],
+  input[type="number"],
+  input[type="search"],
+  select,
+  textarea {
+    width: 100% !important;
+    font-size: 16px !important;
+    min-height: 44px !important;
+  }
+
+  table {
+    display: block !important;
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .related-monsters p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+  }
+
+  footer,
+  .footer-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+    padding: 1.25rem 0.9rem !important;
+  }
+}
+/* === END PERFECT MOBILE LAYER === */
