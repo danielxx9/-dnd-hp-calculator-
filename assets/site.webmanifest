@@ -1,11 +1,11 @@
 {
-  "name": "D&D 5e HP Calculator & Monster Builder — 5e HP Forge",
+  "name": "5e HP Forge — D&D 5e HP Calculator & 20 DM Tools",
   "short_name": "5e HP Forge",
   "description": "20 free DM tools: hit-dice math, effective HP, CR builder, encounter & initiative tracking. Offline, no ads, no tracking.",
   "start_url": "/",
-  "display": "browser",
-  "background_color": "#8b3a3a",
-  "theme_color": "#8b3a3a",
+  "display": "standalone",
+  "background_color": "#fafaf9",
+  "theme_color": "#991b1b",
   "icons": [
     {
       "src": "/assets/android-chrome-192x192.png",

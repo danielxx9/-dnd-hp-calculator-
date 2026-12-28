@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       target:
-        description: "Deployment target (workers or pages)"
+        description: "Deployment target (pages or workers)"
         required: false
-        default: "workers"
+        default: "pages"
         type: choice
         options:
-          - workers
           - pages
+          - workers
 
 permissions:
   contents: read
@@ -26,18 +26,21 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy to Cloudflare Workers
-        if: github.event.inputs.target != 'pages'
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
-
       - name: Deploy to Cloudflare Pages
         if: github.event.inputs.target == 'pages'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # NOTE: no --config flag — Pages does not support custom config file
+          # paths. Wrangler auto-ignores the Workers-only wrangler.toml
+          # (prints a warning; verified on wrangler 4.171.0).
           command: pages deploy . --project-name=dnd-hp-calculator --branch=main
+
+      - name: Deploy to Cloudflare Workers
+        if: github.event.inputs.target == 'workers'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

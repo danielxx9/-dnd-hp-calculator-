@@ -6,7 +6,86 @@ Three things cannot be fixed in code; they need to be done in the Cloudflare das
 > - `wrangler.toml` — for Cloudflare Workers (Static Assets binding)
 > - `wrangler.pages.toml` — for Cloudflare Pages
 >
-> Pick whichever you already have set up. The custom-domain, email-routing, and DNS steps below are identical for both.
+> **Pages is now the default deploy target** (`./deploy.sh` with no argument, and the GitHub
+> Action, both deploy to Pages). The custom-domain, email-routing, and DNS steps below are
+> identical for both.
+
+---
+
+## Switching from Workers to Pages (one-time migration, ~10 minutes)
+
+Yes — the live site can move from the Worker to Pages. The repo already ships everything
+Pages needs (`_headers`, `_redirects`, `404.html`), and Pages handles **natively** the two
+things that had to be configured on Workers:
+
+| Concern | Workers (what we configured) | Pages (native behaviour) |
+|---|---|---|
+| `.html` URLs served at 200, no 307 redirect | `html_handling = "none"` in wrangler.toml | automatic |
+| Unknown paths → custom 404 page with HTTP 404 | `not_found_handling = "404-page"` | automatic |
+| Security headers | `_headers` file | `_headers` file (same) |
+| Cache rules | `_headers` file | `_headers` file (same) |
+
+Nothing in the HTML/CSS/JS changes.
+
+### 1. Deploy to Pages and verify
+
+```bash
+cd dnd-hp-calculator
+npx wrangler login          # once — opens the browser
+./deploy.sh pages           # creates the project (if needed) + uploads the whole site
+```
+
+- Wrangler will print a warning that it is **ignoring wrangler.toml** — that is expected
+  and harmless (that file is only used by `./deploy.sh workers`).
+- If `dnd-hp-calculator.pages.dev` turns out to be taken (pages.dev subdomains are global,
+  first come first served), use another project name:
+  `PAGES_PROJECT_NAME=5e-hp-forge ./deploy.sh pages`
+- This deploy ships **all pending fixes** (donate links → `/fat90daniel`, etc.), because it
+  uploads the current local files — the live Worker is still running the previous build.
+
+Verify on the pages.dev URL before touching the domain:
+
+```bash
+curl -sI https://dnd-hp-calculator.pages.dev/about.html | head -1
+# Expected: HTTP/2 200   (.html served directly — Pages does this natively)
+
+curl -s https://dnd-hp-calculator.pages.dev/no-such-page | grep -oE '<title>[^<]+</title>'
+# Expected: the custom 404 page title
+
+curl -sI https://dnd-hp-calculator.pages.dev/assets/og-image.png | grep -ci cache-control
+# Expected: 1   (single Cache-Control, no duplicates)
+```
+
+### 2. Move `5ehpcalculators.online` to the Pages project
+
+A hostname can only point to one project at a time, so **remove it from the Worker first**
+(the site is unreachable for roughly a minute — do the two steps back-to-back):
+
+1. **Workers & Pages → dnd-hp-calculator (the Worker) → Settings → Domains & Routes →
+   `5ehpcalculators.online` → Remove.**
+2. **Workers & Pages → dnd-hp-calculator (the Pages project) → Custom domains → Set up a
+   custom domain → `5ehpcalculators.online` → Activate.** Cloudflare recreates the DNS
+   record and re-issues the TLS certificate automatically (1–5 minutes — the zone already
+   has Universal SSL, so nothing to configure).
+3. Once `https://5ehpcalculators.online` serves the site again, delete the old Worker:
+   **Workers & Pages → dnd-hp-calculator → Settings → Delete**. (Optional, but keeps the
+   dashboard clean and avoids two competing deploy targets.)
+
+### 3. Re-check the zone settings (unchanged by the migration)
+
+These are zone-level settings and are still pending from the last audit:
+
+- **SSL/TLS → Edge Certificates → Always Use HTTPS → ON**
+- Same page → **HSTS → Enable** (`max-age=31536000`, includeSubDomains, no preload)
+- **Rules → Redirect Rules**: 301 `www.5ehpcalculators.online/*` → `https://5ehpcalculators.online/$1`
+- **Email → Email Routing** for `daniel@5ehpcalculators.online` (the address still bounces
+  until MX records are added)
+
+### 4. Future deploys
+
+`./deploy.sh` now defaults to Pages. Alternatively, connect the GitHub repo in the Pages
+project for auto-deploy on push — if you do that, disable the
+`.github/workflows/deploy.yml` Action so the two don't deploy over each other.
 
 ---
 
@@ -88,21 +167,21 @@ If any of these usernames is already taken on the platform, pick a different uni
 After cloning the updated repo locally (or pushing to GitHub and letting the GitHub Action run):
 
 ```bash
-# Workers (default — matches current deployment)
-./deploy.sh workers
-# or: npx wrangler deploy
-
-# Pages (alternative — equally valid)
+# Pages (default — matches the new deployment)
 ./deploy.sh pages
 # or: npx wrangler pages deploy . --project-name=dnd-hp-calculator --branch=main
+
+# Workers (alternative — still supported)
+./deploy.sh workers
+# or: npx wrangler deploy
 ```
 
 You should see output like:
 ```
 Deployed dnd-hp-calculator (X.XX sec)
-  https://dnd-hp-calculator.fat90daniel.workers.dev      ← Workers
-  # OR
   https://dnd-hp-calculator.pages.dev                    ← Pages
+  # OR
+  https://dnd-hp-calculator.fat90daniel.workers.dev      ← Workers
   https://5ehpcalculators.online                         ← after Step 2
 ```
 

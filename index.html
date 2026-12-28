@@ -3,49 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>D&D 5e HP Calculator &amp; Monster Builder — Ultimate Edition</title>
-<meta name="description" content="Free D&amp;D 5e hit point calculator: hit dice math, effective HP with resistances, CR reverse-engineering, PC builder, encounter and initiative tracking.">
-<meta name="theme-color" content="#8b3a3a">
+<title>D&D 5e HP Calculator & Monster Builder — 20 Free DM Tools | 5e HP Forge</title>
+<meta name="description" content="Free D&D 5e HP calculator: hit dice math, effective HP, CR calculator, encounter builder, statblock generator, and more. No signup, works offline.">
+<meta name="theme-color" content="#991b1b">
 <meta name="color-scheme" content="light dark">
-<meta property="og:type" content="website">
-<meta property="og:title" content="D&amp;D 5e HP Calculator &amp; Monster Builder">
-<meta property="og:description" content="20 DM tools in one page: HP math, effective HP, CR calculator, probability curves, statblock generator, encounter and initiative trackers. Works offline.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="5e HP Forge">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="author" content="Daniel">
+<link rel="canonical" href="https://5ehpcalculators.online/">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
-<link rel="canonical" href="https://5ehpcalculators.online/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="D&D 5e HP Calculator & Monster Builder — 20 Free DM Tools | 5e HP Forge">
+<meta property="og:description" content="Free D&D 5e HP calculator: hit dice math, effective HP, CR calculator, encounter builder, statblock generator, and more. No signup, works offline.">
 <meta property="og:url" content="https://5ehpcalculators.online/">
 <meta property="og:image" content="https://5ehpcalculators.online/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="5e HP Forge — D&amp;D 5e HP Calculator &amp; Monster Builder">
+<meta property="og:image:alt" content="5e HP Forge — D&D 5e HP Calculator & Monster Builder — 20 Free DM Tools">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-image.png">
+<meta name="twitter:image:alt" content="5e HP Forge — D&D 5e HP Calculator & Monster Builder — 20 Free DM Tools">
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
-<meta name="twitter:title" content="D&D 5e HP Calculator &amp; Monster Builder — Ultimate Edition">
-<meta name="twitter:description" content="Free D&amp;D 5e hit point calculator: hit dice math, effective HP with resistances, CR reverse-engineering, PC builder, probability curves, statblocks, encounter and initiative tracking.">
-<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="D&D 5e HP Calculator & Monster Builder — 20 Free DM Tools | 5e HP Forge">
+<meta name="twitter:description" content="Free D&D 5e HP calculator: hit dice math, effective HP, CR calculator, encounter builder, statblock generator, and more. No signup, works offline.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="5e HP Forge">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"5e HP Forge","url":"https://5ehpcalculators.online/","description":"Free D&amp;D 5e hit point calculator: hit dice math, effective HP with resistances, CR reverse-engineering, PC builder, probability curves, statblocks, encounter and initiative tracking.","publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}},{"@type":"WebApplication","name":"D&D 5e HP Calculator & Monster Builder","alternateName":"5e HP Forge","url":"https://5ehpcalculators.online/","applicationCategory":"GameApplication","applicationSubCategory":"Tabletop RPG Utility","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript. Works offline after first visit.","description":"Free D&amp;D 5e hit point calculator: hit dice math, effective HP with resistances, CR reverse-engineering, PC builder, probability curves, statblocks, encounter and initiative tracking.","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Hit Dice Calculator","Creature Builder","Effective HP Calculator","CR Reverse Engineering","PC Hit Point Builder","Probability Dashboard","Statblock Generator","Comparison Mode","Templates & Transformations","Encounter Builder","Advanced Combat Calculators","Monster Design Tools","PC & Party Tools","Challenge Rating Calculator","Concentration Check Calculator","Adventuring Day Budget","Party Composition Radar","Combat Tracker","Monte Carlo Combat Simulator","XP & Loot Tracker"],"publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/", "description": "Free D&D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place.", "publisher": {"@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202612061718">
-<link rel="stylesheet" href="extra.css?v=202612061718">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=202612281658">
+<link rel="stylesheet" href="/extra.css?v=202612281658">
 </head>
 <body>
 <div class="container">
-<header>
-<h1>⚔️ D&D 5e Ultimate HP Calculator & Monster Builder</h1>
-<div class="header-buttons">
-<button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌓</button>
+<header class="site-header">
+<div class="site-header-inner">
+<a href="/" class="brand"><span class="brand-icon">⚔️</span> 5e HP Forge</a>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="/" class="current">Calculator</a>
+<a href="/tools">Tools</a>
+<a href="/guides">Guides</a>
+<a href="/monsters">Bestiary</a>
+<a href="/glossary">Glossary</a>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/faq">FAQ</a>
+<a href="/donate">Donate</a>
+</nav>
+<div class="header-actions">
+<button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
 <button id="btnSave" class="small" type="button" aria-label="Save current state">💾 Save</button>
 <button id="btnLoad" class="small" type="button" aria-label="Load a saved state">📂 Load</button>
 <button id="btnShare" class="small no-print" type="button" aria-label="Copy a shareable link to the current state">🔗 Share</button>
 <button id="btnPrint" class="small no-print" type="button" aria-label="Print this page">🖨️ Print</button>
+</div>
 </div>
 </header>
 <nav class="tab-nav" role="tablist" aria-label="Tool sections">
@@ -978,25 +994,51 @@
 </dialog>
 
 <footer class="site-footer">
-<div class="container">
-<div class="footer-links">
-<a href="index.html">Calculator</a>
-<a href="tools.html">Tools</a>
-<a href="guides.html">Guides</a>
-<a href="about.html">About</a>
-<a href="faq.html">FAQ</a>
-<a href="donate.html">Donate</a>
-<a href="changelog.html">Changelog</a>
-<a href="privacy.html">Privacy Policy</a>
-<a href="terms.html">Terms of Use</a>
+<div class="footer-inner">
+<div class="footer-brand">
+<h3>⚔️ 5e HP Forge</h3>
+<p>Free D&amp;D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place. No ads, no signup, works offline.</p>
 </div>
-<div class="fineprint">
-© 2025 Daniel · All rights reserved.<br>
-Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast. Rules content based on the D&amp;D 5e SRD 5.1 (CC BY 4.0).
+<div class="footer-col">
+<h4>Tools</h4>
+<ul>
+<li><a href="/calculator">HP Calculator</a></li>
+<li><a href="/cr-calculator">CR Calculator</a></li>
+<li><a href="/encounter-builder">Encounter Builder</a></li>
+<li><a href="/combat-tracker">Combat Tracker</a></li>
+<li><a href="/statblock">Statblock Generator</a></li>
+<li><a href="/tools">All 20 Tools</a></li>
+</ul>
 </div>
+<div class="footer-col">
+<h4>Learn</h4>
+<ul>
+<li><a href="/guides">Guides</a></li>
+<li><a href="/how-to-calculate-hp-dnd-5e">How to Calculate HP</a></li>
+<li><a href="/effective-hp-dnd-5e">Effective HP</a></li>
+<li><a href="/challenge-rating-dnd-5e">Challenge Rating</a></li>
+<li><a href="/monsters">Monster Bestiary</a></li>
+<li><a href="/glossary">Glossary</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Site</h4>
+<ul>
+<li><a href="/about">About</a></li>
+<li><a href="/blog">Blog</a></li>
+<li><a href="/faq">FAQ</a></li>
+<li><a href="/changelog">Changelog</a></li>
+<li><a href="/donate">Donate</a></li>
+<li><a href="/privacy">Privacy</a></li>
+<li><a href="/terms">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="footerYear">2026</span> Daniel · All rights reserved. Unofficial fan tool — not affiliated with Wizards of the Coast. Rules content based on D&amp;D 5e SRD 5.1 (CC BY 4.0).</span>
 </div>
 </footer>
 
-<script src="script.js?v=202612061718" defer></script>
+<script src="script.js?v=202612281658" defer></script>
 </body>
 </html>

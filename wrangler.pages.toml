@@ -1,11 +1,19 @@
-# Cloudflare Pages configuration — alternative to wrangler.toml (Workers).
-#
-# Use this file if you prefer to deploy via Cloudflare Pages instead of Workers.
-# Both deployment models are equally valid for this site — pick whichever you
-# already have configured in your Cloudflare dashboard.
+# Cloudflare Pages configuration — for deploying via Cloudflare Pages.
 #
 # Deploy with:
-#   npx wrangler pages deploy . --project-name=dnd-hp-calculator --config wrangler.pages.toml
+#   npx wrangler pages deploy . --project-name=dnd-hp-calculator --branch=main
+#   # or simply: ./deploy.sh pages
+#
+# IMPORTANT — how this file is (and is NOT) used:
+#   * Wrangler's `pages` commands read ONLY a file named wrangler.toml and do
+#     NOT accept --config (verified on wrangler 4.171.0: "Pages does not
+#     support custom paths for the Wrangler configuration file").
+#   * ./deploy.sh pages therefore works WITHOUT renaming anything: wrangler
+#     detects the Workers-only wrangler.toml, notices it lacks
+#     pages_build_output_dir, prints a warning, ignores it, and deploys using
+#     the CLI arguments above.
+#   * To have wrangler READ this file's settings, rename the Workers config
+#     away and rename this file to wrangler.toml.
 #
 # Pages vs Workers — what each gives you for THIS site:
 #
@@ -22,13 +30,14 @@
 #     - Workers free tier: 100k requests/day (Pages: unlimited)
 #     - Custom domains, email routing, analytics identical
 #
-# To switch from Workers to Pages:
-#   1. Delete wrangler.toml (or rename it to wrangler.workers.toml)
-#   2. Rename this file to wrangler.toml
-#   3. Run: npx wrangler pages deploy . --project-name=dnd-hp-calculator
-#   4. In Cloudflare dashboard: create a Pages project named "dnd-hp-calculator"
-#      (or connect your GitHub repo for auto-deploys)
-#   5. Add 5ehpcalculators.online as a Custom Domain on the Pages project
+# Migration Workers → Pages:
+#   1. Run: ./deploy.sh pages   (no file renaming needed — see above)
+#   2. Verify the site on https://dnd-hp-calculator.pages.dev
+#   3. Move the custom domain (full runbook: DEPLOYMENT_CHECKLIST.md →
+#      "Switching from Workers to Pages"):
+#        a. Worker → Settings → Domains & Routes → remove 5ehpcalculators.online
+#        b. Pages project → Custom domains → add 5ehpcalculators.online
+#        c. Delete the old Worker once the domain serves the Pages site
 
 name = "dnd-hp-calculator"
 pages_build_output_dir = "."

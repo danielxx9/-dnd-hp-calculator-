@@ -3,52 +3,62 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>D&D 5e Guides: HP, CR, Encounters & Dice Math · 5e HP Forge</title>
-<meta name="description" content="Free D&amp;D 5e guides for DMs: calculate HP, effective hit points, challenge rating, balanced encounters and dice probability with worked examples.">
-<meta name="theme-color" content="#8b3a3a">
+<title>D&D 5e DM Guides — HP, CR, Encounters & More | 5e HP Forge</title>
+<meta name="description" content="In-depth D&D 5e guides for DMs: how to calculate HP, effective HP, challenge rating, encounter building, and dice probability — all free.">
+<meta name="theme-color" content="#991b1b">
 <meta name="color-scheme" content="light dark">
-<link rel="canonical" href="https://5ehpcalculators.online/guides.html">
+<meta name="author" content="Daniel">
+<link rel="canonical" href="https://5ehpcalculators.online/guides">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="D&D 5e Guides: HP, CR, Encounters & Dice Math">
-<meta property="og:description" content="Researched D&D 5e guides with worked examples: HP calculation, effective HP, challenge rating, encounter building and dice probability — all free.">
-<meta property="og:url" content="https://5ehpcalculators.online/guides.html">
-<meta property="og:image" content="https://5ehpcalculators.online/assets/og-guides.png">
+<meta property="og:title" content="D&D 5e DM Guides — HP, CR, Encounters & More | 5e HP Forge">
+<meta property="og:description" content="In-depth D&D 5e guides for DMs: how to calculate HP, effective HP, challenge rating, encounter building, and dice probability — all free.">
+<meta property="og:url" content="https://5ehpcalculators.online/guides">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="5e HP Forge — D&amp;D 5e HP Calculator &amp; Monster Builder">
+<meta property="og:image:alt" content="5e HP Forge — D&D 5e DM Guides — HP, CR, Encounters & More">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-image.png">
+<meta name="twitter:image:alt" content="5e HP Forge — D&D 5e DM Guides — HP, CR, Encounters & More">
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="D&D 5e Guides: HP, CR, Encounters & Dice Math">
-<meta name="twitter:description" content="Researched D&D 5e guides with worked examples: HP calculation, effective HP, challenge rating, encounter building and dice probability — all free.">
-<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-guides.png">
+<meta name="twitter:title" content="D&D 5e DM Guides — HP, CR, Encounters & More | 5e HP Forge">
+<meta name="twitter:description" content="In-depth D&D 5e guides for DMs: how to calculate HP, effective HP, challenge rating, encounter building, and dice probability — all free.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="5e HP Forge">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"D&D 5e Guides","url":"https://5ehpcalculators.online/guides.html","description":"Researched D&D 5e guides with worked examples: HP calculation, effective HP, challenge rating, encounter building and dice probability.","isPartOf":{"@type":"WebSite","name":"5e HP Forge","url":"https://5ehpcalculators.online/"},"inLanguage":"en"},{"@type":"ItemList","name":"5e HP Forge guide library","itemListElement":[{"@type":"ListItem","position":1,"name":"How to Calculate HP in D&D 5e","url":"https://5ehpcalculators.online/how-to-calculate-hp-dnd-5e.html"},{"@type":"ListItem","position":2,"name":"Effective HP in D&D 5e","url":"https://5ehpcalculators.online/effective-hp-dnd-5e.html"},{"@type":"ListItem","position":3,"name":"Challenge Rating 5e Explained","url":"https://5ehpcalculators.online/challenge-rating-dnd-5e.html"},{"@type":"ListItem","position":4,"name":"How to Build Balanced Encounters in D&D 5e","url":"https://5ehpcalculators.online/encounter-building-dnd-5e.html"},{"@type":"ListItem","position":5,"name":"D&D 5e Dice Probability","url":"https://5ehpcalculators.online/dice-probability-dnd-5e.html"}]}]}
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/", "description": "Free D&D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place.", "publisher": {"@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/"}}]}
 </script>
-<link rel="stylesheet" href="styles.css?v=202612061718">
-<link rel="stylesheet" href="extra.css?v=202612061718">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/styles.css?v=202612281658">
+<link rel="stylesheet" href="/extra.css?v=202612281658">
 </head>
 <body>
 <div class="container">
 <header class="site-header">
-<a class="brand" href="index.html">⚔️ 5e HP Forge</a>
+<div class="site-header-inner">
+<a href="/" class="brand"><span class="brand-icon">⚔️</span> 5e HP Forge</a>
 <nav class="site-nav" aria-label="Site navigation">
-<a href="index.html">Calculator</a>
-<a href="tools.html">Tools</a>
-<a href="guides.html">Guides</a>
-<a href="about.html">About</a>
-<a href="faq.html">FAQ</a>
-<a href="donate.html" class="nav-donate">♥ Donate</a>
-<a href="changelog.html">Changelog</a>
-<a href="privacy.html">Privacy</a>
-<a href="terms.html">Terms</a>
+<a href="/">Calculator</a>
+<a href="/tools">Tools</a>
+<a href="/guides" class="current">Guides</a>
+<a href="/monsters">Bestiary</a>
+<a href="/glossary">Glossary</a>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/faq">FAQ</a>
+<a href="/donate">Donate</a>
 </nav>
-<button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌓</button>
+<div class="header-actions">
+<button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
+</div>
+</div>
 </header>
 
 <main class="prose">
@@ -60,43 +70,71 @@
 <p>Read them in order and they build on each other: HP first, then the traits that change it, then the rating that summarizes both, then whole-encounter difficulty, and finally the dice underneath everything. Each guide opens with a story from a real table, closes with a featured-snippet-ready FAQ section, and takes about ten minutes to read. No paywalls, no ads, no "join my Patreon to see the table."</p>
 
 <div class="feature-grid">
-<div class="feature-card guide-card"><b>1 · How to Calculate HP in D&amp;D 5e</b>The complete formula guide: monster hit dice, the 8d10+24 anatomy, PC level-ups, multiclass HP, Tough and Draconic bonuses — and the five mistakes that break homebrew.<a class="btn-link" href="how-to-calculate-hp-dnd-5e.html">Read the HP guide</a></div>
-<div class="feature-card guide-card"><b>2 · Effective HP in D&amp;D 5e</b>Why a 150 HP fire-immune boss is an infinite HP boss against Fireball: resistance and immunity multipliers, the DMG p.278 table, regeneration math and legendary resistances.<a class="btn-link" href="effective-hp-dnd-5e.html">Read the Effective HP guide</a></div>
-<div class="feature-card guide-card"><b>3 · Challenge Rating 5e Explained</b>The DMG p.274 method demystified: defensive CR from HP and AC, offensive CR from damage and attack bonus, XP by CR, and a full CR 4 monster built from a blank page.<a class="btn-link" href="challenge-rating-dnd-5e.html">Read the CR guide</a></div>
-<div class="feature-card guide-card"><b>4 · How to Build Balanced Encounters</b>The four-step XP threshold method, the encounter multiplier nobody expects, action economy, adventuring-day budgets — and exactly when to override the math.<a class="btn-link" href="encounter-building-dnd-5e.html">Read the encounter guide</a></div>
-<div class="feature-card guide-card"><b>5 · D&amp;D 5e Dice Probability</b>Hit chance in one formula, advantage odds at every number, 2d6 vs 1d12, expected rounds to kill, and DC benchmarks — stop guessing, start aiming.<a class="btn-link" href="dice-probability-dnd-5e.html">Read the probability guide</a></div>
+<div class="feature-card guide-card"><b>1 · How to Calculate HP in D&amp;D 5e</b>The complete formula guide: monster hit dice, the 8d10+24 anatomy, PC level-ups, multiclass HP, Tough and Draconic bonuses — and the five mistakes that break homebrew.<a class="btn-link" href="how-to-calculate-hp-dnd-5e">Read the HP guide</a></div>
+<div class="feature-card guide-card"><b>2 · Effective HP in D&amp;D 5e</b>Why a 150 HP fire-immune boss is an infinite HP boss against Fireball: resistance and immunity multipliers, the DMG p.278 table, regeneration math and legendary resistances.<a class="btn-link" href="effective-hp-dnd-5e">Read the Effective HP guide</a></div>
+<div class="feature-card guide-card"><b>3 · Challenge Rating 5e Explained</b>The DMG p.274 method demystified: defensive CR from HP and AC, offensive CR from damage and attack bonus, XP by CR, and a full CR 4 monster built from a blank page.<a class="btn-link" href="challenge-rating-dnd-5e">Read the CR guide</a></div>
+<div class="feature-card guide-card"><b>4 · How to Build Balanced Encounters</b>The four-step XP threshold method, the encounter multiplier nobody expects, action economy, adventuring-day budgets — and exactly when to override the math.<a class="btn-link" href="encounter-building-dnd-5e">Read the encounter guide</a></div>
+<div class="feature-card guide-card"><b>5 · D&amp;D 5e Dice Probability</b>Hit chance in one formula, advantage odds at every number, 2d6 vs 1d12, expected rounds to kill, and DC benchmarks — stop guessing, start aiming.<a class="btn-link" href="dice-probability-dnd-5e">Read the probability guide</a></div>
 </div>
 
 <h2>Why These Five Guides?</h2>
-<p>Because they're the five questions that come up in every DM's prep, in this exact order: <strong>"How much HP does this thing have?" → "Why did it survive so long?" → "What CR should it be?" → "Is this fight fair?" → "Are my dice rigged?"</strong> Sites like Arcane Eye cover classes and spells brilliantly — this library covers the <em>numerical backbone</em> those guides assume you already know. Together they form a complete DM math toolkit, each paired with the matching free tool: the <a href="calculator.html">Hit Dice Calculator</a>, <a href="effective-hp.html">Effective HP Calculator</a>, <a href="cr-calculator.html">CR Calculator</a>, <a href="encounter-builder.html">Encounter Builder</a>, and <a href="probability.html">Probability Dashboard</a>.</p>
+<p>Because they're the five questions that come up in every DM's prep, in this exact order: <strong>"How much HP does this thing have?" → "Why did it survive so long?" → "What CR should it be?" → "Is this fight fair?" → "Are my dice rigged?"</strong> Sites like Arcane Eye cover classes and spells brilliantly — this library covers the <em>numerical backbone</em> those guides assume you already know. Together they form a complete DM math toolkit, each paired with the matching free tool: the <a href="calculator">Hit Dice Calculator</a>, <a href="effective-hp">Effective HP Calculator</a>, <a href="cr-calculator">CR Calculator</a>, <a href="encounter-builder">Encounter Builder</a>, and <a href="probability">Probability Dashboard</a>.</p>
 
 <h2>How These Guides Were Built</h2>
 <p>Every formula here comes from the official rulebooks — the <em>Player's Handbook</em> (2014), <em>Monster Manual</em> (2014) and <em>Dungeon Master's Guide</em> (2014), cross-checked against the <strong>SRD 5.1 released under CC BY 4.0</strong>. Where the books give a shortcut (fixed average HP, the encounter multiplier), the guides show both the shortcut and the full derivation, so you can trust the number <em>and</em> understand it. Each article closes with its sources; nothing on this site is homebrew math wearing an official costume.</p>
 
 <div class="callout info">
-<strong>Start anywhere — or start at the calculator.</strong> Every guide stands alone with its own examples and FAQ. If you'd rather learn by doing, open the <a href="index.html">full 20-tool toolkit</a>, paste a statblock's HP line, and come back here when you want the reasoning behind the numbers.
+<strong>Start anywhere — or start at the calculator.</strong> Every guide stands alone with its own examples and FAQ. If you'd rather learn by doing, open the <a href="/">full 20-tool toolkit</a>, paste a statblock's HP line, and come back here when you want the reasoning behind the numbers.
 </div>
 
 </main>
 
 <footer class="site-footer">
-<div class="footer-links">
-<a href="index.html">Calculator</a>
-<a href="tools.html">Tools</a>
-<a href="guides.html">Guides</a>
-<a href="about.html">About</a>
-<a href="faq.html">FAQ</a>
-<a href="donate.html">Donate</a>
-<a href="changelog.html">Changelog</a>
-<a href="privacy.html">Privacy Policy</a>
-<a href="terms.html">Terms of Use</a>
+<div class="footer-inner">
+<div class="footer-brand">
+<h3>⚔️ 5e HP Forge</h3>
+<p>Free D&amp;D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place. No ads, no signup, works offline.</p>
 </div>
-<div class="fineprint">
-© <span id="footerYear">2025</span> Daniel · All rights reserved.<br>
-Unofficial fan tool — not affiliated with or endorsed by Wizards of the Coast. Rules content based on the D&amp;D 5e SRD 5.1 (CC BY 4.0).
+<div class="footer-col">
+<h4>Tools</h4>
+<ul>
+<li><a href="/calculator">HP Calculator</a></li>
+<li><a href="/cr-calculator">CR Calculator</a></li>
+<li><a href="/encounter-builder">Encounter Builder</a></li>
+<li><a href="/combat-tracker">Combat Tracker</a></li>
+<li><a href="/statblock">Statblock Generator</a></li>
+<li><a href="/tools">All 20 Tools</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Learn</h4>
+<ul>
+<li><a href="/guides">Guides</a></li>
+<li><a href="/how-to-calculate-hp-dnd-5e">How to Calculate HP</a></li>
+<li><a href="/effective-hp-dnd-5e">Effective HP</a></li>
+<li><a href="/challenge-rating-dnd-5e">Challenge Rating</a></li>
+<li><a href="/monsters">Monster Bestiary</a></li>
+<li><a href="/glossary">Glossary</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Site</h4>
+<ul>
+<li><a href="/about">About</a></li>
+<li><a href="/blog">Blog</a></li>
+<li><a href="/faq">FAQ</a></li>
+<li><a href="/changelog">Changelog</a></li>
+<li><a href="/donate">Donate</a></li>
+<li><a href="/privacy">Privacy</a></li>
+<li><a href="/terms">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="footerYear">2026</span> Daniel · All rights reserved. Unofficial fan tool — not affiliated with Wizards of the Coast. Rules content based on D&amp;D 5e SRD 5.1 (CC BY 4.0).</span>
 </div>
 </footer>
 </div>
-<script src="common.js?v=202612061718" defer></script>
+<script src="common.js?v=202612281658" defer></script>
 </body>
 </html>

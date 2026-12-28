@@ -1,6 +1,43 @@
+# Cloudflare Workers — Static Assets configuration for dnd-hp-calculator.
+#
+# This project can be deployed on EITHER Cloudflare Workers (this file) OR
+# Cloudflare Pages (see wrangler.pages.toml). Both are equally valid for this
+# static site — pick whichever you already have configured in your dashboard.
+#
+# The [assets] block below is what makes the Workers runtime serve the static
+# files with the same semantics Pages gives you out of the box:
+#
+#   * `html_handling = "none"`        — serves /about.html directly at HTTP 200
+#                                       (Workers' default "auto-trailing-slash"
+#                                       would 307-redirect every .html URL to
+#                                       its extensionless form, breaking the
+#                                       canonical tags, sitemap entries, and
+#                                       internal links which all use .html).
+#
+#   * `not_found_handling = "404-page"` — serves 404.html with a proper HTTP 404
+#                                         status for any unknown path. Without
+#                                         this, Workers returns an empty body
+#                                         (content-length: 0) for 404s.
+#
+# Deploy with:
+#   npx wrangler deploy
+#   # or: ./deploy.sh workers
+#
+# Custom domain (5ehpcalculators.online) must be added separately in the
+# Cloudflare dashboard under Workers & Pages → this Worker → Settings →
+# Domains & Routes → Add Custom Domain. See DEPLOYMENT_CHECKLIST.md.
+
 name = "dnd-hp-calculator"
-compatibility_date = "2026-11-30"
+compatibility_date = "2025-01-01"
 
 [assets]
-
 directory = "."
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "404-page"
+
+# NOTE: There is deliberately NO [[assets.headers]] block here.
+# Workers Static Assets does not support per-path headers in wrangler.toml —
+# response headers come from the `_headers` file in the assets directory
+# (which Cloudflare honours for Workers assets exactly as it does for Pages).
+# The /assets/* immutable cache rule therefore lives in `_headers`.

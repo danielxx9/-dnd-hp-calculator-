@@ -1,5 +1,14 @@
 # Cloudflare Pages redirects.
 #
+# This site intentionally uses EXTENSIONLESS URLs (/about, /calculator, ...):
+#   - Cloudflare Pages natively serves /about from about.html at HTTP 200
+#     (pretty URLs) and 308-redirects any /about.html request to /about.
+#     That behaviour is not configurable on Pages.
+#   - All canonical tags, og:url entries, sitemap URLs and internal links
+#     therefore use the extensionless form, so crawlers never see a redirect.
+#   - Old .html links (bookmarks, older search results) still work: Pages
+#     308-redirects them to the extensionless URL permanently.
+#
 # NOTE: The original SPA fallback rule (/*  /index.html  200) was removed on
 # purpose. This site is a multi-page static site (index.html + about/privacy/
 # terms/faq/changelog/404 pages), not a single-page app. With the splat rule
@@ -8,13 +17,6 @@
 # engines index soft-404 duplicates.
 #
 # With no redirect rules here, Cloudflare Pages automatically:
-#   - serves each real file for its own path (e.g. /privacy.html),
+#   - serves each real file for its own path (pretty URLs for .html files),
 #   - serves 404.html with a proper HTTP 404 status for unknown paths,
 #   - serves /index.html for "/" (the default index document).
-#
-# If you ever want pretty extension-less URLs, you can add rules like:
-#   /about     /about.html    200
-#   /privacy   /privacy.html  200
-#   /terms     /terms.html    200
-#   /faq       /faq.html      200
-#   /changelog /changelog.html 200

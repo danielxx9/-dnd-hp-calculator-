@@ -314,6 +314,9 @@ if (panel) panel.classList.add('active');
 $$('.tab-btn').forEach(b => { b.setAttribute('aria-selected', 'false'); b.setAttribute('tabindex', '-1'); });
 if (btn) { btn.setAttribute('aria-selected', 'true'); btn.setAttribute('tabindex', '0'); }
 }
+// Expose for the top-level share-link and keyboard-shortcut sections,
+// which live outside this IIFE and would otherwise throw ReferenceError.
+window.switchTab = switchTab;
 $$('.tab-btn').forEach(btn => { btn.addEventListener('click', () => switchTab(btn.dataset.tab)); });
 // Arrow-key navigation across the tablist (WAI-ARIA tabs pattern).
 document.querySelector('.tab-nav').addEventListener('keydown', (e) => {
@@ -377,7 +380,8 @@ window._autoSaveTimer = setTimeout(autoSave, 1500);
 
 // ==================== SAVE/LOAD MODAL ====================
 const modal = $('#saveLoadModal');
-$('#btnSave').addEventListener('click', () => {
+const btnSaveEl = $('#btnSave');
+if (btnSaveEl) btnSaveEl.addEventListener('click', () => {
 const name = prompt('Enter a name for this save:', 'Save ' + new Date().toLocaleString());
 if (!name) return;
 const state = safeParse('ddhp_lastSession', {}) || {};
@@ -389,7 +393,8 @@ try { localStorage.setItem('ddhp_saves', JSON.stringify(savedStates)); }
 catch (err) { alert('Could not save: browser storage is full.'); return; }
 alert('State saved as: ' + name + (dropped ? '\n\nNote: the ' + dropped + ' oldest save(s) were removed (20 slot limit).' : ''));
 });
-$('#btnLoad').addEventListener('click', () => {
+const btnLoadEl = $('#btnLoad');
+if (btnLoadEl) btnLoadEl.addEventListener('click', () => {
 savedStates = safeParse('ddhp_saves', []);
 if (!Array.isArray(savedStates)) savedStates = [];
 if (savedStates.length === 0) { alert('No saved states found.'); return; }
@@ -422,13 +427,14 @@ btn.addEventListener('click', (e) => {
 e.stopPropagation();
 savedStates.splice(parseInt(btn.dataset.del), 1);
 localStorage.setItem('ddhp_saves', JSON.stringify(savedStates));
-$('#btnLoad').click();
+if (btnLoadEl) btnLoadEl.click();
 });
 });
 });
 $('#btnCloseModal').addEventListener('click', () => modal.close());
 modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
-$('#btnPrint').addEventListener('click', () => window.print());
+const btnPrintEl = $('#btnPrint');
+if (btnPrintEl) btnPrintEl.addEventListener('click', () => window.print());
 
 // ==================== TAB 1: CALCULATOR ====================
 function displayHPResult(result, resultGridId, breakdownId) {
@@ -2452,6 +2458,9 @@ if (applyShareHash()) {
   const btn = document.getElementById('btnCalculate');
   if (btn) btn.click();
 }
+// Same-document share links: opening a share URL while the app is already
+// loaded only changes the fragment, so re-apply the state on hashchange.
+window.addEventListener('hashchange', () => { applyShareHash(); });
 
 // ==================== KEYBOARD SHORTCUTS ====================
 document.addEventListener('keydown', (e) => {
@@ -2467,25 +2476,11 @@ document.addEventListener('keydown', (e) => {
   else if (k === '?') { alert('Keyboard shortcuts\n\n1–9, 0 — jump to a tab\nD — toggle dark mode\nS — copy share link\n? — this help'); }
 });
 
-// ==================== INSTALLABLE (manifest, no service worker) ====================
-(function () {
-  try {
-    const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%238b3a3a'/%3E%3Ctext x='256' y='360' font-size='288' text-anchor='middle' fill='%23f5e6d3' font-family='Georgia,serif'%3E%E2%9A%94%3C/text%3E%3C/svg%3E";
-    const manifest = {
-      name: 'D&D 5e HP Calculator & Monster Builder',
-      short_name: '5e HP Forge',
-      description: 'Hit point math, effective HP, CR tools, encounter balance and an initiative tracker for D&D 5e.',
-      start_url: '.', scope: '.', display: 'standalone',
-      background_color: '#f5e6d3', theme_color: '#8b3a3a',
-      icons: [{ src: icon, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
-    };
-    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-    const link = document.createElement('link');
-    link.rel = 'manifest';
-    link.href = URL.createObjectURL(blob);
-    document.head.appendChild(link);
-  } catch (err) { console.warn('Could not attach the web app manifest', err); }
-})();
+// ==================== INSTALLABLE ====================
+// PWA manifest is served statically from /assets/site.webmanifest (linked in every
+// page's <head>); the old blob-URL fallback was removed to avoid double-manifest
+// conflicts and stale branding.
+
 
 /* ===== v4 ADD-ON MODULE (purely additive; does not modify any existing code) ===== */
 (function(){
