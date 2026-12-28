@@ -4,5 +4,6 @@
 User-agent: *
 Allow: /
 Disallow: /404.html
+Disallow: /cdn-cgi/
 
 Sitemap: https://5ehpcalculators.online/sitemap.xml
