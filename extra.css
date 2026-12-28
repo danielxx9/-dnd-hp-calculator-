@@ -798,3 +798,20 @@ img, svg, canvas, video, iframe {
   }
 }
 /* === END PERFECT MOBILE LAYER === */
+
+/* === MOBILE HEADER STACK POLISH === */
+@media (max-width: 768px) {
+  header,
+  .site-header,
+  .navbar,
+  .site-nav {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .site-nav .brand,
+  header .brand {
+    margin-bottom: 0.25rem !important;
+  }
+}
+/* === END MOBILE HEADER STACK POLISH === */
