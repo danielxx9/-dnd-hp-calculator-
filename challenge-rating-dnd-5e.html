@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Challenge Rating 5e Explained — How CR Actually Works</title>
+<meta name="mobile-web-app-capable" content="yes">
+<title>Challenge Rating 5e Explained — How CR Works | 5e HP Forge</title>
 <meta name="description" content="Complete guide to D&D 5e Challenge Rating: defensive CR, offensive CR, the DMG p.274 method, and why CR isn't always accurate.">
 <meta name="theme-color" content="#991b1b">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Challenge Rating 5e Explained — How CR Actually Works | 5e HP Forge">
+<meta property="og:title" content="Challenge Rating 5e Explained — How CR Works | 5e HP Forge">
 <meta property="og:description" content="Complete guide to D&D 5e Challenge Rating: defensive CR, offensive CR, the DMG p.274 method, and why CR isn't always accurate.">
 <meta property="og:url" content="https://5ehpcalculators.online/challenge-rating-dnd-5e">
 <meta property="og:image" content="https://5ehpcalculators.online/assets/og-image.png">
@@ -27,31 +28,31 @@
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Challenge Rating 5e Explained — How CR Actually Works | 5e HP Forge">
+<meta name="twitter:title" content="Challenge Rating 5e Explained — How CR Works | 5e HP Forge">
 <meta name="twitter:description" content="Complete guide to D&D 5e Challenge Rating: defensive CR, offensive CR, the DMG p.274 method, and why CR isn't always accurate.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="5e HP Forge">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/", "description": "Free D&D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place.", "publisher": {"@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"5e HP Forge","url":"https://5ehpcalculators.online/","description":"Free D&D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place.","publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://5ehpcalculators.online/guides"},{"@type":"ListItem","position":3,"name":"Challenge Rating in D&D 5e"}]}]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=202612281658">
-<link rel="stylesheet" href="/extra.css?v=202612281921">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Challenge Rating 5e Explained — How CR Actually Works",
-  "description": "Complete guide to D&D 5e Challenge Rating: defensive CR, offensive CR, the DMG p.274 method, and why CR isn",
+  "description": "Complete guide to D&D 5e Challenge Rating: defensive CR, offensive CR, the DMG p.274 method, and why CR is a benchmark rather than a verdict.",
   "datePublished": "2026-12-28T00:00:00+00:00",
-  "dateModified": "2026-12-28T00:00:00+00:00",
+  "dateModified": "2026-12-30T00:00:00+00:00",
   "mainEntityOfPage": "https://5ehpcalculators.online/challenge-rating-dnd-5e",
   "author": { "@type": "Person", "name": "Daniel" },
   "publisher": { "@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/" }
 }
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css?v=202612301200">
+<link rel="stylesheet" href="/extra.css?v=202612301200">
 </head>
 <body>
 <div class="container">
@@ -75,6 +76,11 @@
 </div>
 </header>
 
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<a href="/">Home</a><span class="sep">/</span>
+<a href="/guides">Guides</a><span class="sep">/</span>
+<span>Challenge Rating in D&amp;D 5e</span>
+</nav>
 <main class="prose" id="article-top">
 <h1>Challenge Rating 5e Explained: How CR Actually Works</h1>
 <p class="lead">Ask five DMs what challenge rating means and you'll get six answers — "it's the monster's level," "it's XP," "it's vibes." The truth is more useful than all of those: <strong>challenge rating in D&amp;D 5e is a compact summary of two numbers — how hard a creature is to kill, and how fast it kills you</strong> — and the official math behind it fits on one page of the Dungeon Master's Guide. This guide walks you through that page, then shows you how to run it in reverse to build statblocks that land exactly where you aim.</p>
@@ -159,7 +165,7 @@
 <li><strong>Target CR 4.</strong> HP band 116–130, AC 14; damage band 27–32, attack +5 (DC 14).</li>
 <li><strong>Choose Medium</strong> → d8 hit dice. With Con 18 (+4) and 14 hit dice: 14 × 4.5 + (4 × 14) = 63 + 56 = <strong>119 HP</strong> — inside the band. The statblock line writes itself: <code>14d8+56</code>. ✓</li>
 <li><strong>Damage:</strong> multiattack — two attacks at 1d8+4 (9.5 each) plus a 2d6 rider (7) totals ≈ 26–31 per round, sitting inside the 27–32 band. ✓</li>
-<li><strong>Attack bonus:</strong> ability +4 plus CR 4's proficiency +3 gives +7 by the book — the DMG lets you substitute a static bonus (e.g. +5) when ability scores wouldn't justify it; just keep it within ±2 of the expected value so the CR holds.</li>
+<li><strong>Attack bonus:</strong> ability +3 plus CR 4's proficiency +2 gives +5, exactly the expected value from step 1 — the DMG lets you substitute a static bonus when ability scores wouldn't justify it; just keep it within ±2 of the expected value so the CR holds.</li>
 <li><strong>Final:</strong> defensive 4 (119 HP, AC 14), offensive 4 → <strong>CR 4, 1,100 XP</strong>. The <a href="cr-calculator">CR Calculator</a> runs this entire audit — defensive, offensive, special-trait adjustments — in one screen.</li>
 </ol>
 
@@ -246,6 +252,8 @@
 <ul>
 <li><a href="/guides">Guides</a></li>
 <li><a href="/how-to-calculate-hp-dnd-5e">How to Calculate HP</a></li>
+<li><a href="/hp-by-level">HP by Level</a></li>
+<li><a href="/hp-by-class">HP by Class</a></li>
 <li><a href="/effective-hp-dnd-5e">Effective HP</a></li>
 <li><a href="/challenge-rating-dnd-5e">Challenge Rating</a></li>
 <li><a href="/monsters">Monster Bestiary</a></li>
@@ -270,7 +278,7 @@
 </div>
 </footer>
 </div>
-<script src="common.js?v=202612281658" defer></script>
-<script src="/mobile-menu.js?v=202612281921" defer></script>
-</body>
+<script src="common.js?v=202612301200" defer></script>
+<script src="/mobile-menu.js?v=202612301200" defer></script>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e575ff2dcebf4005bb7fc3e21634b662"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>

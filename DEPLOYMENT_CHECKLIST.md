@@ -215,3 +215,27 @@ curl -sI https://github.com/fat90daniel/dnd-hp-calculator/issues | head -1
 
 If all six checks pass, the site is production-ready.
 
+
+## Build note — Internal linking update (2026-12-30, Phase 7)
+
+Added on top of the 12-29 mobile/CTA package, before deployment:
+
+1. **Visible breadcrumbs** on 29 pages that lacked them (all tool landing pages,
+   suite hubs, guide articles, FAQ, changelog, tools/guides hubs). Trails follow
+   the site hierarchy: Home > Tools > Suite > Tool, Home > Guides > Guide.
+   Intentionally skipped: index, 404, privacy, terms, donate.
+2. **BreadcrumbList JSON-LD** on the same 29 pages **plus** 10 pages that had
+   visible breadcrumbs but no schema (6 blog posts, blog hub, about, glossary,
+   bestiary). Schema coverage is now 82/87 pages = every page with visible
+   breadcrumbs. All JSON-LD validated as parseable.
+3. **Custom "Related" sections** on 13 pages, with per-page tailored links and
+   varied, descriptive anchor text (no repeated "HP Calculator" anchors):
+   6 HP-cluster pages (hit-dice, hp-by-class, hp-by-level, constitution-hp,
+   tough-feat-hp, multiclass-hp-calculator), 6 blog posts (posts now link to
+   tool/guide money pages, not just each other), and FAQ.
+4. All links are real `<a href>` elements (no JS-only links), extensionless
+   URL form matching canonical + sitemap (no redirect hops).
+
+Post-change QA: 3,742 internal hrefs checked — 0 unresolved; 0 JSON-LD parse
+errors; qa_full_sweep passes (3 known false positives on the site's own
+mailto contact address); no mobile/desktop layout regressions.

@@ -5,7 +5,7 @@
    ============================================================ */
 
 /* ---- Fonts (Google Fonts CDN, CSP allows fonts.googleapis.com) ---- */
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+/* fonts now loaded via <link> in <head> (parallel, non-serial) */
 
 /* ---- Design tokens: light theme ---- */
 :root {
@@ -19,6 +19,7 @@
   --text: #1c1917;
   --text-secondary: #57534e;
   --text-tertiary: #78716c;
+  --text2: var(--text-secondary);
   --text-inverse: #fafaf9;
 
   /* Brand (D&D Beyond inspired deep red) */
@@ -94,6 +95,7 @@
   --text: #fafaf9;
   --text-secondary: #d6d3d1;
   --text-tertiary: #a8a29e;
+  --text2: var(--text-secondary);
   --text-inverse: #1c1917;
 
   --accent: #ef4444;
@@ -576,3 +578,17 @@ tr:hover { background: var(--bg-subtle); }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
 .hidden { display: none; }
+
+/* Homepage h1 (SEO + first-time-visitor orientation) */
+.home-h1 {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--text);
+  margin: 1rem 0 1.25rem;
+  padding: 0 1rem;
+}
+@media (max-width: 768px) {
+  .home-h1 { font-size: 1.35rem; margin: 0.75rem 0; }
+}

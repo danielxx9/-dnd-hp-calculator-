@@ -131,21 +131,11 @@ const crTable2014 = {
 25: [581, 625], 26: [626, 670], 27: [671, 715], 28: [716, 760],
 29: [761, 805], 30: [806, 850]
 };
-const crTable2024 = {
-0: [1, 8], 0.125: [7, 38], 0.25: [36, 52], 0.5: [50, 75],
-1: [71, 90], 2: [86, 105], 3: [101, 120], 4: [116, 135],
-5: [131, 150], 6: [146, 168], 7: [161, 185], 8: [176, 200],
-9: [191, 218], 10: [206, 235], 11: [221, 252], 12: [236, 268],
-13: [251, 285], 14: [266, 302], 15: [281, 320], 16: [296, 338],
-17: [311, 355], 18: [326, 372], 19: [341, 390], 20: [356, 420],
-21: [401, 468], 22: [446, 518], 23: [491, 568], 24: [536, 618],
-25: [581, 668], 26: [626, 718], 27: [671, 768], 28: [716, 818],
-29: [761, 868], 30: [806, 920]
-};
 function getCRRange(cr) {
 const r2014 = crTable2014[cr] || [1, 10];
-const r2024 = crTable2024[cr] || [1, 12];
-return { min: Math.min(r2014[0], r2024[0]), max: Math.max(r2014[1], r2024[1]), range2014: r2014, range2024: r2024 };
+// DMG 2014 p.274-275 hit-point bands. The 2024 DMG ships no statistics-by-CR
+// table, so this is the only official benchmark to quote.
+return { min: r2014[0], max: r2014[1], range2014: r2014 };
 }
 const adventuringDayXP = {1:300,2:600,3:1200,4:1700,5:3500,6:4000,7:5000,8:6000,9:7500,10:9000,11:10500,12:11500,13:13500,14:15000,15:18000,16:20000,17:25000,18:27000,19:30000,20:40000};
 const xpThresholds = {
@@ -180,17 +170,19 @@ const crToXP = {
 };
 const xpForLevel = [0, 0, 300, 900, 2700, 6500, 14000, 23000, 34000, 48000, 64000, 85000, 100000, 120000, 140000, 165000, 195000, 225000, 265000, 305000, 355000];
 function getGroupMultiplier(numMonsters, numPCs) {
-const ratio = numMonsters / Math.max(1, numPCs);
-if (numMonsters <= 1) return 1;
-if (numMonsters === 2) return 1.5;
-if (numMonsters <= 6) {
-if (numPCs <= 2) return numMonsters <= 6 ? 2 : 1.5;
-if (numPCs <= 4) return numMonsters <= 6 ? 2 : 1.5;
-return numMonsters <= 6 ? 1.5 : 1;
-}
-if (numMonsters <= 10) return numPCs >= 6 ? 2 : 2.5;
-if (numMonsters <= 14) return numPCs >= 6 ? 2.5 : 3;
-return numPCs >= 6 ? 3 : 4;
+// DMG 2014 p.82 Encounter Multipliers, with the party-size adjustments:
+// fewer than 3 PCs -> next highest multiplier, 6+ PCs -> next lowest.
+const ladder = [1, 1.5, 2, 2.5, 3, 4];
+let base;
+if (numMonsters <= 1) base = 0;
+else if (numMonsters === 2) base = 1;
+else if (numMonsters <= 6) base = 2;
+else if (numMonsters <= 10) base = 3;
+else if (numMonsters <= 14) base = 4;
+else base = 5;
+if (numPCs < 3) base = Math.min(5, base + 1);
+else if (numPCs >= 6 && base > 0) base = base - 1;
+return ladder[base];
 }
 function getProfByCR(cr) {
 if (cr <= 4) return 2; if (cr <= 8) return 3; if (cr <= 12) return 4;
@@ -198,18 +190,24 @@ if (cr <= 16) return 5; if (cr <= 20) return 6; if (cr <= 24) return 7;
 if (cr <= 28) return 8; return 9;
 }
 function getAtkBonusByCR(cr) {
-if (cr <= 0) return 3; if (cr <= 1) return 3; if (cr <= 3) return 5;
-if (cr <= 5) return 6; if (cr <= 7) return 7; if (cr <= 9) return 9;
-if (cr <= 11) return 10; if (cr <= 13) return 11; if (cr <= 15) return 12;
-if (cr <= 17) return 13; if (cr <= 19) return 13; if (cr <= 23) return 15;
-return 16;
+// Expected attack bonus by CR — DMG 2014 p.274 "Monster Statistics by Challenge Rating"
+// (verified against the printed table: CR 0-2 +3, 3 +4, 4 +5, 5-7 +6,
+//  8-10 +7, 11-15 +8, 16 +9, 17-20 +10, 21-23 +11, 24-26 +12, 27-29 +13, 30 +14)
+if (cr <= 2) return 3; if (cr <= 3) return 4; if (cr <= 4) return 5;
+if (cr <= 7) return 6; if (cr <= 10) return 7; if (cr <= 15) return 8;
+if (cr <= 16) return 9; if (cr <= 20) return 10; if (cr <= 23) return 11;
+if (cr <= 26) return 12; if (cr <= 29) return 13;
+return 14;
 }
 function getDCByCR(cr) {
-if (cr <= 1) return 13; if (cr <= 4) return 13; if (cr <= 6) return 14;
-if (cr <= 8) return 15; if (cr <= 10) return 15; if (cr <= 12) return 17;
-if (cr <= 14) return 18; if (cr <= 16) return 18; if (cr <= 18) return 20;
-if (cr <= 20) return 21; if (cr <= 22) return 22; if (cr <= 24) return 23;
-if (cr <= 26) return 24; return 25;
+// Expected save DC by CR — DMG 2014 p.274 (CR 0-3: 13, 4: 14, 5-7: 15,
+//  8-10: 16, 11-12: 17, 13-16: 18, 17-20: 19, 21-23: 20, 24-26: 21,
+//  27-29: 22, 30: 23)
+if (cr <= 3) return 13; if (cr <= 4) return 14; if (cr <= 7) return 15;
+if (cr <= 10) return 16; if (cr <= 12) return 17; if (cr <= 16) return 18;
+if (cr <= 20) return 19; if (cr <= 23) return 20; if (cr <= 26) return 21;
+if (cr <= 29) return 22;
+return 23;
 }
 const spellSlotsTable = {
 full: {
@@ -231,12 +229,12 @@ half: {
 19:[4,3,3,3,2,0,0,0,0],20:[4,3,3,3,2,0,0,0,0]
 },
 third: {
-1:[0,0,0,0,0,0,0,0,0],2:[0,0,0,0,0,0,0,0,0],3:[3,0,0,0,0,0,0,0,0],
+1:[0,0,0,0,0,0,0,0,0],2:[0,0,0,0,0,0,0,0,0],3:[2,0,0,0,0,0,0,0,0],
 4:[3,0,0,0,0,0,0,0,0],5:[3,0,0,0,0,0,0,0,0],6:[3,0,0,0,0,0,0,0,0],
 7:[4,2,0,0,0,0,0,0,0],8:[4,2,0,0,0,0,0,0,0],9:[4,2,0,0,0,0,0,0,0],
 10:[4,3,0,0,0,0,0,0,0],11:[4,3,0,0,0,0,0,0,0],12:[4,3,0,0,0,0,0,0,0],
-13:[4,3,1,0,0,0,0,0,0],14:[4,3,1,0,0,0,0,0,0],15:[4,3,2,0,0,0,0,0,0],
-16:[4,3,2,0,0,0,0,0,0],17:[4,3,3,0,0,0,0,0,0],18:[4,3,3,0,0,0,0,0,0],
+13:[4,3,2,0,0,0,0,0,0],14:[4,3,2,0,0,0,0,0,0],15:[4,3,2,0,0,0,0,0,0],
+16:[4,3,3,0,0,0,0,0,0],17:[4,3,3,0,0,0,0,0,0],18:[4,3,3,0,0,0,0,0,0],
 19:[4,3,3,1,0,0,0,0,0],20:[4,3,3,1,0,0,0,0,0]
 },
 warlock: {
@@ -250,7 +248,9 @@ warlock: {
 }
 };
 function getWarlockSlotLevel(lvl) {
-if (lvl <= 4) return 1; if (lvl <= 8) return 2; if (lvl <= 14) return 3; return 4;
+// Pact Magic slot level: 1-2 -> 1st, 3-4 -> 2nd, 5-6 -> 3rd, 7-8 -> 4th, 9-20 -> 5th.
+if (lvl <= 2) return 1; if (lvl <= 4) return 2; if (lvl <= 6) return 3;
+if (lvl <= 8) return 4; return 5;
 }
 const monsterNames = {
 aberration: ['Mindshredder','Gibbering','Star-Spawn','Otyugh','Aboleth','Chitine','Doppelganger','Grell','Intellect Devourer','Cloaker'],
@@ -340,7 +340,10 @@ const darkToggle = $('#btnDarkToggle');
 function applyDark(on) {
 document.body.classList.toggle('dark', on);
 darkToggle.setAttribute('aria-pressed', String(on));
+darkToggle.textContent = on ? '\u2600\uFE0F' : '\uD83C\uDF19';
 }
+const fyEl = document.getElementById('footerYear');
+if (fyEl) fyEl.textContent = new Date().getFullYear();
 applyDark(localStorage.getItem('ddhp_dark') === 'true');
 darkToggle.addEventListener('click', () => {
 const on = !document.body.classList.contains('dark');
@@ -528,14 +531,27 @@ const effResistances = resistances.filter(r => !immunities.includes(r));
 const effVulnerabilities = vulnerabilities.filter(v => !immunities.includes(v));
 const finalVulnerabilities = effVulnerabilities.filter(v => !effResistances.includes(v));
 const allDefensive = [...new Set([...effResistances, ...immunities])];
+// DMG 2014 p.277 "Effective Hit Points Based on Resistances and Immunities":
+// one multiplier per creature, chosen from the expected-CR row and the
+// resistance/immunity column. Nonmagical B/P/S counts as three types, so a
+// creature with three or more defensive types (or any immunity) uses the
+// immunity column.
+const bandLabel = crTier <= 4 ? 'CR 1\u20134' : crTier <= 10 ? 'CR 5\u201310' : crTier <= 16 ? 'CR 11\u201316' : 'CR 17+';
+const ehpBand = crTier <= 4 ? { res: 2, imm: 2 } : crTier <= 10 ? { res: 1.5, imm: 2 } : crTier <= 16 ? { res: 1.25, imm: 1.5 } : { res: 1, imm: 1.25 };
+const useImmunityCol = immunities.length > 0 || allDefensive.length >= 3;
 let multiplier = 1.0;
-let multExplanation = 'No resistances/immunities → multiplier ×1.0';
-if (allDefensive.length >= 3) { multiplier = 2.0; multExplanation = `≥3 types (${allDefensive.join(', ')}) → <strong>×2.0</strong>`; }
-else if (allDefensive.length === 2) { multiplier = 1.5; multExplanation = `2 types (${allDefensive.join(', ')}) → <strong>×1.5</strong>`; }
-else if (allDefensive.length === 1) { multiplier = 1.25; multExplanation = `1 type (${allDefensive.join(', ')}) → <strong>×1.25</strong>`; }
-if (finalVulnerabilities.length > 0) {
+let multExplanation = 'No resistances or immunities \u2192 multiplier \u00D71.0';
+if (allDefensive.length > 0) {
+multiplier = useImmunityCol ? ehpBand.imm : ehpBand.res;
+const colName = immunities.length > 0 ? 'immunity column' : (allDefensive.length >= 3 ? '3+ types \u2192 immunity column' : 'resistance column');
+multExplanation = `${allDefensive.length} defensive type${allDefensive.length === 1 ? '' : 's'} (${allDefensive.join(', ')}) at ${bandLabel} \u2192 <strong>\u00D7${multiplier}</strong> (${colName}, DMG p.277)`;
+}
+if (finalVulnerabilities.length >= 2) {
 multiplier *= 0.5;
-multExplanation += `<br>Vulnerabilities (${finalVulnerabilities.join(', ')}) → ×0.5`;
+multExplanation += `<br>${finalVulnerabilities.length} vulnerabilities (${finalVulnerabilities.join(', ')}) \u2192 \u00D70.5 (DMG: halve EHP for two or more prevalent vulnerabilities)`;
+} else if (finalVulnerabilities.length === 1) {
+multiplier *= 0.75;
+multExplanation += `<br>1 vulnerability (${finalVulnerabilities.join(', ')}) \u2192 \u00D70.75 (reduced weight \u2014 the DMG prescribes \u00D70.5 only for two or more)`;
 }
 const effectiveFromDefenses = Math.round(baseHP * multiplier);
 let legResistBonusPerUse = 10;
@@ -552,7 +568,7 @@ $('#effResultGrid').innerHTML = `
 <div class="result-item"><div class="value">+${regenBonus}</div><div class="label">Regen</div></div>
 <div class="result-item"><div class="value">+${tempHP}</div><div class="label">Temp HP</div></div>
 <div class="result-item" style="grid-column:1/-1;background:var(--accent);color:#fff;"><div class="value" style="color:#fff;">${totalEffective}</div><div class="label" style="color:#ffe8d0;">Effective HP Total</div></div>`;
-$('#effExplanation').innerHTML = multExplanation + `<br>Legendary Resistance: CR tier ${crTier} → +${legResistBonusPerUse}/use. Regen: +3×. Temp HP: flat.`;
+$('#effExplanation').innerHTML = multExplanation + `<br>Legendary Resistance: ${bandLabel} → +${legResistBonusPerUse}/use. Regen: +3× per round. Temp HP: flat.`;
 autoSave();
 });
 $('#btnCalcDPR').addEventListener('click', () => {
@@ -586,7 +602,7 @@ suggestions.push({ expr, avgHP, numHD, dieStr, conMod, tier, score: Math.abs(avg
 }
 suggestions.sort((a, b) => a.score - b.score);
 const top = suggestions.slice(0, 8);
-let html = `<p>Target CR <strong>${targetCR}</strong>: HP range ${crRange.range2014[0]}–${crRange.range2014[1]} (2014) / ${crRange.range2024[0]}–${crRange.range2024[1]} (2024).</p>`;
+let html = `<p>Target CR <strong>${targetCR}</strong>: DMG hit-point band ${crRange.range2014[0]}–${crRange.range2014[1]} (DMG 2014 p.274–275).</p>`;
 html += '<table><thead><tr><th>Expression</th><th>Avg HP</th><th>HD</th><th>Die</th><th>Con</th><th>Tier</th><th>Action</th></tr></thead><tbody>';
 top.forEach(s => {
 html += `<tr><td><code>${s.expr}</code></td><td><strong>${s.avgHP}</strong></td><td>${s.numHD}</td><td>${s.dieStr}</td><td>${fmtMod(s.conMod)}</td>
@@ -1618,43 +1634,60 @@ const flySpeed = $('#crFlySpeed').checked;
 const legendary = $('#crLegendary').checked;
 const lair = $('#crLair').checked;
 // Defensive CR
-const hpRanges = [
-[1,6],[7,35],[36,49],[50,70],[71,85],[86,100],[101,115],[116,130],
-[131,145],[146,160],[161,175],[176,190],[191,205],[206,220],[221,235],
-[236,250],[251,265],[266,280],[281,295],[296,310],[311,325],[326,340],
-[341,355],[356,400],[401,445],[446,490],[491,535],[536,580],[581,625],
-[626,670],[671,715],[716,760]
+// Defensive + Offensive CR from the DMG 2014 p.274 per-CR rows:
+// [HP low, HP high, AC, DPR low, DPR high, expected attack bonus, expected save DC]
+const DMG_CR_ROWS = [
+[1,6,13,0,1,3,13],
+[7,35,13,2,3,3,13],
+[36,49,13,4,5,3,13],
+[50,70,13,6,8,3,13],
+[71,85,13,9,14,3,13],
+[86,100,13,15,20,3,13],
+[101,115,13,21,26,4,13],
+[116,130,14,27,32,5,14],
+[131,145,15,33,38,6,15],
+[146,160,15,39,44,6,15],
+[161,175,15,45,50,6,15],
+[176,190,16,51,56,7,16],
+[191,205,16,57,62,7,16],
+[206,220,17,63,68,7,16],
+[221,235,17,69,74,8,17],
+[236,250,17,75,80,8,17],
+[251,265,18,81,86,8,18],
+[266,280,18,87,92,8,18],
+[281,295,18,93,98,8,18],
+[296,310,18,99,104,9,18],
+[311,325,19,105,110,10,19],
+[326,340,19,111,116,10,19],
+[341,355,19,117,122,10,19],
+[356,400,19,123,140,10,19],
+[401,445,19,141,158,11,20],
+[446,490,19,159,176,11,20],
+[491,535,19,177,194,11,20],
+[536,580,19,195,212,12,21],
+[581,625,19,213,230,12,21],
+[626,670,19,231,248,12,21],
+[671,715,19,249,266,13,22],
+[716,760,19,267,284,13,22],
+[761,805,19,285,302,13,22],
+[806,850,19,303,320,14,23]
 ];
-const acByCR = [13,13,13,13,13,13,14,14,15,15,15,15,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,19,19,19,19];
-let defCR = 0;
-for (let i = 0; i < hpRanges.length; i++) {
-if (hp >= hpRanges[i][0] && hp <= hpRanges[i][1]) { defCR = i; break; }
-}
-const expectedAC = acByCR[defCR];
-let acAdjust = 0;
-if (ac > expectedAC + 10) acAdjust = 2;
-else if (ac > expectedAC + 5) acAdjust = 1;
-else if (ac < expectedAC - 5) acAdjust = -1;
-defCR = Math.max(0, Math.min(30, defCR + acAdjust));
+const CR_VALUE_LABELS = ['0','1/8','1/4','1/2','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30'];
+function crIdxFromHP(v) { for (let i = 0; i < DMG_CR_ROWS.length; i++) { if (v <= DMG_CR_ROWS[i][1]) return i; } return DMG_CR_ROWS.length - 1; }
+function crIdxFromDPR(v) { for (let i = 0; i < DMG_CR_ROWS.length; i++) { if (v <= DMG_CR_ROWS[i][4]) return i; } return DMG_CR_ROWS.length - 1; }
+function idxToCRValue(idx) { if (idx <= 3) return [0, 0.125, 0.25, 0.5][idx]; return idx - 3; }
+// Defensive CR: HP band first, then AC deviation from the expected AC (±1 CR per 2 points, per DMG p.274)
+const baseDefIdx = crIdxFromHP(hp);
+const expectedAC = DMG_CR_ROWS[baseDefIdx][2];
+const acAdjust = Math.round((ac - expectedAC) / 2);
+let defCR = Math.max(0, Math.min(DMG_CR_ROWS.length - 1, baseDefIdx + acAdjust));
 // Offensive CR
-const dprRanges = [
-[0,1],[2,3],[4,5],[6,8],[9,10],[11,14],[15,17],[18,20],
-[21,23],[24,26],[27,29],[30,32],[33,35],[36,39],[40,43],
-[44,47],[48,51],[52,55],[56,59],[60,63],[64,67],[68,71],
-[72,75],[76,79],[80,85],[86,91],[92,97],[98,103],[104,109],[110,115],[116,121],[122,127]
-];
-const atkByCR = [3,3,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,15,15,16,16,17,17,18,18,19];
-let offCR = 0;
-for (let i = 0; i < dprRanges.length; i++) {
-if (dpr >= dprRanges[i][0] && dpr <= dprRanges[i][1]) { offCR = i; break; }
-}
-const expectedAtk = atkByCR[offCR];
-let atkAdjust = 0;
-if (atkBonus > expectedAtk + 4) atkAdjust = 2;
-else if (atkBonus > expectedAtk + 2) atkAdjust = 1;
-else if (atkBonus < expectedAtk - 2) atkAdjust = -1;
-offCR = Math.max(0, Math.min(30, offCR + atkAdjust));
-// Average
+// Offensive CR: DPR band first, then attack-bonus deviation from the expected bonus
+const baseOffIdx = crIdxFromDPR(dpr);
+const expectedAtk = DMG_CR_ROWS[baseOffIdx][5];
+const atkAdjust = Math.round((atkBonus - expectedAtk) / 2);
+let offCR = Math.max(0, Math.min(DMG_CR_ROWS.length - 1, baseOffIdx + atkAdjust));
+// Average (kept in row-index space; one row = one CR step)
 let avgCR = (defCR + offCR) / 2;
 // Defense adjustment
 let defenseAdjust = 0;
@@ -1669,23 +1702,27 @@ if (lair) specialAdjust += 1;
 if (flySpeed) specialAdjust += 0.25;
 // Final CR
 let finalCR = avgCR + defenseAdjust + specialAdjust;
-finalCR = Math.max(0, Math.min(30, finalCR));
-const crLabels = ['0','1/8','1/4','1/2','1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30'];
-const finalCRLabel = crLabels[Math.round(finalCR)] || '30+';
+finalCR = Math.max(0, Math.min(DMG_CR_ROWS.length - 1, finalCR));
+const finalIdx = Math.max(0, Math.min(DMG_CR_ROWS.length - 1, Math.round(finalCR)));
+const finalCRLabel = CR_VALUE_LABELS[finalIdx];
+const finalCRValue = idxToCRValue(finalIdx);
+const avgCRValue = idxToCRValue(avgCR);
+const defLabel = CR_VALUE_LABELS[defCR];
+const offLabel = CR_VALUE_LABELS[offCR];
 $('#crResult').innerHTML = `
 <div class="result-grid">
-<div class="result-item"><div class="value">${defCR}</div><div class="label">Defensive CR</div></div>
-<div class="result-item"><div class="value">${offCR}</div><div class="label">Offensive CR</div></div>
-<div class="result-item"><div class="value">${avgCR.toFixed(1)}</div><div class="label">Average CR</div></div>
-<div class="result-item" style="background:var(--accent);color:#fff;"><div class="value" style="color:#fff;">${finalCR.toFixed(1)}</div><div class="label" style="color:#ffe8d0;">Final CR</div></div>
+<div class="result-item"><div class="value">${defLabel}</div><div class="label">Defensive CR</div></div>
+<div class="result-item"><div class="value">${offLabel}</div><div class="label">Offensive CR</div></div>
+<div class="result-item"><div class="value">${parseFloat(avgCRValue.toFixed(2))}</div><div class="label">Average CR</div></div>
+<div class="result-item" style="background:var(--accent);color:#fff;"><div class="value" style="color:#fff;">${parseFloat(finalCRValue.toFixed(2))}</div><div class="label" style="color:#ffe8d0;">Final CR</div></div>
 </div>
 <div class="highlight-box">
 <strong>Analysis:</strong><br>
-• Defensive CR ${defCR} (HP ${hp}, AC ${ac}, expected AC ${expectedAC}, adj ${acAdjust >= 0 ? '+' : ''}${acAdjust})<br>
-• Offensive CR ${offCR} (DPR ${dpr}, Atk +${atkBonus}, expected +${expectedAtk}, adj ${atkAdjust >= 0 ? '+' : ''}${atkAdjust})<br>
+• Defensive CR ${defLabel} (HP ${hp}, AC ${ac}, expected AC ${expectedAC}, adj ${acAdjust >= 0 ? '+' : ''}${acAdjust})<br>
+• Offensive CR ${offLabel} (DPR ${dpr}, Atk +${atkBonus}, expected +${expectedAtk}, adj ${atkAdjust >= 0 ? '+' : ''}${atkAdjust})<br>
 • Defense adjustment: +${defenseAdjust}<br>
 • Special traits: +${specialAdjust.toFixed(2)}<br>
-• <strong>Final CR: ${finalCR.toFixed(1)} (CR ${finalCRLabel})</strong> = ${crToXP[Math.round(finalCR)] || crToXP[30]} XP
+• <strong>Final CR: ${parseFloat(finalCRValue.toFixed(2))} (CR ${finalCRLabel})</strong> = ${(crToXP[finalCRValue] || crToXP[30]).toLocaleString()} XP
 </div>`;
 });
 
@@ -1700,34 +1737,30 @@ const hits = parseInt($('#concHits').value) || 1;
 const dc = Math.max(10, Math.floor(damage / 2));
 const totalBonus = conMod + (resilient ? 2 : 0);
 const needed = dc - totalBonus;
-let successChance = (21 - needed) / 20;
-successChance = Math.max(0.05, Math.min(0.95, successChance));
+let successChance = Math.max(0.05, Math.min(1, (21 - Math.max(1, needed)) / 20));
 if (warCaster) successChance = 1 - Math.pow(1 - successChance, 2);
 const multiHitSurvival = Math.pow(successChance, hits);
-const avgDamageToBreak = Math.max(0, (needed - 1) * 2);
-const damageToCertainBreak = (dc - totalBonus) * 2;
+const damageToCertainBreak = 42 + 2 * totalBonus;
+const expectedHitsBeforeBreak = successChance >= 1 ? Infinity : 1 / (1 - successChance);
 $('#concResult').innerHTML = `
 <div class="result-grid">
 <div class="result-item"><div class="value">${dc}</div><div class="label">Save DC</div></div>
 <div class="result-item"><div class="value">${(successChance * 100).toFixed(1)}%</div><div class="label">Success Chance</div></div>
-<div class="result-item"><div class="value">${needed}+</div><div class="label">Need on d20</div></div>
+<div class="result-item"><div class="value">${Math.max(1, needed)}+</div><div class="label">Need on d20</div></div>
 <div class="result-item"><div class="value">${(multiHitSurvival * 100).toFixed(1)}%</div><div class="label">Survive ${hits} hits</div></div>
 </div>
 <div class="highlight-box">
 <strong>Formula:</strong> DC = max(10, ⌊${damage}/2⌋) = ${dc}<br>
 <strong>Bonus:</strong> ${conMod} (CON)${resilient ? ' + 2 (Resilient)' : ''} = ${totalBonus}<br>
-<strong>Need:</strong> ${dc} - ${totalBonus} = ${needed}+ on d20<br>
+<strong>Need:</strong> ${dc} - ${totalBonus} = ${Math.max(1, needed)}+ on d20<br>
 ${warCaster ? '<strong>War Caster:</strong> Advantage on save<br>' : ''}
 <strong>Success chance per hit:</strong> ${(successChance * 100).toFixed(1)}%<br>
 <strong>Survival across ${hits} hits:</strong> ${(multiHitSurvival * 100).toFixed(1)}%<br>
-<strong>Avg damage to break:</strong> ~${avgDamageToBreak.toFixed(0)} HP<br>
-<strong>Certain break threshold:</strong> ${damageToCertainBreak}+ damage
+<strong>Expected hits before breaking:</strong> ${expectedHitsBeforeBreak === Infinity ? '\u221E' : expectedHitsBeforeBreak.toFixed(1)}<br>
+<strong>Certain break threshold:</strong> ${damageToCertainBreak}+ damage in one hit
 </div>
 <div class="highlight-box" style="margin-top:8px;">
-<strong>Spell Level ${spellLevel} Context:</strong><br>
-• Level ${spellLevel} spells typically last ${spellLevel <= 2 ? '1 minute' : spellLevel <= 5 ? '10 minutes' : '1 hour'}<br>
-• At ${Math.round(60 / (1 - successChance))} avg damage per hit, you'll break after ~${Math.round(60 / (1 - successChance))} hits<br>
-• Expected hits before breaking: ${(1 / (1 - successChance)).toFixed(1)}
+<strong>Spell Level ${spellLevel}:</strong> the concentration DC depends only on the damage taken (max(10, half)), not on the spell's level \u2014 a failed save drops any spell alike.
 </div>`;
 });
 
@@ -2231,7 +2264,7 @@ $('#ctImportParty').addEventListener('click', () => {
     ctState.list.push(ctMake({
       name: pc.name || `PC ${i + 1}`,
       kind: 'pc',
-      maxHP: parseInt(pc.hp) || 30,
+      maxHP: parseInt(pc.maxHP) || 30,
       ac: parseInt(pc.ac) || 15
     }));
   });
@@ -2332,19 +2365,21 @@ if (!Array.isArray(xpHistory)) xpHistory = [];
 function renderXPTracker() {
 const currentLevel = parseInt($('#xpCurrentLevel').value) || 1;
 const currentXP = parseInt($('#xpCurrent').value) || 0;
-const nextLevelXP = xpForLevel[currentLevel + 1] || 999999;
-const xpToNext = nextLevelXP - currentXP;
-const progress = ((currentXP - xpForLevel[currentLevel]) / (nextLevelXP - xpForLevel[currentLevel])) * 100;
+const isMax = currentLevel >= 20;
+const prevLevelXP = xpForLevel[currentLevel] || 0;
+const nextLevelXP = isMax ? currentXP : (xpForLevel[currentLevel + 1] || currentXP);
+const xpToNext = Math.max(0, nextLevelXP - currentXP);
+const progress = isMax ? 100 : ((currentXP - prevLevelXP) / Math.max(1, nextLevelXP - prevLevelXP)) * 100;
 $('#xpResult').innerHTML = `
 <div class="result-grid">
 <div class="result-item"><div class="value">${currentLevel}</div><div class="label">Current Level</div></div>
 <div class="result-item"><div class="value">${currentXP}</div><div class="label">Current XP</div></div>
-<div class="result-item"><div class="value">${xpToNext > 0 ? xpToNext : 0}</div><div class="label">XP to Next</div></div>
+<div class="result-item"><div class="value">${isMax ? 'Max' : xpToNext}</div><div class="label">${isMax ? 'Level Cap' : 'XP to Next'}</div></div>
 </div>
 <div class="highlight-box">
-<strong>Progress:</strong> ${Math.min(100, progress).toFixed(1)}% to level ${currentLevel + 1}<br>
+<strong>Progress:</strong> ${isMax ? 'Level 20 reached — the campaign cap.' : Math.min(100, Math.max(0, progress)).toFixed(1) + '% to level ' + (currentLevel + 1)}<br>
 <div style="background:var(--card2);height:20px;border-radius:10px;overflow:hidden;margin-top:8px;">
-<div style="background:var(--accent);height:100%;width:${Math.min(100, progress)}%;transition:width 0.3s;"></div>
+<div style="background:var(--accent);height:100%;width:${Math.min(100, Math.max(0, progress))}%;transition:width 0.3s;"></div>
 </div>
 </div>`;
 if (xpHistory.length > 0) {
@@ -2444,6 +2479,18 @@ function applyShareHash() {
     return true;
   } catch (err) { console.warn('Could not read shared link', err); return false; }
 }
+
+// Plain tab deep links: /#tab-cr-calc opens the homepage with that tool tab
+// already active. Tool-page CTAs link here so visitors land on the exact
+// calculator they came from instead of the default HP tab.
+function applyTabHash() {
+  const m = location.hash.match(/^#(tab-[a-z0-9-]+)$/);
+  if (!m) return false;
+  const id = m[1];
+  if (!document.getElementById(id) || !document.querySelector('[data-tab="' + id + '"]')) return false;
+  if (typeof window.switchTab === 'function') { window.switchTab(id); return true; }
+  return false;
+}
 const shareBtn = document.getElementById('btnShare');
 if (shareBtn) shareBtn.addEventListener('click', async () => {
   const hash = buildShareHash();
@@ -2457,10 +2504,13 @@ if (shareBtn) shareBtn.addEventListener('click', async () => {
 if (applyShareHash()) {
   const btn = document.getElementById('btnCalculate');
   if (btn) btn.click();
+} else {
+  // No shared state: honour a plain #tab-xxx deep link if present.
+  applyTabHash();
 }
 // Same-document share links: opening a share URL while the app is already
 // loaded only changes the fragment, so re-apply the state on hashchange.
-window.addEventListener('hashchange', () => { applyShareHash(); });
+window.addEventListener('hashchange', () => { if (!applyShareHash()) applyTabHash(); });
 
 // ==================== KEYBOARD SHORTCUTS ====================
 document.addEventListener('keydown', (e) => {
@@ -3475,12 +3525,12 @@ function wire() {
     const pAdv = 1 - Math.pow(1 - p, 2);
     const pDis = Math.pow(p, 2);
     const pElven = 1 - Math.pow(1 - p, 3);
-    const pLucky = p + (1 - p) * (1 / 20) * p * 20 / 20;
+    const pReroll = p + (1 - p) * p;
     const crit = (21 - critAt) / 20;
     d20Out.innerHTML = box(
       stats([['Normal', (p * 100).toFixed(1) + '%'], ['Advantage', (pAdv * 100).toFixed(1) + '%'], ['Disadvantage', (pDis * 100).toFixed(1) + '%'], ['Elven Accuracy', (pElven * 100).toFixed(1) + '%']]) +
       stats([['Need on d20', (need > 20 ? 'Impossible' : Math.max(need, 1) + '+')], ['Crit chance', (crit * 100).toFixed(1) + '%'], ['Crit with advantage', ((1 - Math.pow(1 - crit, 2)) * 100).toFixed(1) + '%'], ['Advantage gain', ((pAdv - p) * 100).toFixed(1) + ' pts']]) +
-      `<p class="muted">${isAttack ? 'Attack roll: a natural 1 always misses and a natural 20 always hits.' : 'Ability check or saving throw: no automatic success or failure on the die.'} Lucky-style rerolls of a miss land roughly ${((pLucky) * 100).toFixed(1)}%.</p>`
+      `<p class="muted">${isAttack ? 'Attack roll: a natural 1 always misses and a natural 20 always hits.' : 'Ability check or saving throw: no automatic success or failure on the die.'} With one reroll of a miss: ${((pReroll) * 100).toFixed(1)}%.</p>`
     );
   });
 
@@ -3539,28 +3589,28 @@ const iv = (id, d) => { const n = parseInt(val(id, d), 10); return isNaN(n) ? d 
 /* ---------------- SRD Bestiary ---------------- */
 /* name, size/type, CR, AC, hit dice, speed, STR DEX CON INT WIS CHA */
 const BEAST = [
-['Bandit','Medium humanoid','1/8',12,'2d8',"30 ft.",11,12,12,10,10,10],
-['Bandit Captain','Medium humanoid','2',15,'10d8+10',"30 ft.",15,16,14,14,11,14],
+['Bandit','Medium humanoid','1/8',12,'2d8+2',"30 ft.",11,12,12,10,10,10],
+['Bandit Captain','Medium humanoid','2',15,'10d8+20',"30 ft.",15,16,14,14,11,14],
 ['Guard','Medium humanoid','1/8',16,'2d8+2',"30 ft.",13,12,12,10,11,10],
 ['Thug','Medium humanoid','1/2',11,'5d8+10',"30 ft.",15,11,14,10,10,11],
-['Veteran','Medium humanoid','3',17,'11d8+11',"30 ft.",16,13,14,10,11,10],
+['Veteran','Medium humanoid','3',17,'9d8+18',"30 ft.",16,13,14,10,11,10],
 ['Knight','Medium humanoid','3',18,'8d8+16',"30 ft.",16,11,14,11,11,15],
 ['Spy','Medium humanoid','1',12,'6d8',"30 ft.",10,15,10,12,14,16],
-['Assassin','Medium humanoid','8',15,'12d8+12',"30 ft.",11,16,14,13,11,10],
+['Assassin','Medium humanoid','8',15,'12d8+24',"30 ft.",11,16,14,13,11,10],
 ['Cultist','Medium humanoid','1/8',12,'2d8',"30 ft.",11,12,10,10,11,10],
 ['Cult Fanatic','Medium humanoid','2',13,'6d8',"30 ft.",11,14,12,10,13,14],
-['Druid','Medium humanoid','2',11,'5d8',"30 ft.",10,12,13,12,15,11],
+['Druid','Medium humanoid','2',11,'5d8+5',"30 ft.",10,12,13,12,15,11],
 ['Mage','Medium humanoid','6',12,'9d8',"30 ft.",9,14,11,17,12,11],
-['Priest','Medium humanoid','2',13,'5d8',"25 ft.",10,10,12,13,16,13],
+['Priest','Medium humanoid','2',13,'5d8+5',"25 ft.",10,10,12,13,16,13],
 ['Goblin','Small humanoid','1/4',15,'2d6',"30 ft.",8,14,10,10,8,8],
 ['Hobgoblin','Medium humanoid','1/2',18,'2d8+2',"30 ft.",13,12,12,10,10,9],
 ['Bugbear','Medium humanoid','1',16,'5d8+5',"30 ft.",15,14,13,8,11,9],
 ['Orc','Medium humanoid','1/2',13,'2d8+6',"30 ft.",16,12,16,7,11,10],
-['Kobold','Small humanoid','1/8',12,'2d6',"30 ft.",7,15,9,8,7,8],
+['Kobold','Small humanoid','1/8',12,'2d6-2',"30 ft.",7,15,9,8,7,8],
 ['Gnoll','Medium humanoid','1/2',15,'5d8',"30 ft.",14,12,11,6,10,7],
 ['Lizardfolk','Medium humanoid','1/2',15,'4d8+4',"30 ft., swim 30 ft.",15,10,13,7,12,7],
 ['Drow','Medium humanoid','1/4',15,'3d8',"30 ft.",10,14,10,11,11,12],
-['Duergar','Medium humanoid','1',16,'5d8+5',"25 ft.",14,11,14,11,10,9],
+['Duergar','Medium humanoid','1',16,'4d8+8',"25 ft.",14,11,14,11,10,9],
 ['Skeleton','Medium undead','1/4',13,'2d8+4',"30 ft.",10,14,15,6,8,5],
 ['Zombie','Medium undead','1/4',8,'3d8+9',"20 ft.",13,6,16,3,6,5],
 ['Ghoul','Medium undead','1',12,'5d8',"30 ft.",13,15,10,7,10,6],
@@ -3568,7 +3618,7 @@ const BEAST = [
 ['Specter','Medium undead','1',12,'5d8',"fly 50 ft.",1,14,11,10,10,11],
 ['Wraith','Medium undead','5',13,'9d8+27',"fly 60 ft.",6,16,16,12,14,15],
 ['Vampire Spawn','Medium undead','5',15,'11d8+33',"30 ft.",16,16,16,11,10,12],
-['Mummy','Medium undead','3',11,'8d8+24',"20 ft.",16,8,15,6,10,12],
+['Mummy','Medium undead','3',11,'9d8+18',"20 ft.",16,8,15,6,10,12],
 ['Lich','Medium undead','21',17,'18d8+54',"30 ft.",11,16,16,20,14,16],
 ['Wolf','Medium beast','1/4',13,'2d8+2',"40 ft.",12,15,12,3,12,6],
 ['Dire Wolf','Large beast','1',14,'5d10+10',"50 ft.",17,15,15,3,12,7],
@@ -3579,12 +3629,12 @@ const BEAST = [
 ['Owlbear','Large monstrosity','3',13,'7d10+21',"40 ft.",20,12,17,3,12,7],
 ['Ogre','Large giant','2',11,'7d10+21',"40 ft.",19,8,16,5,7,7],
 ['Hill Giant','Huge giant','5',13,'10d12+40',"40 ft.",21,8,19,5,9,6],
-['Stone Giant','Huge giant','7',17,'11d12+44',"40 ft.",23,15,20,10,12,9],
+['Stone Giant','Huge giant','7',17,'11d12+55',"40 ft.",23,15,20,10,12,9],
 ['Frost Giant','Huge giant','8',15,'12d12+60',"40 ft.",23,9,21,9,10,12],
-['Fire Giant','Huge giant','9',18,'13d12+65',"30 ft.",25,9,23,10,14,13],
+['Fire Giant','Huge giant','9',18,'13d12+78',"30 ft.",25,9,23,10,14,13],
 ['Troll','Large giant','5',15,'8d10+40',"30 ft.",18,13,20,7,9,7],
 ['Harpy','Medium monstrosity','1',11,'7d8+7',"20 ft., fly 40 ft.",12,13,12,7,10,13],
-['Manticore','Large monstrosity','3',14,'11d10+8',"30 ft., fly 50 ft.",17,16,17,7,12,8],
+['Manticore','Large monstrosity','3',14,'8d10+24',"30 ft., fly 50 ft.",17,16,17,7,12,8],
 ['Wyvern','Large dragon','6',13,'13d10+39',"20 ft., fly 80 ft.",19,10,16,5,12,6],
 ['Basilisk','Medium monstrosity','3',15,'8d8+16',"20 ft.",16,8,15,2,8,7],
 ['Chimera','Large monstrosity','6',14,'12d10+48',"30 ft., fly 60 ft.",19,11,19,3,14,10],
@@ -3596,41 +3646,41 @@ const BEAST = [
 ['Roper','Large monstrosity','5',20,'11d10+33',"10 ft., climb 10 ft.",18,8,17,7,16,6],
 ['Mind Flayer','Medium aberration','7',15,'13d8+13',"30 ft.",11,12,12,19,17,17],
 ['Beholder','Large aberration','13',18,'19d10+76',"0 ft., fly 20 ft.",10,14,18,17,15,17],
-['Doppelganger','Medium monstrosity','3',14,'8d8+8',"30 ft.",11,18,14,11,12,14],
+['Doppelganger','Medium monstrosity','3',14,'8d8+16',"30 ft.",11,18,14,11,12,14],
 ['Water Elemental','Large elemental','5',14,'12d10+48',"30 ft., swim 90 ft.",18,14,18,5,10,8],
-['Fire Elemental','Large elemental','5',13,'12d10+48',"50 ft.",10,17,16,6,10,7],
-['Air Elemental','Large elemental','5',15,'12d10+48',"fly 90 ft.",14,20,14,6,10,6],
+['Fire Elemental','Large elemental','5',13,'12d10+36',"50 ft.",10,17,16,6,10,7],
+['Air Elemental','Large elemental','5',15,'12d10+24',"fly 90 ft.",14,20,14,6,10,6],
 ['Earth Elemental','Large elemental','5',17,'12d10+60',"30 ft., burrow 30 ft.",20,8,20,5,10,5],
 ['Green Hag','Medium fey','3',17,'11d8+33',"30 ft.",18,12,16,13,14,14],
-['Sea Hag','Medium fey','2',14,'6d8+12',"30 ft., swim 40 ft.",16,13,16,12,12,13],
-['Ettercap','Medium monstrosity','2',13,'6d8+18',"30 ft., climb 30 ft.",14,15,13,7,12,8],
+['Sea Hag','Medium fey','2',14,'7d8+21',"30 ft., swim 40 ft.",16,13,16,12,12,13],
+['Ettercap','Medium monstrosity','2',13,'8d8+8',"30 ft., climb 30 ft.",14,15,13,7,12,8],
 ['Shambling Mound','Large plant','5',15,'16d10+48',"20 ft., swim 20 ft.",18,8,16,5,10,5],
 ['Will-o-Wisp','Tiny undead','2',19,'9d4',"fly 50 ft.",1,28,10,13,14,11],
 ['Griffon','Large monstrosity','2',12,'7d10+21',"30 ft., fly 80 ft.",18,15,16,2,13,8],
-['Roc','Gargantuan monstrosity','11',15,'17d20+68',"20 ft., fly 120 ft.",28,10,20,3,10,9],
+['Roc','Gargantuan monstrosity','11',15,'16d20+80',"20 ft., fly 120 ft.",28,10,20,3,10,9],
 ['Werewolf','Medium humanoid','3',12,'9d8+18',"30 ft.",15,13,14,10,11,10],
 ['Wererat','Medium humanoid','2',12,'6d8+6',"30 ft.",10,15,12,11,10,8],
-['Black Dragon Wyrmling','Medium dragon','2',17,'6d8+12',"30 ft., fly 60 ft.",15,14,15,10,11,13],
+['Black Dragon Wyrmling','Medium dragon','2',17,'6d8+6',"30 ft., fly 60 ft.",15,14,13,10,11,13],
 ['Young Red Dragon','Large dragon','10',18,'17d10+85',"40 ft., fly 80 ft.",23,10,21,14,11,19],
 ['Adult Red Dragon','Huge dragon','17',19,'19d12+133',"40 ft., fly 80 ft.",27,10,25,16,13,21],
 ['Ancient Red Dragon','Gargantuan dragon','24',22,'28d20+252',"40 ft., fly 80 ft.",30,10,29,18,15,23],
-['Young White Dragon','Large dragon','6',17,'15d10+60',"30 ft., fly 80 ft.",18,10,18,6,11,12],
-['Young Blue Dragon','Large dragon','9',18,'17d10+85',"40 ft., fly 80 ft.",21,10,21,14,13,17],
-['Young Green Dragon','Large dragon','8',18,'16d10+64',"40 ft., fly 80 ft.",19,12,19,16,13,15],
+['Young White Dragon','Large dragon','6',17,'14d10+56',"30 ft., fly 80 ft.",18,10,18,6,11,12],
+['Young Blue Dragon','Large dragon','9',18,'16d10+64',"40 ft., fly 80 ft.",21,10,19,14,13,17],
+['Young Green Dragon','Large dragon','8',18,'16d10+48',"40 ft., fly 80 ft.",19,12,17,16,13,15],
 ['Awakened Tree','Huge plant','2',13,'7d12+14',"20 ft.",19,6,15,10,10,7],
-['Treant','Huge plant','9',16,'20d12+80',"30 ft.",23,8,21,12,16,12],
+['Treant','Huge plant','9',16,'12d12+60',"30 ft.",23,8,21,12,16,12],
 ['Ankheg','Large monstrosity','2',14,'6d10+6',"30 ft., burrow 10 ft.",17,11,13,1,13,6],
 ['Bulette','Large monstrosity','5',17,'9d10+45',"40 ft., burrow 40 ft.",19,11,21,2,10,5],
-['Cloaker','Large aberration','8',14,'11d10+22',"10 ft., fly 40 ft.",17,15,12,13,12,14],
+['Cloaker','Large aberration','8',14,'12d10+12',"10 ft., fly 40 ft.",17,15,12,13,12,14],
 ['Sahuagin','Medium humanoid','1/2',12,'4d8+4',"30 ft., swim 40 ft.",13,11,12,12,13,9],
 ['Merrow','Large monstrosity','2',13,'6d10+12',"10 ft., swim 40 ft.",18,10,15,8,10,9],
 ['Quaggoth','Medium humanoid','2',13,'6d8+18',"30 ft., climb 30 ft.",17,12,16,6,12,7],
 ['Hook Horror','Large monstrosity','3',15,'10d10+20',"30 ft., climb 30 ft.",18,10,15,6,12,7],
-['Grick','Medium monstrosity','2',14,'5d8+5',"30 ft., climb 30 ft.",14,14,11,3,14,5]
+['Grick','Medium monstrosity','2',14,'6d8',"30 ft., climb 30 ft.",14,14,11,3,14,5]
 ];
 
 function crToXP(cr){
-  const t={'0':10,'1/8':25,'1/4':50,'1/2':100,'1':200,'2':450,'3':700,'4':1100,'5':1800,'6':2300,'7':2900,'8':3900,'9':5000,'10':5900,'11':7200,'12':8400,'13':10000,'14':11500,'15':13000,'16':15000,'17':18000,'18':20000,'19':22000,'20':25000,'21':33000,'22':41000,'23':50000,'24':62000,'25':75000,'30':155000};
+  const t={'0':10,'1/8':25,'1/4':50,'1/2':100,'1':200,'2':450,'3':700,'4':1100,'5':1800,'6':2300,'7':2900,'8':3900,'9':5000,'10':5900,'11':7200,'12':8400,'13':10000,'14':11500,'15':13000,'16':15000,'17':18000,'18':20000,'19':22000,'20':25000,'21':33000,'22':41000,'23':50000,'24':62000,'25':75000,'26':90000,'27':105000,'28':120000,'29':135000,'30':155000};
   return t[cr]||0;
 }
 function crNum(cr){ if(cr==='1/8')return .125; if(cr==='1/4')return .25; if(cr==='1/2')return .5; return parseFloat(cr)||0; }

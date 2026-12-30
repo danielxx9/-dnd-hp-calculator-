@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<title>D&D Hit Points by Class — Hit Dice & HP for All 13 | 5e HP Forge</title>
+<meta name="description" content="Hit dice, level 1 HP, average gain per level and level 20 HP for every D&D 5e class, with the tankiest and squishiest builds explained.">
+<meta name="theme-color" content="#991b1b">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="Daniel">
+<link rel="canonical" href="https://5ehpcalculators.online/hp-by-class">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="D&D Hit Points by Class — Hit Dice & HP for All 13 | 5e HP Forge">
+<meta property="og:description" content="Hit dice, level 1 HP, average gain per level and level 20 HP for every D&D 5e class, with the tankiest and squishiest builds explained.">
+<meta property="og:url" content="https://5ehpcalculators.online/hp-by-class">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-how-to-calculate-hp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="5e HP Forge — D&D Hit Points by Class — Hit Dice and HP for All 13 Classes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="D&D Hit Points by Class — Hit Dice & HP for All 13 | 5e HP Forge">
+<meta name="twitter:description" content="Hit dice, level 1 HP, average gain per level and level 20 HP for every D&D 5e class, with the tankiest and squishiest builds explained.">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-how-to-calculate-hp.png">
+<meta name="twitter:image:alt" content="5e HP Forge — D&D Hit Points by Class — Hit Dice and HP for All 13 Classes">
+<meta property="og:site_name" content="5e HP Forge">
+<meta property="og:locale" content="en_US">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="5e HP Forge">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/", "publisher": {"@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/"}}, {"@type": "Article", "headline": "D&D Hit Points by Class — Hit Dice and HP for All 13 Classes", "description": "Hit dice, level 1 HP, average gain per level and level 20 HP for every D&D 5e class, with the tankiest and squishiest builds explained.", "url": "https://5ehpcalculators.online/hp-by-class", "author": {"@type": "Person", "name": "Daniel", "url": "https://5ehpcalculators.online/about"}, "publisher": {"@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/"}, "about": {"@type": "Thing", "name": "D&D Hit Points by Class — Hit Dice and HP for All 13 Classes"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://5ehpcalculators.online/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://5ehpcalculators.online/guides"}, {"@type": "ListItem", "position": 3, "name": "HP by Class"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which D&D 5e class has the most hit points?", "acceptedAnswer": {"@type": "Answer", "text": "The barbarian, with a d12 hit die: 14 HP at level 1 and 185 at level 20 with +2 Constitution and average rolls. Rage resistance also roughly doubles their effective HP against weapon damage."}}, {"@type": "Question", "name": "Which class has the fewest hit points?", "acceptedAnswer": {"@type": "Answer", "text": "The wizard and sorcerer, with a d6: 8 HP at level 1 and 122 at level 20 with +2 Constitution. A Draconic bloodline sorcerer closes some of the gap with Draconic Resilience."}}, {"@type": "Question", "name": "What hit die does each class use in 5e?", "acceptedAnswer": {"@type": "Answer", "text": "d12 barbarian; d10 fighter, paladin, ranger; d8 bard, cleric, druid, monk, rogue, warlock, artificer; d6 sorcerer, wizard. The artificer's d8 comes from the official 2014-era supplement Eberron: Rising from the Last War."}}, {"@type": "Question", "name": "Is HP by class the same in the 2024 rules?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every 2024 class keeps the same hit die as its 2014 counterpart, and the level-up math (maximum at level 1, fixed average or roll after) is unchanged."}}]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css?v=202612301200">
+<link rel="stylesheet" href="/extra.css?v=202612301200">
+</head>
+<body>
+<div class="container">
+<header class="site-header">
+<div class="site-header-inner">
+<a href="/" class="brand"><span class="brand-icon">⚔️</span> 5e HP Forge</a>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="/">Calculator</a>
+<a href="/tools">Tools</a>
+<a href="/guides">Guides</a>
+<a href="/monsters">Bestiary</a>
+<a href="/glossary">Glossary</a>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/faq">FAQ</a>
+<a href="/donate">Donate</a>
+</nav>
+<div class="header-actions">
+<button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
+</div>
+</div>
+</header>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<a href="/">Home</a><span class="sep">/</span>
+<a href="/guides">Guides</a><span class="sep">/</span>
+<span>HP by Class</span>
+</nav>
+<main class="prose" id="article-top">
+
+<h1>Hit Points by Class in D&amp;D 5e — All 13 Classes Compared</h1>
+<p>A class's hit die is the single biggest driver of its hit points. Barbarians (d12) gain 7 HP per
+level before Constitution; wizards and sorcerers (d6) gain 4. Over 20 levels that is a 60-point gap
+before you count Constitution, armor, or defensive features. This page lists every class's hit die
+and computed HP totals, then explains what those numbers do and do not mean in play.</p>
+
+<h2>Hit Points by Class Table</h2>
+<p>Level 1 uses the maximum die plus Constitution; the table uses +2 CON as the standard example.
+Level 20 assumes the fixed average on every level-up with the same +2 CON. Adjust mentally by ±1 HP
+per level for every point of Constitution modifier above or below +2.</p>
+<table>
+| Class | Hit Die | Level 1 HP (with +2 CON) | Average gain per level | Level 20 HP (with +2 CON) |
+|---|---|---|---|---|
+| Barbarian | d12 | 14 | 9 | 185 |
+| Fighter | d10 | 12 | 8 | 164 |
+| Paladin | d10 | 12 | 8 | 164 |
+| Ranger | d10 | 12 | 8 | 164 |
+| Bard | d8 | 10 | 7 | 143 |
+| Cleric | d8 | 10 | 7 | 143 |
+| Druid | d8 | 10 | 7 | 143 |
+| Monk | d8 | 10 | 7 | 143 |
+| Rogue | d8 | 10 | 7 | 143 |
+| Warlock | d8 | 10 | 7 | 143 |
+| Artificer | d8 | 10 | 7 | 143 |
+| Sorcerer | d6 | 8 | 6 | 122 |
+| Wizard | d6 | 8 | 6 | 122 |
+</table>
+<p>The artificer appears with its official d8 (the class was added to the 2014-era rules in
+<em>Eberron: Rising from the Last War</em>). All values are identical under the 2014 and 2024
+rules — the hit point math did not change between editions.</p>
+
+<h2>How Much HP Does Each Class Get at Level 1?</h2>
+<p>With +2 Constitution: <strong>14</strong> for a barbarian, <strong>12</strong> for a fighter,
+paladin or ranger, <strong>10</strong> for every d8 class (bard, cleric, druid, monk, rogue,
+warlock, artificer), and <strong>8</strong> for a sorcerer or wizard. The full level 1 formula is
+maximum hit die plus Constitution modifier — see <a href="/hp-by-level">HP by level</a> for the
+whole progression.</p>
+
+<h2>Raw HP Is Not Durability</h2>
+<p>The table is a starting point, not the full picture of survivability:</p>
+<ul>
+<li><strong>Barbarian:</strong> the d12 plus Rage resistance to bludgeoning, piercing and slashing
+damage effectively doubles their HP against weapon attacks — the
+<a href="/effective-hp-dnd-5e">effective HP guide</a> does that math. The 2024 barbarian keeps the
+same hit die.</li>
+<li><strong>Heavy armor classes:</strong> fighters and paladins convert their d10 into fewer hits
+taken; a wizard in mage armor takes hits far more often.</li>
+<li><strong>Sorcerer (Draconic):</strong> Draconic Resilience adds +1 HP per sorcerer level (2014)
+— closing part of the gap to the d8 classes; the 2024 subclass grants +3 then +1 per level.</li>
+<li><strong>Healing and hit dice:</strong> d10 and d12 classes also heal better on short rests
+because they roll bigger dice from their pool (<a href="/hit-dice">hit dice guide</a>).</li>
+</ul>
+
+<h2>Who Has the Most HP at Level 20?</h2>
+<p>A plain barbarian reaches 185 HP with +2 CON; add Tough (+40) and Dwarven Toughness (+20) and
+Draconic-influenced edge cases and a maxed barbarian build passes 245 HP before magic items. At the
+other end, a straight wizard caps at 122 with +2 CON — a 63-point gap that Constitution choices
+widen or narrow. For DMs, that ratio is exactly why encounter math treats frontliners and casters
+differently: the <a href="/encounter-builder">encounter builder</a> and the
+<a href="/party-radar">party composition radar</a> both account for it.</p>
+
+<h2>Frequently Asked Questions About HP by Class</h2>
+<h3 class="faq-q">1. Which D&D 5e class has the most hit points?</h3>
+<p>The barbarian, with a d12 hit die: 14 HP at level 1 and 185 at level 20 with +2 Constitution and average rolls. Rage resistance also roughly doubles their effective HP against weapon damage.</p>
+<h3 class="faq-q">2. Which class has the fewest hit points?</h3>
+<p>The wizard and sorcerer, with a d6: 8 HP at level 1 and 122 at level 20 with +2 Constitution. A Draconic bloodline sorcerer closes some of the gap with Draconic Resilience.</p>
+<h3 class="faq-q">3. What hit die does each class use in 5e?</h3>
+<p>d12 barbarian; d10 fighter, paladin, ranger; d8 bard, cleric, druid, monk, rogue, warlock, artificer; d6 sorcerer, wizard. The artificer's d8 comes from the official 2014-era supplement Eberron: Rising from the Last War.</p>
+<h3 class="faq-q">4. Is HP by class the same in the 2024 rules?</h3>
+<p>Yes. Every 2024 class keeps the same hit die as its 2014 counterpart, and the level-up math (maximum at level 1, fixed average or roll after) is unchanged.</p>
+
+<h2>Use the Calculator</h2>
+<p>Pick your class in the <a href="/#tab-pc">PC hit point builder</a> — it knows every hit die,
+handles multiclass rows, and applies Tough, Dwarven Toughness and Draconic bonuses automatically.</p>
+
+<h2>Keep Reading</h2>
+<ul>
+<li><a href="/hp-by-level">HP by level</a> — the same table by character level.</li>
+<li><a href="/effective-hp-dnd-5e">Effective HP</a> — resistances, immunities and Rage math.</li>
+<li><a href="/constitution-hp">Constitution and HP</a> — the per-level multiplier.</li>
+<li><a href="/tough-feat-hp">Tough feat</a> — +2 HP per level, evaluated.</li>
+</ul>
+
+<h2>Sources</h2>
+<p><em>Player's Handbook</em> (2014) — class tables; <em>Eberron: Rising from the Last War</em> —
+artificer (d8); <em>Player's Handbook</em> (2024) — class tables (same hit dice);
+<em>SRD 5.1</em> (CC BY 4.0).</p>
+<section class="related-tools" style="margin:1.8rem auto 0.5rem;max-width:900px;"><h2>Related calculators</h2><p>Compare classes, then run your own numbers: <a href="/hp-by-level">average HP at every level</a>, <a href="/tough-feat-hp">Tough feat HP bonus</a>, <a href="/multiclass-hp-calculator">multiclass hit points</a> and the <a href="/calculator">free HP calculator</a>.</p></section>
+<a class="to-top" href="#article-top" aria-label="Back to top">&#8593;</a>
+</main>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<h3>⚔️ 5e HP Forge</h3>
+<p>Free D&amp;D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place. No ads, no signup, works offline.</p>
+</div>
+<div class="footer-col">
+<h4>Tools</h4>
+<ul>
+<li><a href="/calculator">HP Calculator</a></li>
+<li><a href="/cr-calculator">CR Calculator</a></li>
+<li><a href="/encounter-builder">Encounter Builder</a></li>
+<li><a href="/combat-tracker">Combat Tracker</a></li>
+<li><a href="/statblock">Statblock Generator</a></li>
+<li><a href="/tools">All 20 Tools</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Learn</h4>
+<ul>
+<li><a href="/guides">Guides</a></li>
+<li><a href="/how-to-calculate-hp-dnd-5e">How to Calculate HP</a></li>
+<li><a href="/hp-by-class">HP by Class</a></li>
+<li><a href="/multiclass-hp-calculator">Multiclass HP</a></li>
+<li><a href="/monsters">Monster Bestiary</a></li>
+<li><a href="/glossary">Glossary</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Site</h4>
+<ul>
+<li><a href="/about">About</a></li>
+<li><a href="/blog">Blog</a></li>
+<li><a href="/faq">FAQ</a></li>
+<li><a href="/changelog">Changelog</a></li>
+<li><a href="/donate">Donate</a></li>
+<li><a href="/privacy">Privacy</a></li>
+<li><a href="/terms">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="footerYear">2026</span> Daniel · All rights reserved. Unofficial fan tool — not affiliated with Wizards of the Coast. Rules content based on D&amp;D 5e SRD 5.1 (CC BY 4.0).</span>
+</div>
+</footer>
+</div>
+<script src="/common.js?v=202612301200" defer></script>
+<script src="/mobile-menu.js?v=202612301200" defer></script>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e575ff2dcebf4005bb7fc3e21634b662"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>

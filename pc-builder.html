@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>D&D 5e PC Hit Point Builder — All Classes & Multiclass</title>
+<meta name="mobile-web-app-capable" content="yes">
+<title>D&D 5e PC HP Builder — Classes & Multiclass | 5e HP Forge</title>
 <meta name="description" content="Calculate PC hit points for all 13 D&D 5e classes. Supports 2014 & 2024 rules, multiclassing, Tough feat, and Constitution changes. Free HP builder.">
 <meta name="theme-color" content="#991b1b">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/assets/site.webmanifest">
 <meta property="og:type" content="website">
-<meta property="og:title" content="D&D 5e PC Hit Point Builder — All Classes & Multiclass | 5e HP Forge">
+<meta property="og:title" content="D&D 5e PC HP Builder — Classes & Multiclass | 5e HP Forge">
 <meta property="og:description" content="Calculate PC hit points for all 13 D&D 5e classes. Supports 2014 & 2024 rules, multiclassing, Tough feat, and Constitution changes. Free HP builder.">
 <meta property="og:url" content="https://5ehpcalculators.online/pc-builder">
 <meta property="og:image" content="https://5ehpcalculators.online/assets/og-image.png">
@@ -27,18 +28,18 @@
 <meta property="og:site_name" content="5e HP Forge">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="D&D 5e PC Hit Point Builder — All Classes & Multiclass | 5e HP Forge">
+<meta name="twitter:title" content="D&D 5e PC HP Builder — Classes & Multiclass | 5e HP Forge">
 <meta name="twitter:description" content="Calculate PC hit points for all 13 D&D 5e classes. Supports 2014 & 2024 rules, multiclassing, Tough feat, and Constitution changes. Free HP builder.">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="5e HP Forge">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/", "description": "Free D&D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place.", "publisher": {"@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/"}}]}
+{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"5e HP Forge","url":"https://5ehpcalculators.online/","description":"Free D&D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place.","publisher":{"@type":"Organization","name":"5e HP Forge","url":"https://5ehpcalculators.online/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://5ehpcalculators.online/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://5ehpcalculators.online/tools"},{"@type":"ListItem","position":3,"name":"PC & Party Tools","item":"https://5ehpcalculators.online/pc-tools"},{"@type":"ListItem","position":4,"name":"PC Hit Point Builder"}]}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/styles.css?v=202612281658">
-<link rel="stylesheet" href="/extra.css?v=202612281921">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css?v=202612301200">
+<link rel="stylesheet" href="/extra.css?v=202612301200">
 </head>
 <body>
 <div class="container">
@@ -62,12 +63,18 @@
 </div>
 </header>
 
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<a href="/">Home</a><span class="sep">/</span>
+<a href="/tools">Tools</a><span class="sep">/</span>
+<a href="/pc-tools">PC &amp; Party Tools</a><span class="sep">/</span>
+<span>PC Hit Point Builder</span>
+</nav>
 <main class="prose">
 <h1>🧝 PC Hit Point Builder</h1>
 <p class="updated">Tool 5 of 20 · Part of the free <a href="/">5e HP Forge</a> toolkit · Runs offline, no tracking</p>
 
 <p>Player characters deserve the same rigorous math as monsters. The PC Builder computes a character's hit points at any level under either ruleset — the 2024 Player's Handbook or the legacy 2014 rules — across all thirteen classes: Barbarian on a d12; Fighter, Paladin and Ranger on d10s; Monk, Rogue, Bard, Cleric, Druid, Warlock and Artificer on d8s; Wizard and Sorcerer on d6s.</p>
-<p>Building a multiclass character? Add one row per class and set its levels — the tool applies each class's dice correctly and adds the Constitution bonus every level. Feats and racial features slot in as checkboxes: <strong>Tough</strong> grants +2 HP per level, <strong>Hill Dwarf</strong> +1, and the <strong>Draconic Bloodline</strong> sorcerer +1. A custom per-level field covers everything else, from epic boons to DM gifts.</p>
+<p>Building a multiclass character? Add one row per class and set its levels — the tool applies each class's dice correctly and adds the Constitution bonus every level. Feats and racial features slot in as checkboxes: <strong>Tough</strong> grants +2 HP per level, <strong>Hill Dwarf</strong> +1, and the <strong>Draconic Resilience</strong> sorcerer +1 per sorcerer level (2014; the 2024 Draconic Sorcery grants +3 once at sorcerer level 3, then +1 per level — use the custom field for the one-time difference). A custom per-level field covers everything else, from epic boons to DM gifts.</p>
 <p>The level-by-level breakdown expands below the result, showing exactly how the character grows from level 1 to 20. It is invaluable for sanity-checking a new sheet, comparing a durable Fighter against a same-level Barbarian, or settling the eternal 'does Tough beat an ASI?' debate with numbers instead of forum posts.</p>
 <h2>What you can do</h2>
 <ul>
@@ -90,11 +97,14 @@
 <h2>Open this tool</h2>
 <div class="callout info">
 <p><strong>PC Hit Point Builder lives inside the main calculator.</strong> Open the app and click the <strong>PC Builder</strong> tab — the fifth one in the tab bar. Everything computes client-side and works offline once the page has loaded.</p>
-<p><a class="btn-link" href="/">Open the Calculator →</a></p>
+<p><a class="btn-link" href="/#tab-pc">Open the Calculator →</a></p>
 </div>
 
 <h2>Related tools</h2>
 <p>Keep exploring: <a href="pc-tools">PC & Party Tools</a>, <a href="calculator">Hit Dice Calculator</a> and <a href="day-budget">Adventuring Day Budget</a>.</p>
+<p>Building two or three classes at once? The <a href="/multiclass-hp-calculator">multiclass HP guide</a> explains the level-1 rule and the hit dice pool in detail.</p>
+<p>Weighing the Tough checkbox against an ASI? See the <a href="/tough-feat-hp">Tough feat breakdown</a>.</p>
+<p>For the math behind the Constitution field, read the <a href="/constitution-hp">Constitution HP guide</a>.</p>
 </main>
 
 <footer class="site-footer">
@@ -119,6 +129,8 @@
 <ul>
 <li><a href="/guides">Guides</a></li>
 <li><a href="/how-to-calculate-hp-dnd-5e">How to Calculate HP</a></li>
+<li><a href="/hp-by-level">HP by Level</a></li>
+<li><a href="/hp-by-class">HP by Class</a></li>
 <li><a href="/effective-hp-dnd-5e">Effective HP</a></li>
 <li><a href="/challenge-rating-dnd-5e">Challenge Rating</a></li>
 <li><a href="/monsters">Monster Bestiary</a></li>
@@ -143,7 +155,7 @@
 </div>
 </footer>
 </div>
-<script src="common.js?v=202612281658" defer></script>
-<script src="/mobile-menu.js?v=202612281921" defer></script>
-</body>
+<script src="common.js?v=202612301200" defer></script>
+<script src="/mobile-menu.js?v=202612301200" defer></script>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e575ff2dcebf4005bb7fc3e21634b662"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>

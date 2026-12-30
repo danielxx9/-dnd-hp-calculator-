@@ -9,8 +9,14 @@
 # Cloudflare concatenates Cache-Control values from EVERY matching rule,
 # which is what produced the malformed duplicate header
 # (max-age=3600, max-age=31536000) on /assets/* in earlier deployments.
-# HTML pages get the Workers default "public, max-age=3600" automatically;
+# HTML pages get the default "public, max-age=0, must-revalidate" automatically;
 # immutable assets get exactly one clean header from the rule below.
+#
+# CSP origins synced with production (2026-12-30):
+#   - static.cloudflareinsights.com / cloudflareinsights.com -> Cloudflare Web
+#     Analytics beacon (auto-injected by Pages; script + connect beacons).
+#   - fonts.googleapis.com (style) + fonts.gstatic.com (font) -> the site's
+#     Cormorant Garamond / Inter webfonts. Without these the typography breaks.
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable

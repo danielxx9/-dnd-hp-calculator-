@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<title>D&D 5e HP by Level — Average & Max HP Table | 5e HP Forge</title>
+<meta name="description" content="Average and max hit points for D&D 5e characters at every level 1-20, for each hit die type - with the per-level formula and Tough feat effects.">
+<meta name="theme-color" content="#991b1b">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="Daniel">
+<link rel="canonical" href="https://5ehpcalculators.online/hp-by-level">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:title" content="D&D 5e HP by Level — Average & Max HP Table | 5e HP Forge">
+<meta property="og:description" content="Average and max hit points for D&D 5e characters at every level 1-20, for each hit die type - with the per-level formula and Tough feat effects.">
+<meta property="og:url" content="https://5ehpcalculators.online/hp-by-level">
+<meta property="og:image" content="https://5ehpcalculators.online/assets/og-how-to-calculate-hp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="5e HP Forge — D&D 5e HP by Level — Average and Max HP Table">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="D&D 5e HP by Level — Average & Max HP Table | 5e HP Forge">
+<meta name="twitter:description" content="Average and max hit points for D&D 5e characters at every level 1-20, for each hit die type - with the per-level formula and Tough feat effects.">
+<meta name="twitter:image" content="https://5ehpcalculators.online/assets/og-how-to-calculate-hp.png">
+<meta name="twitter:image:alt" content="5e HP Forge — D&D 5e HP by Level — Average and Max HP Table">
+<meta property="og:site_name" content="5e HP Forge">
+<meta property="og:locale" content="en_US">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="5e HP Forge">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/", "publisher": {"@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/"}}, {"@type": "Article", "headline": "D&D 5e HP by Level — Average and Max HP Table", "description": "Average and max hit points for D&D 5e characters at every level 1-20, for each hit die type - with the per-level formula and Tough feat effects.", "url": "https://5ehpcalculators.online/hp-by-level", "author": {"@type": "Person", "name": "Daniel", "url": "https://5ehpcalculators.online/about"}, "publisher": {"@type": "Organization", "name": "5e HP Forge", "url": "https://5ehpcalculators.online/"}, "about": {"@type": "Thing", "name": "D&D 5e HP by Level — Average and Max HP Table"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://5ehpcalculators.online/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://5ehpcalculators.online/guides"}, {"@type": "ListItem", "position": 3, "name": "HP by Level"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much HP does a level 1 character have in 5e?", "acceptedAnswer": {"@type": "Answer", "text": "Maximum hit die plus Constitution modifier: 14 for a barbarian with +2 CON, 12 for a d10 fighter/paladin/ranger, 10 for a d8 class, and 8 for a wizard or sorcerer with +2 CON."}}, {"@type": "Question", "name": "How much HP does a level 20 character have?", "acceptedAnswer": {"@type": "Answer", "text": "With +2 Constitution and average rolls: 185 for a barbarian, 164 for a d10 fighter, paladin or ranger, 143 for any d8 class, and 122 for a wizard or sorcerer. Tough adds 40 more; each +1 CON modifier above +2 adds 20 more."}}, {"@type": "Question", "name": "Do you roll for HP every level in D&D 5e?", "acceptedAnswer": {"@type": "Answer", "text": "You may roll or take the fixed average (half the die plus one) at every level after level 1. Level 1 always uses the maximum die roll. Both the 2014 and 2024 rules follow this same structure."}}, {"@type": "Question", "name": "How does multiclassing change HP by level?", "acceptedAnswer": {"@type": "Answer", "text": "Only character level 1 uses the maximum hit die. Every later level — in any class — gains that class's fixed average plus Constitution. See the multiclass HP guide for worked examples."}}]}]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/styles.css?v=202612301200">
+<link rel="stylesheet" href="/extra.css?v=202612301200">
+</head>
+<body>
+<div class="container">
+<header class="site-header">
+<div class="site-header-inner">
+<a href="/" class="brand"><span class="brand-icon">⚔️</span> 5e HP Forge</a>
+<nav class="site-nav" aria-label="Site navigation">
+<a href="/">Calculator</a>
+<a href="/tools">Tools</a>
+<a href="/guides">Guides</a>
+<a href="/monsters">Bestiary</a>
+<a href="/glossary">Glossary</a>
+<a href="/blog">Blog</a>
+<a href="/about">About</a>
+<a href="/faq">FAQ</a>
+<a href="/donate">Donate</a>
+</nav>
+<div class="header-actions">
+<button id="btnDarkToggle" class="icon-btn" type="button" title="Toggle dark mode" aria-label="Toggle dark mode" aria-pressed="false">🌙</button>
+</div>
+</div>
+</header>
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+<a href="/">Home</a><span class="sep">/</span>
+<a href="/guides">Guides</a><span class="sep">/</span>
+<span>HP by Level</span>
+</nav>
+<main class="prose" id="article-top">
+
+<h1>D&amp;D 5e HP by Level — What to Expect at Every Level</h1>
+<p>How many hit points does a 5e character have at level 10? The answer depends on three numbers
+only: the class hit die, the Constitution modifier, and whether you rolled or took the average on
+level-ups. This page gives the full level 1–20 table for each hit die type with the standard +2
+Constitution, plus the formula so you can adjust for any character.</p>
+
+<h2>The Per-Level HP Formula</h2>
+<ul>
+<li><strong>Level 1:</strong> maximum hit die + Constitution modifier. A d10 fighter with +2 CON
+starts at 12 HP.</li>
+<li><strong>Each level after:</strong> fixed average of the hit die (half the die plus one: d6 → 4,
+d8 → 5, d10 → 6, d12 → 7) or a rolled value, plus your Constitution modifier again.</li>
+</ul>
+<p>Because the Constitution modifier applies every single level, it quietly out-scales almost every
+other bonus: over 20 levels, +2 CON is worth 40 HP. The <a href="/constitution-hp">Constitution HP
+guide</a> breaks this down.</p>
+
+<h2>Average Hit Points by Level, 1–20 (with +2 CON)</h2>
+<p>The table assumes you take the fixed average on every level-up — the default recommendation in
+the books. Straight single-class characters only; multiclass builds use the
+<a href="/multiclass-hp-calculator">multiclass rules</a>.</p>
+<table>
+| Level | Barbarian (d12) | Fighter, Paladin, Ranger (d10) | Cleric, Rogue & other d8 classes | Wizard, Sorcerer (d6) |
+|---|---|---|---|---|
+| 1 | 14 | 12 | 10 | 8 |
+| 2 | 23 | 20 | 17 | 14 |
+| 3 | 32 | 28 | 24 | 20 |
+| 4 | 41 | 36 | 31 | 26 |
+| 5 | 50 | 44 | 38 | 32 |
+| 6 | 59 | 52 | 45 | 38 |
+| 7 | 68 | 60 | 52 | 44 |
+| 8 | 77 | 68 | 59 | 50 |
+| 9 | 86 | 76 | 66 | 56 |
+| 10 | 95 | 84 | 73 | 62 |
+| 11 | 104 | 92 | 80 | 68 |
+| 12 | 113 | 100 | 87 | 74 |
+| 13 | 122 | 108 | 94 | 80 |
+| 14 | 131 | 116 | 101 | 86 |
+| 15 | 140 | 124 | 108 | 92 |
+| 16 | 149 | 132 | 115 | 98 |
+| 17 | 158 | 140 | 122 | 104 |
+| 18 | 167 | 148 | 129 | 110 |
+| 19 | 176 | 156 | 136 | 116 |
+| 20 | 185 | 164 | 143 | 122 |
+
+</table>
+
+<h2>How Much HP Do You Gain per Level?</h2>
+<p>The short answer: half your hit die plus one, plus your Constitution modifier.</p>
+<table>
+<thead><tr><th>Hit die</th><th>Classes</th><th>Average gain per level</th></tr></thead>
+<tbody>
+<tr><td>d12</td><td>Barbarian</td><td>7 + CON</td></tr>
+<tr><td>d10</td><td>Fighter, Paladin, Ranger</td><td>6 + CON</td></tr>
+<tr><td>d8</td><td>Bard, Cleric, Druid, Monk, Rogue, Warlock, Artificer</td><td>5 + CON</td></tr>
+<tr><td>d6</td><td>Sorcerer, Wizard</td><td>4 + CON</td></tr>
+</tbody>
+</table>
+<p>With +2 Constitution that is 9, 8, 7 or 6 HP per level respectively — which is exactly the
+step between rows in the table above.</p>
+
+<h2>Rolled HP vs. Average HP by Level</h2>
+<p>Rolling changes the <em>expected</em> value by exactly zero — the fixed average is the die's
+mean, so a roller and an average-taker end up in the same place on paper. What rolling adds is
+variance: half of all rolls on a d10 land below 6, and by level 20 a roller's actual HP typically
+sits 5–15% away from the table above in either direction. The table is therefore the guaranteed
+floor for average-takers and the expected value for rollers. DMs who want the underlying dice odds
+should read the <a href="/dice-probability-dnd-5e">dice probability guide</a>.</p>
+
+<h2>What Raises HP Faster Than the Table?</h2>
+<ul>
+<li><strong>Constitution score increases:</strong> each +1 to the CON modifier adds one HP per hit
+die you have, immediately.</li>
+<li><strong>Tough:</strong> +2 HP per character level — +40 at level 20
+(<a href="/tough-feat-hp">full breakdown</a>).</li>
+<li><strong>Dwarven Toughness:</strong> +1 HP per character level (2014: Hill Dwarf only; 2024:
+every dwarf).</li>
+<li><strong>Draconic Resilience:</strong> +1 HP per sorcerer level (2014 Draconic Bloodline; the
+2024 Draconic Sorcery grants +3 then +1 per sorcerer level).</li>
+<li><strong>Temporary and conditional HP:</strong> barbarian Rage resistance and similar effects
+double your <em>effective</em> HP against the right damage types — the
+<a href="/effective-hp-dnd-5e">effective HP guide</a> covers the math.</li>
+</ul>
+
+<h2>What About Monster HP by Level?</h2>
+<p>Monsters do not use character levels — their hit points come from hit dice sized by creature
+type and a DMG hit-point band per challenge rating. If you are building encounters, compare party
+HP (the table above, summed per player) against monster damage using the
+<a href="/encounter-builder">encounter builder</a>, or engineer a monster to a target HP band with
+the <a href="/cr-calculator">CR calculator</a>.</p>
+
+<h2>Frequently Asked Questions About HP by Level</h2>
+<h3 class="faq-q">1. How much HP does a level 1 character have in 5e?</h3>
+<p>Maximum hit die plus Constitution modifier: 14 for a barbarian with +2 CON, 12 for a d10 fighter/paladin/ranger, 10 for a d8 class, and 8 for a wizard or sorcerer with +2 CON.</p>
+<h3 class="faq-q">2. How much HP does a level 20 character have?</h3>
+<p>With +2 Constitution and average rolls: 185 for a barbarian, 164 for a d10 fighter, paladin or ranger, 143 for any d8 class, and 122 for a wizard or sorcerer. Tough adds 40 more; each +1 CON modifier above +2 adds 20 more.</p>
+<h3 class="faq-q">3. Do you roll for HP every level in D&D 5e?</h3>
+<p>You may roll or take the fixed average (half the die plus one) at every level after level 1. Level 1 always uses the maximum die roll. Both the 2014 and 2024 rules follow this same structure.</p>
+<h3 class="faq-q">4. How does multiclassing change HP by level?</h3>
+<p>Only character level 1 uses the maximum hit die. Every later level — in any class — gains that class's fixed average plus Constitution. See the multiclass HP guide for worked examples.</p>
+
+<h2>Use the Calculator</h2>
+<p>The <a href="/#tab-pc">PC hit point builder</a> reproduces every row of the table for your own
+CON score and bonus feats, with a level-by-level breakdown. For a single hit dice expression, use
+the <a href="/calculator">hit dice calculator</a>.</p>
+
+<h2>Keep Reading</h2>
+<ul>
+<li><a href="/hp-by-class">Hit points by class</a> — the same math organized by class instead of by
+level.</li>
+<li><a href="/constitution-hp">Constitution and HP</a> — the per-level CON multiplier explained.</li>
+<li><a href="/multiclass-hp-calculator">Multiclass HP</a> — combining hit dice from several
+classes.</li>
+<li><a href="/hit-dice">Hit dice explained</a> — what hit dice are and how the short-rest pool
+works.</li>
+</ul>
+
+<h2>Sources</h2>
+<p><em>Player's Handbook</em> (2014), "Beyond 1st Level" — hit point gains per level; fixed
+averages d6 → 4, d8 → 5, d10 → 6, d12 → 7; <em>Player's Handbook</em> (2024) uses the same hit
+point math; <em>SRD 5.1</em> (CC BY 4.0).</p>
+<section class="related-tools" style="margin:1.8rem auto 0.5rem;max-width:900px;"><h2>Related calculators</h2><p>Level-by-level context: <a href="/hp-by-class">HP averages for every class</a>, <a href="/hit-dice">how hit dice work</a>, the <a href="/tough-feat-hp">Tough feat HP boost</a>, and the <a href="/calculator">D&D 5e HP Calculator</a>.</p></section>
+<a class="to-top" href="#article-top" aria-label="Back to top">&#8593;</a>
+</main>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<div class="footer-brand">
+<h3>⚔️ 5e HP Forge</h3>
+<p>Free D&amp;D 5e HP calculator, monster builder, encounter tools, and DM guides. 20 tools in one place. No ads, no signup, works offline.</p>
+</div>
+<div class="footer-col">
+<h4>Tools</h4>
+<ul>
+<li><a href="/calculator">HP Calculator</a></li>
+<li><a href="/cr-calculator">CR Calculator</a></li>
+<li><a href="/encounter-builder">Encounter Builder</a></li>
+<li><a href="/combat-tracker">Combat Tracker</a></li>
+<li><a href="/statblock">Statblock Generator</a></li>
+<li><a href="/tools">All 20 Tools</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Learn</h4>
+<ul>
+<li><a href="/guides">Guides</a></li>
+<li><a href="/how-to-calculate-hp-dnd-5e">How to Calculate HP</a></li>
+<li><a href="/hp-by-class">HP by Class</a></li>
+<li><a href="/multiclass-hp-calculator">Multiclass HP</a></li>
+<li><a href="/monsters">Monster Bestiary</a></li>
+<li><a href="/glossary">Glossary</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Site</h4>
+<ul>
+<li><a href="/about">About</a></li>
+<li><a href="/blog">Blog</a></li>
+<li><a href="/faq">FAQ</a></li>
+<li><a href="/changelog">Changelog</a></li>
+<li><a href="/donate">Donate</a></li>
+<li><a href="/privacy">Privacy</a></li>
+<li><a href="/terms">Terms</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<span>© <span id="footerYear">2026</span> Daniel · All rights reserved. Unofficial fan tool — not affiliated with Wizards of the Coast. Rules content based on D&amp;D 5e SRD 5.1 (CC BY 4.0).</span>
+</div>
+</footer>
+</div>
+<script src="/common.js?v=202612301200" defer></script>
+<script src="/mobile-menu.js?v=202612301200" defer></script>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "e575ff2dcebf4005bb7fc3e21634b662"}'></script><!-- Cloudflare Pages Analytics --></body>
+</html>
